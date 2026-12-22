@@ -92,16 +92,46 @@
       }
       h += '</ul>';
     });
-    return h + '<button id="install">ෆෝන් එකේ ස්ථාපනය කරන්න</button></div>';
+    return h + '<button id="install" type="button">ෆෝන් එකේ ස්ථාපනය කරන්න</button><p id="install-help" class="install-help" role="status" aria-live="polite"></p></div>';
   }
   function img(k) { return INLINE ? INLINE.img[k] : 'images/' + { back: 'back.jpg', back2: 'back2.jpg', call: 'call.jpg' }[k]; }
+  function isInstalled() {
+    return !!((w.matchMedia && w.matchMedia('(display-mode: standalone)').matches) || w.navigator.standalone);
+  }
+  function showInstallHelp() {
+    var help = $('install-help');
+    if (!help) return;
+    var appleMobile = /iPhone|iPad|iPod/i.test(w.navigator.userAgent) ||
+      (w.navigator.platform === 'MacIntel' && w.navigator.maxTouchPoints > 1);
+    help.textContent = appleMobile
+      ? 'Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.'
+      : 'බ්‍රවුසර මෙනුවෙන් “Install app” හෝ “Add to Home screen” තෝරන්න.';
+  }
+  function installApp() {
+    var ib = $('install');
+    if (!deferred) { showInstallHelp(); return; }
+    var promptEvent = deferred;
+    deferred = null;
+    ib.disabled = true;
+    promptEvent.prompt().then(function () {
+      return promptEvent.userChoice;
+    }).then(function (choice) {
+      ib.disabled = false;
+      if (choice.outcome === 'accepted') ib.style.display = 'none';
+      else showInstallHelp();
+    }).catch(function (error) {
+      ib.disabled = false;
+      console.error('App installation prompt failed:', error);
+      showInstallHelp();
+    });
+  }
   function hookNat() {
     Array.prototype.forEach.call(nat.querySelectorAll('[data-go]'), function (b) {
       b.addEventListener('click', function () { go(SEQ.findIndex(function (s) { return s.t === 'p' && s.n === +b.dataset.go; }), 'jump'); });
       b.addEventListener('pointerdown', function () { SFX.play('tap'); });
     });
     var ib = $('install');
-    if (ib && deferred) { ib.style.display = 'block'; ib.onclick = function () { deferred.prompt(); deferred = null; ib.style.display = 'none'; }; }
+    if (ib && !isInstalled()) { ib.style.display = 'block'; ib.onclick = installApp; }
   }
 
   // ---- සංචලනය ----
@@ -139,7 +169,17 @@
   }, { passive: true });
 
   var deferred = null;
-  w.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (SEQ[cur].t === 'toc') hookNat(); });
+  w.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    var ib = $('install');
+    if (ib && !isInstalled()) ib.style.display = 'block';
+  });
+  w.addEventListener('appinstalled', function () {
+    deferred = null;
+    var ib = $('install');
+    if (ib) ib.style.display = 'none';
+  });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     w.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

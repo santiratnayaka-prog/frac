@@ -91,8 +91,9 @@ body {
 .contact { display: grid; place-items: center; }
 .contact img { width: min(100%, 360px); border-radius: 16px; background: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.15); }
 #install {
-  display: none; margin: 14px auto 0; font: 800 17px inherit; font-family: inherit; color: #fff; border: 0; border-radius: 16px;
-  padding: 12px 20px; background: linear-gradient(#66bb6a, #2e9e4f); box-shadow: 0 5px 0 #1f7a3a; cursor: pointer;
+  display: none; margin: 10px auto 0; font: 800 14px inherit; font-family: inherit; color: #fff; border: 0; border-radius: 12px;
+  padding: 8px 14px; background: linear-gradient(#66bb6a, #2e9e4f); box-shadow: 0 3px 0 #1f7a3a; cursor: pointer;
 }
+#install-help { margin: 8px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: #5e4a31; }
 @media (max-width: 380px) { .nb { width: 46px; height: 46px; } #bNext { width: 54px; } .nb svg { width: 26px; } #pgno { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
