@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Iskoola Pota", "Noto Sans Sinhala", "Nirmala UI", sans-serif;
+  color: #263238;
+  -webkit-text-size-adjust: 100%;
+}
+img, svg { max-width: 100%; }
+button, input, select { font: inherit; }

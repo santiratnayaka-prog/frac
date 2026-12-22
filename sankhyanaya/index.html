@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2b4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="සංඛ්‍යානය">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<title>සංඛ්‍යානය</title>
+<script src="js/sound.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 10px 6px;
+    background: linear-gradient(160deg, #e3f2fd 0%, #fff3e0 55%, #fce4ec 100%);
+    font-family: 'Iskoola Pota', 'Noto Sans Sinhala', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .book {
+    width: min(500px, 100%);
+    background: #fff;
+    border: 2px solid #90caf9;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(30, 60, 120, .18);
+    overflow: hidden;
+  }
+  #prog { height: 6px; background: #e3eaf3; }
+  #progBar { height: 100%; width: 0; background: linear-gradient(90deg, #42a5f5, #66bb6a, #ffca28); transition: width .3s; }
+
+  #box {
+    position: relative;
+    height: 560px;
+    height: clamp(430px, calc(100vh - 140px), 600px);
+    height: clamp(430px, calc(100dvh - 140px), 600px);
+    overflow-y: auto;
+    text-align: left;
+    background: #fff;
+  }
+  #box.cover { background: #111; overflow: hidden; }
+  #box.fwd { animation: inR .28s ease-out; }
+  #box.bwd { animation: inL .28s ease-out; }
+  @keyframes inR { from { opacity: .2; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes inL { from { opacity: .2; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  #frm { display: block; width: 100%; height: 100%; border: none; }
+
+  /* පිටකවරය */
+  .coverimg { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+  .start {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    border: 0; border-radius: 999px; padding: 8px 18px;
+    background: #ffca28; color: #3a2a00; font-size: 17px; font-weight: bold;
+    box-shadow: 0 3px 0 #c79400, 0 6px 14px rgba(0,0,0,.35);
+    cursor: pointer; animation: bob 1.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+
+  /* පටුන */
+  .toc { padding: 14px 14px 18px; }
+  .toc-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; color: #003366; }
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; margin-bottom: 7px;
+    border-radius: 12px; cursor: pointer;
+    background: var(--bg); border-left: 6px solid var(--bd);
+    font-size: 18px; color: #1c2a3a;
+    transition: transform .1s, box-shadow .15s;
+  }
+  .toc-item:hover { box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+  .toc-item:active { transform: scale(.97); }
+  .toc-item .ic { font-size: 22px; }
+  .toc-item .tx { flex: 1; }
+  .toc-item .pn { font-size: 14px; font-weight: bold; padding: 3px 9px; border-radius: 999px; background: #fff; color: #37474f; white-space: nowrap; }
+
+  /* පහළ බොත්තම් පේළිය */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 6px; background: #ddf;
+  }
+  .nb {
+    width: 42px; height: 42px; flex: none;
+    border: 2px solid #90caf9; border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
+    touch-action: manipulation; transition: transform .08s, background .15s;
+  }
+  .nb img { width: 24px; height: 24px; display: block; }
+  .nb:active:not(:disabled) { transform: scale(.9); background: #e3f2fd; }
+  .nb:disabled { opacity: .35; cursor: default; }
+  .nb.wide { flex: 1; width: auto; font-size: 16px; font-weight: bold; color: #0d47a1; font-family: inherit; white-space: nowrap; padding: 0 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 3px 8px 3px 14px; background: #f5f9ff; }
+  .pg { font-weight: bold; font-size: 16px; color: #1b3a6b; }
+  .top .nb { width: 34px; height: 34px; font-size: 17px; border-radius: 10px; margin-left: 4px; }
+  .install-area { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 8px 8px; }
+  #install-btn { display: none; border: 0; border-radius: 999px; padding: 5px 12px; min-height: 28px; background: linear-gradient(#66bb6a, #2e9e4f); color: #fff; font-size: 12px; font-weight: bold; font-family: inherit; box-shadow: 0 2px 0 #1f7a3a; cursor: pointer; }
+  #install-btn:active { transform: translateY(2px); box-shadow: none; }
+  #install-btn:disabled { opacity: .6; cursor: wait; }
+  #install-help { margin: 0; max-width: 100%; color: #37474f; font-size: 11px; line-height: 1.4; text-align: center; }
+  body { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+
+  @media (prefers-reduced-motion: reduce) { #box.fwd, #box.bwd, .start { animation: none; } }
+</style>
+</head>
+<body onload="lod()">
+
+<div class="book">
+  <div class="top">
+    <span class="pg" id="pg"></span>
+    <span>
+      <button class="nb" data-snd="none" id="bMute" onclick="toggleMute()" title="ශබ්දය">🔊</button>
+    </span>
+  </div>
+  <div id="prog"><div id="progBar"></div></div>
+  <div id="box"></div>
+  <div class="nav">
+    <button class="nb" data-snd="page" onclick="first()" title="මුලට"><img src="images/first.png" alt="⏮"></button>
+    <button class="nb wide" data-snd="page" id="bBack" onclick="bac()" title="පසුපසට">◀ පසුපසට</button>
+    <button class="nb" data-snd="page" onclick="toc()" title="පටුන">📑</button>
+    <button class="nb wide" data-snd="page" id="bNext" onclick="nxt()" title="ඉදිරියට">ඉදිරියට ▶</button>
+    <button class="nb" data-snd="page" onclick="last()" title="අගට"><img src="images/last.png" alt="⏭"></button>
+  </div>
+  <div class="install-area">
+    <button id="install-btn" type="button" onclick="installApp()">ෆෝන් එකේ ස්ථාපනය කරන්න</button>
+    <small id="install-help" role="status" aria-live="polite"></small>
+  </div>
+</div>
+
+<script>
+var n = 0; // 0 = පිටකවරය, 1 = පටුන, 2 සිට maxPages දක්වා = පිටු
+var maxPages = 36;
+
+// පටුනේ දත්ත
+var ar = [
+  'දත්ත.', 'දත්ත රැස්කිරීම.', 'දත්ත නිරූපණය', 'තීර ප්‍රස්තාර.',
+  'චිත්‍ර ප්‍රස්තාර.', 'වෘත්ත ප්‍රස්තාර.', 'වෘන්ත පත්‍ර.',
+  'මාතය.', 'මධ්‍යස්ථය.', 'මධ්‍යන්‍යය.', 'පන්ති ප්‍රාන්තර.',
+  'ජාලරේඛය.', 'චතුර්ථක.', 'ගැටළු විසඳීම.'
+];
+var ar2 = [3, 4, 5, 6, 8, 9, 11, 12, 14, 16, 19, 22, 26, 28];
+
+var icons = ['📋','🧺','📈','📊','🚘','🥧','🌿','⭐','⚖️','➗','📏','🏛️','🔢','🧩'];
+var colors = [['#e3f2fd','#42a5f5'],['#fff3e0','#ffa726'],['#e8f5e9','#66bb6a'],['#fce4ec','#ec407a'],
+              ['#f3e5f5','#ab47bc'],['#fffde7','#fdd835']];
+
+var muted = false;
+try { muted = localStorage.getItem('ujMuted') === '1'; } catch (e) {}
+
+function $(id) { return document.getElementById(id); }
+
+// පිටුව පෙන්වන ප්‍රධාන ශ්‍රිතය
+function showPage(dir) {
+  var box = $("box");
+  box.innerHTML = "";
+  box.className = (n == 0) ? 'cover' : '';
+  box.scrollTop = 0;
+
+  if (n == 0) {
+    box.innerHTML = "<img class='coverimg' src='images/back.jpg' alt='' onclick='nxt()' data-snd='page'>" +
+                    "<button class='start' data-snd='page' onclick='nxt()'>පටන් ගමු! 👉</button>";
+  } else if (n == 1) {
+    var html = "<div class='toc'><div class='toc-title'>පටුන</div>";
+    for (var i = 0; i < ar.length; i++) {
+      var c = colors[i % colors.length];
+      html += "<div class='toc-item' style='--bg:" + c[0] + ";--bd:" + c[1] + "' data-snd='page' data-page='" + ar2[i] +
+              "' onclick='contclick(this)'><span class='ic'>" + icons[i % icons.length] + "</span>" +
+              "<span class='tx'>" + ar[i].replace(/\.$/, '') + "</span><span class='pn'>පිටුව " + ar2[i] + "</span></div>";
+    }
+    box.innerHTML = html + "</div>";
+  } else {
+    box.innerHTML = "<iframe id='frm' src='pages/page" + n + ".html'></iframe>";
+    $("frm").onload = sendMute;
+  }
+
+  $("pg").textContent = (n == 0) ? '' : (n == 1) ? 'පටුන' : n + ' / ' + maxPages;
+  $("progBar").style.width = (n / maxPages * 100) + '%';
+  $("bBack").disabled = (n <= 0);
+  $("bNext").disabled = (n >= maxPages);
+
+  if (dir) {
+    box.classList.remove('fwd', 'bwd');
+    void box.offsetWidth;
+    box.classList.add(dir);
+  }
+}
+
+function lod() { n = 0; applyMute(); showPage(); }
+function nxt()  { if (n < maxPages) { n += 1; showPage('fwd'); } }
+function bac()  { if (n > 0) { n -= 1; showPage('bwd'); } }
+function first(){ n = 0; showPage('bwd'); }
+function last() { n = maxPages; showPage('fwd'); }
+function toc()  { n = 1; showPage(); }
+
+// පටුනේ මාතෘකාවක් ක්ලික් කළ විට
+function contmove(me) { me.style.backgroundColor = '#ddd'; }
+function contout(me) { me.style.backgroundColor = ''; }
+function contclick(me) {
+  n = parseInt(me.getAttribute("data-page"), 10);
+  showPage('fwd');
+}
+
+// ශබ්දය on / off
+function sendMute() {
+  var f = $("frm");
+  if (f && f.contentWindow) { try { f.contentWindow.postMessage({ ujSoundMuted: muted }, '*'); } catch (e) {} }
+}
+function applyMute() {
+  if (window.UJSound) UJSound.setMuted(muted);
+  $("bMute").textContent = muted ? '🔇' : '🔊';
+  sendMute();
+}
+function toggleMute() {
+  muted = !muted;
+  try { localStorage.setItem('ujMuted', muted ? '1' : '0'); } catch (e) {}
+  applyMute();
+  if (!muted && window.UJSound) UJSound.play('pop');
+}
+
+// අළුත් පොතක් / රීලෝඩ් කිරීම, ඉවත්වීම
+function test() { location.reload(); }
+function cls() { window.close(); }
+
+// PWA: offline සහ ෆෝන් එකට ස්ථාපනය
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (error) {
+      console.error('Offline support could not be enabled:', error);
+    });
+  });
+}
+var installEvt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  installEvt = e;
+  if (!isInstalled()) $("install-btn").style.display = 'block';
+});
+window.addEventListener('appinstalled', function () {
+  installEvt = null;
+  $("install-btn").style.display = 'none';
+  $("install-help").textContent = '';
+});
+function isInstalled() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+}
+function showInstallHelp() {
+  var appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $("install-help").textContent = appleMobile
+    ? 'Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.'
+    : 'බ්‍රවුසර මෙනුවෙන් “Install app” හෝ “Add to Home screen” තෝරන්න.';
+}
+function installApp() {
+  var button = $("install-btn");
+  if (!installEvt) { showInstallHelp(); return; }
+  var promptEvent = installEvt;
+  installEvt = null;
+  button.disabled = true;
+  Promise.resolve(promptEvent.prompt()).then(function () {
+    return promptEvent.userChoice;
+  }).then(function (choice) {
+    button.disabled = false;
+    if (choice.outcome === 'accepted') button.style.display = 'none';
+    else showInstallHelp();
+  }).catch(function (error) {
+    button.disabled = false;
+    console.error('App installation prompt failed:', error);
+    showInstallHelp();
+  });
+}
+if (!isInstalled()) $("install-btn").style.display = 'block';
+
+// යතුරුපුවරු ඊතල
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowRight') nxt();
+  else if (e.key === 'ArrowLeft') bac();
+});
+</script>
+
+</body>
+</html>
