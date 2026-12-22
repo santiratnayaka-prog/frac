@@ -1,0 +1,97 @@
+ <!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+button{cursor:pointer}
+</style>
+
+<script language='javascript'>
+
+var n=0;
+var ar= new Array(-71.57,-14.04,-26.57,-36.87,-45,-56.31,-63.43,-68.2,-71.57,-75.96,75.96,71.57,68.2,63.43,26.57,45,36.87,26.57,26.57,14.04)
+var ar1=new Array('y = 3x','y = &frac14;x','2y = x','4y = 3x','x = y','2y = 3x','&frac12;y = x','y = 2&frac12;x','y = 3x','4x = y','-y = 4x','y = -3x','2y = -5x','2x = -y','-y = &frac12;x','x = -y','y =  -&frac34;x','-y = &frac12;x','-2y = x','4y = -x');
+var ar2=new Array('3','&frac14;','&frac12;','&frac34;',1,'1&frac12;',2,'2&frac12;',3,4,-4,-3,'-2&frac12;',-2,'-&frac12;',-1,'-&frac34;','-&frac12;','-&frac12;','-&frac14;');
+var ar3=new Array(3,0.25,0.5,0.75,1,1.5,2,2.5,3,4,-4,-3,-2.5,-2,-0.5,-1,-0.75,-0.5,-0.5,-0.25);
+function graph(){
+
+n++;if(n>20){n=1}
+
+mm.innerHTML="ප්‍රස්තාරයේ අනුක්‍රමණය(m)= "+ar2[n-1];
+gra.innerHTML=" ශ්‍රිතය : &nbsp; "  +ar1[n-1];
+ln.setAttribute('transform','rotate('+ar[n-1]+', 100, 150)');
+ln.setAttribute('stroke','red');
+ln2.setAttribute('stroke','blue');
+ln3.setAttribute('stroke','blue');
+if(ar3[n-1]<0){
+ln2.setAttribute('y2',150+(ar3[n-1]*30));
+ln2.setAttribute('x2',70);
+ln2.setAttribute('x1',70);
+
+ln3.setAttribute('y1',150+(ar3[n-1]*30));
+ln3.setAttribute('x2',70);
+ln3.setAttribute('y2',150+(ar3[n-1]*30));
+
+}else{
+ln2.setAttribute('y2',150-(ar3[n-1]*30));
+ln2.setAttribute('x2',130);
+ln2.setAttribute('x1',130);
+
+ln3.setAttribute('y1',150-(ar3[n-1]*30));
+ln3.setAttribute('x2',130);
+ln3.setAttribute('y2',150-(ar3[n-1]*30));
+}
+
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body >
+
+<h3><i>y</i> = <i>mx </i> ශ්‍රිතයේ  ප්‍රස්තාරවල ලක්ෂණ.</h3>
+<ul>
+<li>මෙම සෑම ප්‍රස්තාරයක් ම සරල රේඛාවකි.</li>
+<li>මෙම සියලු ප්‍රස්තාර මූල ලක්ෂ්‍ය එනම්(0,0) ලක්ෂ්‍යය හරහා යයි. </li>
+<li>m ධනව හා ඍණව වැඩිවන විට ප්‍රස්තාරය x අක්ෂයේ ධන දිශාව සමඟ සෑදෙන කෝණය විශාල වෙමින් යයි.</li>
+<li>ප්‍රස්තාරය මත (0,0) හැර ඕනෑම ලක්ෂ්‍යක   <i>y</i> ඛණ්ඩාංකය <i>x</i>    ඛණ්ඩාංකයෙන් බෙදූවිට ප්‍රස්තාරයේ අනුක්‍රමණය ලැබේ.</li>
+</ul>
+
+<table>
+<tr><th rowspan=2><i>m </i> = </i> </th> <th style='border-bottom:solid thin'><i>y</i></th></tr>
+<tr><th><i>x</i></th></tr>
+
+</table>
+<span  style='font-size:18px'>පහත දැක්වෙන ශ්‍රිත හා ඒවායේ ප්‍රස්තාරවල අනුක්‍රමණ හොඳින් හඳුනාගන්න.</span>
+<br><span id='gra' style='font-size:18px;color:red'></span>&nbsp; &nbsp; <span id='mm' style='font-size:18px;color:blue'></span><br><br>
+<button onclick='graph()' class='btn'>ශ්‍රිතය</button>
+
+. <svg width='200px' height='200px'>
+<line x1=100 y1=0 x2=100 y2=200 stroke='black' />
+<line x1=0 y1=150 x2=200 y2=150 stroke='black' />
+<line x1=-100 y1=150 x2=300 y2=150  id='ln'/>
+<line x1=130 y1=150 x2=130 y2=150 id='ln2'/>
+<line x1=100 y1=150 x2=130 y2=150  id='ln3'/>
+
+
+<line x1=95 y1=120 x2=105 y2=120 stroke='black' />
+<line x1=95 y1=90 x2=105 y2=90 stroke='black' />
+<line x1=95 y1=60 x2=105 y2=60 stroke='black' />
+<line x1=95 y1=30 x2=105 y2=30 stroke='black' />
+<line x1=95 y1=0 x2=105 y2=0 stroke='black' />
+
+<line x1=130 y1=145 x2=130 y2=155 stroke='black' />
+<line x1=70 y1=145 x2=70 y2=155 stroke='black' />
+<text x=130 y=168 >1</text>
+<text x=65 y=168 >-1</text>
+
+<text x=84 y=125 >1</text>
+<text x=84 y=95 >2</text>
+<text x=84 y=65 >3</text>
+<text x=84 y=35 >4</text>
+</svg>
+
+
+
+
+</body>
+</html>

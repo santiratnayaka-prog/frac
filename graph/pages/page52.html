@@ -1,0 +1,47 @@
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body >
+<h5>2015 අ.පො.ස. සාමාන්‍ය පෙළ ගණිතය 2 ප්‍රශ්න පත්‍රය </h5>
+<p style='font-size:12px'>
+1. <i>y</i> = -<i>x</i><sup>2</sup> + 4<i>x</i> - 1  ශ්‍රිතයේ ප්‍රස්තාරය ඇදීම සදහා සකස් කරන ලද අසම්පූර්ණ වගුවක් පහත දී ඇත.<br><br>
+<center>
+<table border=1 style='border-collapse: collapse;font-size:12px' width='250px'>
+<tr><th><i>x</i></th><th>-1</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><th><i>y</i></th><th>-6</th><th>-1</th><th>2</th><th>&nbsp;</th><th>2</th><th>-1</th><th>-6</th></tr>
+</table></center>
+<ol type='i' style='font-size:12px'>
+<li> <i> x</i> =  2 වන විට <i>y</i>හි අගය සොයන්න.</li>
+<li> <i> x</i>-අක්ෂය දිගේත් <i>y</i>- අක්ෂය දිගේත් කුඩා බෙදුම් 10කින් ඒකක එකක් නිරූපණය වන සේ පරිමාණය යොදා ගනිමින් ඉහත ශ්‍රිතයේ ප්‍රස්තාරය ,       ප්‍රස්තාර කඩදාසියක  අදින්න.</li> 
+<b>
+ප්‍රස්තාරය භාවිතයෙන් </b>පහත දී ඇති ප්‍රශ්නවලට පිළිතුරු සපයන්න.
+<li> <i>y</i> &ge; -2 වන <i>x</i>  හි අගය පරාසය ලියා දක්වන්න.</li>
+<li>ප්‍රස්තාරයෙ උපරිම ලක්ෂ්‍ය යේ ඛණ්ඩාංකය ලියා දක්වා, එමගින් දී ඇති ශ්‍රිතය  <i> y</i> = <i>k</i> - (<i>x</i> - <i>h</i>)<sup>2</sup>  ලියා දක්වන්න. මෙහි  <i>k</i> හා <i>h</i> නියත වේ.</li>
+<li> 2 - &radic;3 යන්න <i>x</i><sup>2</sup> - 4<i>x</i> + 1 = 0 සමීකරණයෙහි  මූලයක්  බව දී ඇති විට, &radic;3 සදහා ආසන්න අගයක්, පළමු දශමස්ථානයට  සොයන්න.
+</ol>
+
+</p>
+<hr>
+<script>
+
+function graph1(){
+g1.innerHTML= "  <i>y</i>&nbsp; = -<i>x</i><sup>2</sup> + 4<i>x</i> - 1<br> &nbsp; &nbsp; &nbsp; &nbsp; = -(2 &times; 2) + (4 &times; 2) - 1 <br> &nbsp; &nbsp; &nbsp; &nbsp; = -4 + 8 - 1<br> &nbsp; &nbsp; &nbsp; &nbsp; = 3";
+
+}
+function graph4(){
+g4.innerHTML="  උපරිම ලක්ෂය  (2, 3)<br>  ශ්‍රිතය <i>y</i> = -(<i>x</i>-2)<sup>2</sup> + 3   "   ;
+}
+function graph5(){
+ans5.innerHTML= "  y</i> = 0 විට <br><i>x</i> = 0.3 <i>x</i> = 3.7 <br>2 - &radic;3 = 0.3 <br> &nbsp; &there4; &radic;3 = 2 - 0.3 <br>&nbsp; &nbsp;&radic;3= 1.7 හෝ<br>2 - &radic;3 = 3.7 <br> &nbsp; &there4; &radic;3 = 2 - 3.7 <br>&nbsp; &nbsp;&radic;3= -1.7";
+}
+</script>
+<style>
+td{vertical-align:top}
+</style>
+<table border=0 width='380px' height='200px'>
+<tr><td width='30px'><button onclick='graph1()' class='btn'>i</button></td>
+<td id='g1' width='190px'></td><td width='30px'  rowspan=2><button onclick="graph5()" class='btn'>v</button></td><td id='ans5' rowspan=2></td></tr>
+<tr><td width='30px'><button onclick='graph4()' class='btn'>iv</button></td><td  id='g4' ></td></tr></table>
+
+
+
+
+</body></html>

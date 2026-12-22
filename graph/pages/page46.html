@@ -1,0 +1,351 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style>
+input{width:30px;text-align:center;font-size:14px;background:#ccf;border:solid thin gray}
+
+.sty1{background-image: -webkit-linear-gradient(#ffffcc, #ffcccc);
+	background-image: -moz-linear-gradient(#ffffcc, #ffcccc);
+	box-shadow: 4px 4px 10px gray;
+	
+	}
+</style>
+<script src="../js/drag1.js"></script> 
+<script src="../js/drag.js"></script> 
+<script language='javascript'>
+var li="";var tx="0";
+function lod(){
+
+for(i=0; i<1500;i=i+50){li+="<line style='stroke:gray' x1=0 y1="+i+" x2=1500 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=1500 x2="+i+" />";
+ }
+ for(i=0; i<1500;i=i+5){li+="<line style='stroke:#cfc' x1=0 y1="+i+" x2=1500 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=1500 x2="+i+" />";
+ }
+
+for(i=-15;i<15;i++){tx +="<text x='5' y="+i*50+" transform='translate(750,700)' style='font-size:10px'>"+-i+"</text><text y='15' x="+(3+i*50)+" transform='translate(750,700)' style='font-size:10px'>"+i+"</text>"}
+
+for(i=-30; i<30; i++){
+for(j=-30; j<30; j++){
+
+li+="<circle cx="+j*50+" cy="+i*50+" r=2 fill='#bbb' style='cursor:pointer' onclick='point(this)' onmousemove='move(this)'  onmouseout='outt(this)'/>";
+}
+}
+
+
+
+
+
+box.innerHTML="<svg  width=1500 height=1500 style=''>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=700 x2=1500 y2=700 /><line style='stroke:black;stroke-width:2' x1=750 y1=0 x2=750 y2=1500 />"+tx+"<g id='g1' ></g><g id='g2'  style='cursor:pointer'></g><g id='g3' ></g></svg>";
+graphbox.scrollTop=500;
+graphbox.scrollLeft=600;
+}
+
+
+//---------
+
+
+//------------------
+var gn=0;
+function min(){
+gn=1;
+box2.style.left='450px';
+box2.style.top='-400px';
+box2.style.display='block';
+box3.style.display='none';
+
+eq1.innerHTML='y=x&sup2;';
+eq2.innerHTML='y=x&sup2;';
+yval.innerHTML='0';
+ua.innerHTML= 'අවම අගය';
+uaval.innerHTML= 0;
+eqq1.innerHTML='<i>x</i> = 0';
+eqq2.innerHTML=' 0';
+}
+function max(){
+box3.style.left='450px';
+box3.style.top='450px';
+gn=2;
+box3.style.display='block';
+box2.style.display='none';
+
+eq1.innerHTML='y=-x&sup2;';
+eq2.innerHTML='y=-x&sup2;';
+yval.innerHTML='0';
+ua.innerHTML= 'උපරිම අගය';
+uaval.innerHTML= 0;
+
+eqq1.innerHTML='<i>x</i> = 0';
+eqq2.innerHTML=' 0';
+}
+function cl(){
+gn=0;
+box3.style.display='none';
+box2.style.display='none';
+eq1.innerHTML='&nbsp;';
+eq2.innerHTML='';
+yval.innerHTML='';
+ua.innerHTML= 'උපරිම/අවම';
+uaval.innerHTML='';
+eqq1.innerHTML='';
+eqq2.innerHTML='';
+}
+//----------------
+
+
+
+
+//------------------
+
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h2>ප්‍රස්තාරයක සමීකරණය සොයමු.</h2>
+
+<div  id='graphbox' style='position:absolute;;width:375px;height:320px;overflow:hidden;border:solid thin;cursor:move;'  class="dragscroll" >
+<span id='box'></span>
+
+<span style='position:absolute;top:-150px;left:-150px;display:none;' id='box2' width='1500px' height='1500px'  onclick='drg1()'>
+
+<svg height='1500px' width='1500px' style='background:transparent'> <g id='g12' ></g>
+<g id='crect1'></g>
+<script>
+var c1=-14;var d1=100;
+
+var b1=0;
+var bval1=-1; var cval1;
+var xxx1; var yyy1;
+
+var a1=1;
+cval1=-1*(bval1*bval1)+c1;
+xxx1= (bval1*50)+350; yyy1 =(cval1*-50)+350;
+
+
+for(i=-750;i<850; i++){b1=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a1)/50);
+lin.setAttribute("x2",(b1*-1));
+lin.setAttribute("y2",((b1*b1*-1)*a1)/50);
+lin.setAttribute("stroke",'red');
+lin.setAttribute("transform","translate("+xxx1+","+yyy1+")");
+g12.appendChild(lin);
+}
+
+
+</script>
+<span id='cor' style='position:absolute;top:150px;left:0px'></span>
+</svg></span>
+<span style='position:absolute;top:0px;left:0px;display:none' id='box3' width='' height=''  onclick='drg2()'>
+<svg height='1000px' width='1000px' style=''> <g id='g22' ></g>
+
+<script>
+var c2=0;var d2=50;
+
+var b2=0;
+var bval2=-1; var cval2;
+var xxx2; var yyy2;
+
+var a2=-1;
+cval2=-2*(bval2*bval2)+c2;
+xxx2= (bval2*50)+350; yyy2 =(cval2*-50)+150;
+
+
+for(i=-700;i<700; i++){b2=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a2)/50);
+lin.setAttribute("x2",(b2*-1));
+lin.setAttribute("y2",((b2*b2*-1)*a2)/50);
+lin.setAttribute("stroke","blue");
+lin.setAttribute("transform","translate("+xxx2+","+yyy2+")");
+g22.appendChild(lin);
+}
+
+function drg1(){
+var x1=(parseInt(box2.style.left)-450)/50;var y1=(parseInt(box2.style.top)+400)/-50;
+
+var x2=(x1*2); var y2=((x1*x1)+y1);
+
+var nx1=x1*-1; var ny1=y1;
+var nx2=x2*-1; var ny2=y2;
+
+if(nx1==0){nx1='';}
+else if(nx1>0){nx1="+"+nx1}
+else{nx1=nx1}
+
+if(ny1==0){ny1='';}
+else if(ny1>0){ny1="+"+ny1}
+else{ny1=ny1}
+
+if(nx2==0){nx2='';}
+else if(nx2==1){nx2='+x';}
+else if(nx2==-1){nx2='-x';}
+else if(nx2>0){nx2="+"+nx2+'x'}
+else{nx2=nx2+'x'}
+
+if(ny2==0){ny2='';}
+else if(ny2>0){ny2="+"+ny2}
+else{ny2=ny2}
+
+eq1.innerHTML="y = (x"+nx1+")&sup2;"+ny1 ;
+eq2.innerHTML=" y = x&sup2;"+(nx2)+ ny2;
+
+
+var na=1; var nb=(x2*-1) ; var nc=y2;
+mx1= Math.sqrt((nb*nb)-(4*na*nc));
+mx2= Math.sqrt((nb*nb)-(4*na*nc))*-1;
+
+mmx1= (((nb*-1)+(mx1))/(2*na)).toFixed(1);
+mmx2= (((nb*-1)+(mx2))/(2*na)).toFixed(1);
+
+if(mmx1=='NaN'){mmx1='මූල නැත' ;mmx2='' ;}
+eqq1.innerHTML = 'x = ' + x1 ;
+eqq2.innerHTML = mmx1+','+ mmx2 ;
+
+yval.innerHTML= nc;
+ua.innerHTML='අවම අගය ';
+uaval.innerHTML= y1;
+
+}
+
+function drg2(){
+var x1=(parseInt(box3.style.left)-450)/50;var y1=(parseInt(box3.style.top)-450)/-50;
+
+
+var x2=(x1*-2); var y2=((x1*x1)*-1+y1);
+
+var nx1=x1*-1; var ny1=y1;
+var nx2=x2*-1; var ny2=y2;
+
+if(nx1==0){nx1='';}
+else if(nx1>0){nx1="+"+nx1}
+else{nx1=nx1}
+
+if(ny1==0){ny1='';}
+else if(ny1>0){ny1="+"+ny1}
+else{ny1=ny1}
+
+if(nx2==0){nx2='';}
+else if(nx2==1){nx2='+x';}
+else if(nx2==-1){nx2='-x';}
+else if(nx2>0){nx2="+"+nx2+'x'}
+else{nx2=nx2+'x'}
+
+if(ny2==0){ny2='';}
+else if(ny2>0){ny2="+"+ny2}
+else{ny2=ny2}
+
+eq1.innerHTML="y = -(x"+nx1+")&sup2;"+ny1 ;
+eq2.innerHTML=" y = -x&sup2;"+(nx2)+ ny2;
+
+
+
+var na=-1; var nb=(x2*-1) ; var nc=y2;
+mx1= Math.sqrt((nb*nb)-(4*na*nc));
+mx2= Math.sqrt((nb*nb)-(4*na*nc))*-1;
+
+mmx1= (((nb*-1)+(mx1))/(2*na)).toFixed(1);
+mmx2= (((nb*-1)+(mx2))/(2*na)).toFixed(1);
+
+if(mmx1=='NaN'){mmx1='මූල නැත' ;mmx2='' ;}
+eqq1.innerHTML = 'x = ' + x1 ;
+eqq2.innerHTML = mmx1 +', '+mmx2 ;
+
+yval.innerHTML= nc;
+ua.innerHTML='උපරිම අගය ';
+uaval.innerHTML= y1;
+}
+
+
+
+function up(){
+if(gn==1){
+box2.style.top=(parseInt(box2.style.top)-25)+'px';
+drg1();
+}
+if(gn==2){
+box3.style.top=(parseInt(box3.style.top)-25)+'px';
+drg2();
+}
+
+}
+function dow(){
+if(gn==1){
+box2.style.top=(parseInt(box2.style.top)+25)+'px';
+drg1();
+}
+if(gn==2){
+box3.style.top=(parseInt(box3.style.top)+25)+'px';
+drg2();
+}
+}
+function rig(){
+if(gn==1){
+box2.style.left=(parseInt(box2.style.left)+25)+'px';
+drg1();
+}
+if(gn==2){
+box3.style.left=(parseInt(box3.style.left)+25)+'px';
+drg2();
+}
+}
+function lef(){
+if(gn==1){
+box2.style.left=(parseInt(box2.style.left)-25)+'px';
+drg1();
+}
+if(gn==2){
+box3.style.left=(parseInt(box3.style.left)-25)+'px';
+drg2();
+}
+}
+</script>
+
+</svg></span>
+
+
+<script>
+
+</script>
+
+
+
+
+</div>
+<table border=1 width='378px' borderColor='gray' style='position:absolute;top:400px;border-collapse:collapse;font-family:consolas;font-size:14px'>
+<tr>
+
+<th  id='eq1' style='color:red;width:190px' bgcolor='#ddf'>&nbsp;</th>
+<th  id='eq2' style='color:red;' bgcolor='#ffb'>&nbsp;</th>
+
+</tr>
+<tr>
+<th><span>සමමිතික අක්ෂය </span> <span id='eqq1' style='color:red;'> </span> </th>
+<th><span><i>y</i> අක්ෂය කපන අගය </span> <span id='yval' style='color:red;'> </span> </th></tr>
+
+<tr>
+<tr>
+
+<th><span id='ua'>උපරිම/අවම</span> <span id='uaval' style='color:red;'></span></th>
+<th><span>මූලයන් </span><span id='eqq2' style='color:red;'>&nbsp;</span></th>
+
+</tr>
+
+<th>පරාවලය තෝරන්න. &darr; </th>
+<th><button onclick="up()" class='btn'>&uarr; </button></th>
+</tr>
+<tr><th><button onclick="min()" class='btn'>1</button><button onclick="max()" class='btn'>2</button><button onclick="cl()" class='btn'>0</button></th>
+<th><button onclick="lef()" class='btn'>&larr; </button>
+<button onclick="rig()" class='btn'>&rarr; </button>
+</th>
+</tr>
+<tr><th>පරාවලය ගෙන යන දිශාව &rarr; </th>
+
+<th><button onclick="dow()" class='btn'>&darr; </button></th>
+</tr>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+button{cursor:pointer}
+</style>
+
+<script language='javascript'>
+var n=0;
+function point(){
+n++;if(n>20){n=1}
+var arx1=new Array(0,0,0,2,-2,-2,0,2,-5,4,-1,3,0,0,3,0,2,3,2,1)
+var ary1=new Array(4,0,0,5,-2,4,3,7,-2,8,5,-5,1,2,-5,3,9,0,5,-3)
+var arx2=new Array(5,2,-1,-2,2,2,2,4,7,5,2,2,2,-3,2,3,5,1,3,4)
+var ary2=new Array(9,6,-3,-7,6,-4,7,13,4,-4,-1,1,9,-1,0,6,9,-6,6,6)
+
+
+var a1=arx1[n-1];
+var b1=ary1[n-1];
+var a2=arx2[n-1];
+var b2=ary2[n-1];
+point1.innerHTML="("+a1+", "+b1+")";
+point2.innerHTML="("+a2+", "+b2+")";
+
+yy.innerHTML="("+b2+") - ("+b1+")";
+xx.innerHTML="("+a2+") - ("+a1+")";
+
+yy1.innerHTML=b2-b1;
+xx1.innerHTML=a2-a1;
+var mm=(b2-b1)/(a2-a1);
+m.innerHTML=mm;
+
+cc1.innerHTML=b1+" - ("+(b2-b1)/(a2-a1)+")("+a1+")";
+cc2.innerHTML=b1+" - ("+((b2-b1)/(a2-a1))*a1+")";
+var cc=b1-((b2-b1)/(a2-a1)*a1);
+c.innerHTML=cc
+if(mm==1){txt1.innerHTML="<i>y = </i><i>x </i> + "+cc;}
+else if(mm==-1){txt1.innerHTML="<i>y = </i>-<i>x </i> + "+cc;}
+else if(mm==0){txt1.innerHTML="<i>y</i> = "+cc;}
+
+else if(cc==0){txt1.innerHTML="<i>y = </i>"+mm+"<i>x </i> ";}
+else if(cc<0){txt1.innerHTML="<i>y = </i>"+mm+"<i>x </i>  "+cc;
+}
+else{
+txt1.innerHTML="<i>y = </i>"+mm+"<i>x </i> + "+cc;
+}
+}
+
+
+
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h2>ලක්ෂ්‍යය දෙකක් දුන් විට ඒවා යාකෙරෙන ප්‍රස්තාරයේ අනුක්‍රමණය හා අන්තඃඛණ්ඩය සොයමු.</h2>
+
+
+<p>m හා c සොයන ආකාරය  නිරීක්ෂණය කරන්න. </p>
+
+<span id='box'></span>
+<table border=0 style='font-size:20px' width='350px'>
+<tr><th rowspan=2><button onclick='point()'>ලක්ෂ්‍යය</button></th><th >(x1, y1)</th><th rowspan=2>&nbsp;</th><th>(x2, y2)</th></tr>
+<tr><th id='point1'>&nbsp;</th><th id='point2'>&nbsp;</th></tr>
+
+<tr><td colspan=4><hr></td></tr>
+
+<tr><th rowspan=2>m = </th><th style='border-bottom:solid thin'>y2 - y1</th><th rowspan=2> = </th><th id='yy' style='border-bottom:solid thin'>&nbsp;</th></tr>
+<tr><th>x2 - x1 </th><th id='xx'>&nbsp;</th></tr>
+
+<tr><th rowspan=2>අනුක්‍රමණය </th><th style='border-bottom:solid thin' id='yy1'>&nbsp;</th><th rowspan=2> = </th><th id='m' rowspan=2>&nbsp;</th></tr>
+<tr><th id='xx1'>&nbsp;</th></tr>
+
+<tr><td colspan=4>x1, y1,හා m අගයන් y = mx + c ට ආදේශ කරමු.</td></tr>
+
+<tr ><th>c = </th><th>y - mx </th><th> = </th><th id='cc1'>&nbsp;</th></tr>
+<tr ><th>අන්තඃඛණ්ඩය</th><th id='cc2'>&nbsp;</th><th> = </th><th id='c'>&nbsp;</th></tr>
+</table>
+<p style='font-size:20px;color:red'><u>ප්‍රස්තාරයේ සමීකරණය </u></p>
+<span id='txt1' style='font-size:20px;color:red'></span>
+</body>
+</html>

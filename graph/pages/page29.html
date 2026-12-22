@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+button{cursor:pointer}
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<350;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<350;i=i+5){li+="<line stroke='#cfc' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ } 
+ 
+for(i=0; i<350;i=i+25){li+="<line style='stroke:black' x1=173 y1="+i+" x2=178 y2="+i+" /><line style='stroke:black' y1=173 x1="+i+" y2=178 x2="+i+" />";
+ } 
+for(i=1;i<14;i++){tx +="<text x='-15' y="+i*25+" transform='translate(175,0)' style='font-size:12px'>"+(7-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,173)' style='font-size:12px'>"+(i-7)+"</text>"}
+for(i=1; i<14; i++){
+for(j=1; j<14; j++){
+
+li+="<circle cx="+j*25+" cy="+i*25+" r=4 fill='#eee' style='cursor:pointer' onclick='point(this)' onmousemove='move(this)'  onmouseout='outt(this)'/>";
+}
+}
+li+="<line  stroke='red' id='lin' x1=-350 y1=175 x2=650 y2=175 /><circle  r=3 fill='red' id='circ' onmousedown='down()' onmouseup='up()' style='cursor:pointer'/><circle  r=3 fill='red' id='circ2' onmousedown='down2()' onmouseup='up2()' style='cursor:pointer'/>"
+box1.innerHTML="<svg  width=350 height=325 onmouseup='ups2()' style='border:solid thin'><g id='g1'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=175 x2=350 y2=175 /><line style='stroke:black;stroke-width:2' x1=175 y1=0 x2=175 y2=350 />"+tx+"<path d='M350,175 340,170 340,180 Z' stroke='black' /><path d='M175,0 170,10 180,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=335 y=192 style='font-style:italic;font-size:20px'>x</text><text x=350 y=350  id='titl' > </text><text x=350 y=350  id='titl2' ></text> <line stroke='red' x1=-25 y1=0 x2=-25 y2=350 id='lx'/></svg>";
+}
+
+function outt(me){
+me.setAttribute('fill','#eee');
+}
+
+var n=0;
+function move(me){
+me.setAttribute('fill','#aaa');
+
+
+
+
+
+}
+var num=0;var ty1=0;var tx1=0;
+function point(me){
+var ttx= eval((me.getAttribute('cx')/25)-7);
+var tty= eval(7-(me.getAttribute('cy')/25));
+num++;if(num>1){num=0}
+if(num==1){
+lx.setAttribute('x1',-25);
+lx.setAttribute('x2',-25);
+
+cc2.innerHTML="";
+cc3.innerHTML="";
+
+
+
+ty1=tty;tx1=ttx;
+circ.setAttribute('cx',me.getAttribute('cx'));
+circ.setAttribute('cy',me.getAttribute('cy'));
+titl.setAttribute('x',eval(me.getAttribute('cx'))+4)
+titl.setAttribute('y',eval(me.getAttribute('cy'))-4)
+titl.innerHTML= '('+ttx +', '+tty+')' ;
+
+
+lin.setAttribute('transform','translate(0,0)rotate(0, 175, 175)');
+
+
+//---------------
+circ2.setAttribute('cx',-100);
+circ2.setAttribute('cy',-100);
+
+titl2.innerHTML= '' ;
+//------------
+var a2=circ2.getAttribute('cx');
+var a1=circ.getAttribute('cx');
+var b2=circ2.getAttribute('cy');
+var b1=circ.getAttribute('cy');
+
+var m1=((b2-b1)/(a2-a1)*-1).toFixed(1);
+var c1=(((175-b1)/25)-(((a1-175)/25)*m1)).toFixed(1);
+if((parseInt(m1)-m1)==0 ){m1=parseInt(m1)}
+if((parseInt(c1)-c1)==0 ){c1=parseInt(c1)}
+
+txt1.innerHTML="" ;
+yy.innerHTML=tty;
+xx.innerHTML=ttx;
+
+y.innerHTML="";
+x.innerHTML="";
+m.innerHTML="";
+cc1.innerHTML="";
+cc2.innerHTML="";
+cc3.innerHTML="";
+
+
+}else{
+circ2.setAttribute('cx',me.getAttribute('cx'));
+circ2.setAttribute('cy',me.getAttribute('cy'));
+titl2.setAttribute('x',eval(me.getAttribute('cx'))+4)
+titl2.setAttribute('y',eval(me.getAttribute('cy'))-4)
+titl2.innerHTML= '('+ttx +', '+tty+')' ;
+//-----------------
+
+
+
+
+//-----------------
+var a2=circ2.getAttribute('cx');
+var a1=circ.getAttribute('cx');
+var b2=circ2.getAttribute('cy');
+var b1=circ.getAttribute('cy');
+
+var m1=((b2-b1)/(a2-a1)*-1).toFixed(1);
+var c1=(((175-b1)/25)-(((a1-175)/25)*m1)).toFixed(1);
+var mm1=((b2-b1)/(a2-a1)*-1);
+
+var cc1v=(((175-b1))-(((a1-175))*mm1));
+
+
+if((parseInt(m1)-m1)==0 ){m1=parseInt(m1)}
+if((parseInt(c1)-c1)==0 ){c1=parseInt(c1)}
+
+var dig=(3.14159265358979) / 180 ;
+var tn= (Math.atan( mm1 )/dig)*-1
+lin.setAttribute('transform','translate(0,'+(-cc1v)+')rotate('+tn+', 175, 175)');
+
+
+
+
+
+
+
+
+
+txt1.innerHTML="<i>y</i> = " + m1+"<i>x</i> + " +c1 ;
+yy.innerHTML+= " - ("+tty+")";
+xx.innerHTML+= " - ("+ttx+")";
+y.innerHTML=ty1-tty;
+x.innerHTML=tx1-ttx;
+var mm=((ty1-tty)/(tx1-ttx)).toFixed(1);
+m.innerHTML=" = " +mm;
+cc1.innerHTML=ty1 +" - (" +mm+"&times;"+tx1+")";
+cc2.innerHTML=ty1+" - ("+(mm*tx1).toFixed(1)+")";
+cc3.innerHTML=" = "+((ty1)-(mm*tx1)).toFixed(1);
+
+
+
+if(c1==0){txt1.innerHTML="<i>y</i> = " + m1+"<i>x</i> "}
+if(m1==0){txt1.innerHTML="<i>y</i> = "+c1;
+lx.setAttribute('x1',-25);
+lx.setAttribute('x2',-25);
+
+}
+else if(m1=='Infinity'){
+m.innerHTML="" ;
+cc2.innerHTML="";
+cc3.innerHTML="";
+
+txt1.innerHTML="<i>x</i> = "+ttx;
+lx.setAttribute('x1',me.getAttribute('cx'));
+lx.setAttribute('x2',me.getAttribute('cx'));
+
+
+}
+else if(m1=='-Infinity'){
+m.innerHTML="" ;
+cc2.innerHTML="";
+cc3.innerHTML="";
+txt1.innerHTML="<i>x</i> = "+ttx;
+lx.setAttribute('x1',me.getAttribute('cx'));
+lx.setAttribute('x2',me.getAttribute('cx'));
+
+
+}
+else{
+lx.setAttribute('x1',-25);
+lx.setAttribute('x2',-25);}
+
+
+}
+}
+
+
+
+
+
+//-------------
+
+
+
+
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h2>ලක්ෂ්‍යය දෙකක් දුන් විට ශ්‍රිතය සොයමු.</h2>
+
+
+<p>m හා c සොයන අයුරුත්  ප්‍රස්තාරයත් නිරීක්ෂණය කරන්න. </p>
+<div style='width:350px;height:325px;'
+	onmousemove='test(event)' id='box1'></div>
+<table >
+<tr><th rowspan=2>m = </th><th style='border-bottom:solid thin'>y2 - y1</th><th rowspan=2> = </th><th id='yy' style='border-bottom:solid thin'>&nbsp;</th><th rowspan=2> = </th><th id='y' style='border-bottom:solid thin'>&nbsp;</th><th rowspan=2 id='m'>&nbsp;</th></tr>
+<tr><th>x2 - x1 </th><th id='xx'>&nbsp;</th><th id='x'>&nbsp;</th></tr>
+<tr><td colspan=8><hr></td>
+<tr style='border:solid'><th>c = </th><th>y - mx </th><th> = </th><th id='cc1'>&nbsp;</th><th> = </th><th id='cc2'>&nbsp;</th><th id='cc3'>&nbsp;</th></tr>
+</table>
+<span id='txt1' style='font-size:18px;color:red'></span>
+</body>
+</html>

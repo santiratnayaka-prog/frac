@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<375;i=i+25){li+="<line style='stroke:gray;' x1="+i+" y1=45  x2="+i+" y2= 55 />";
+ }
+ for(i=0; i<375;i=i+25){li+="<circle style='stroke:gray;cursor:pointer;fill:gray' cx="+i+" cy=50  r=2 onclick='point(this)'/>";
+ }
+
+for(t=-6; t<8; t++){tx +="<text x="+(172+t*25)+" y=70 style='font-size:12px'>"+t+"</text>"}
+
+box1.innerHTML="<svg  width=375 height=90 style='border:solid thin'>"+li+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' stroke='black' /><circle  id='circ' cx=175 cy=50 r=4 stroke='blue' /><g id='g1' ></g><g id='g2' ></g><g id='g3' ></g></svg>";
+circ.setAttribute('cx',-50);
+
+for(i=0; i<375;i=i+25){li2+="<line style='stroke:gray;' x1="+i+" y1=45  x2="+i+" y2= 55 />";
+ }
+for(i=0; i<375;i=i+25){li2+="<circle style='stroke:gray;cursor:pointer;fill:gray' cx="+i+" cy=50  r=2 />";
+ }
+
+box2.innerHTML="<svg  width=375 height=80 style='border:solid thin'>"+li2+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' stroke='black' /><circle  id='circ2' cx=175 cy=50 r=4 stroke='blue' /><g id='g4' ></g><g id='g5' ></g><g id='g6' ></g></svg>";
+circ2.setAttribute('cx',-50);
+
+
+}
+var num=0;
+function graph1(){
+
+num=Math.floor(Math.random()*14);
+point1.innerHTML=  "<i>x</i> = " + (num - 6);
+g1.setAttribute('style','display:none');
+g2.setAttribute('style','display:none');
+circ.setAttribute('cx',-50);
+}
+var cn=0;var wn=0;
+function point(me){
+
+circ.setAttribute('cx',me.getAttribute('cx'));
+ if(me.getAttribute('cx')==(25+(num)*25)){
+ var cr=document.createElementNS('http://www.w3.org/2000/svg','path');
+ cr.setAttribute('d','M150,80 155,85 165,70');
+ cr.setAttribute('fill','none');
+ cr.setAttribute('stroke','red');
+ cr.setAttribute('style','stroke-width:2');
+ g1.appendChild(cr);
+ g1.setAttribute('transform',"translate("+(me.getAttribute('cx')-150)+",0)");
+ g2.setAttribute('style','display:none');
+  g1.setAttribute('style','display:block');
+  cn++;
+  cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn + " &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn+ "</span>";
+ }else{
+ var cr2=document.createElementNS('http://www.w3.org/2000/svg','path');
+ cr2.setAttribute('d','M150,70 165,85 M165,70 150,85');
+ cr2.setAttribute('fill','none');
+ cr2.setAttribute('stroke','red');
+ cr2.setAttribute('style','stroke-width:2');
+ g2.appendChild(cr2);
+ g2.setAttribute('transform',"translate("+(me.getAttribute('cx')-150)+",0)");
+ g1.setAttribute('style','display:none');
+  g2.setAttribute('style','display:block');
+  wn++;
+  cw.innerHTML= "නිවැරදි පිළිතුරු ගණන :- " + cn + "  &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn+ "</span>";
+ }
+}
+
+function graph2(){
+but.disabled=false;txt.focus();
+var num=Math.floor(Math.random()*14);
+circ2.setAttribute('cx',25+(num)*25);
+c2.innerHTML='';txt.value='';
+}
+//-------------
+var cn2=0;var wn2=0;
+function check(){
+but.disabled=true;
+if((eval(txt.value)+7)*25 == circ2.getAttribute('cx')){
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+cn2++;
+cw2.innerHTML= " නැවැරදි පිළිතුරු ගණන :- " + cn2 + " &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}else{
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,0 Q6,8 20,20 M20,0 0,20' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+wn2++;
+cw2.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}
+
+
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 class='h3'>සංඛ්‍යා රේඛාව මත සංඛ්‍යා නිරූපණය - අභ්‍යාස.</h3>
+<p>පහත බටනය ක්ලික් කර සංඛ්‍යාවක් ලබා ගන්න. <br>පසුව සංඛ්‍යා රේඛාවේ නියමිත ස්ථානයට ක්ලික් කර එය නිරූපණය කරන්න.</p>
+<span id='box1'> </span>
+<br><br>
+<button onclick="graph1()" class='btn' >සංඛ්‍යාව</button>  &nbsp; &nbsp;
+<span id='point1'style='font-size:18px'></span><br><br><span id='cw'style='font-size:18px;'></span>
+<hr>
+<p>බටනය මගින් ලක්ෂයක් ලබා එහි අගය ඇතුළත් කර හරි වැරදි බලන්න.</p>
+<span id='box2'> </span>
+<br><br>
+<button onclick="graph2()" class='btn' >ලක්ෂ්‍යය</button>  &nbsp; &nbsp;
+<input type='text'  id='txt' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> &nbsp; &nbsp;<span id='c2'></span> &nbsp; &nbsp;<button onclick="check()" class='btn' id='but' disabled='disabled'>හරි වැරදි</button> 
+<br><br><span id='cw2'style='font-size:18px;'></span>
+
+</body>
+</html>

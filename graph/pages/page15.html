@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<350;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<350;i=i+25){li+="<line style='stroke:black' x1=173 y1="+i+" x2=178 y2="+i+" /><line style='stroke:black' y1=173 x1="+i+" y2=178 x2="+i+" />";
+ } 
+for(i=1;i<14;i++){tx +="<text x='-15' y="+i*25+" transform='translate(175,0)' style='font-size:12px'>"+(7-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,173)' style='font-size:12px'>"+(i-7)+"</text>"}
+
+
+box1.innerHTML="<svg  width=350 height=350 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=175 x2=350 y2=175 /><line style='stroke:black;stroke-width:2' x1=175 y1=0 x2=175 y2=350 />"+tx+"<path d='M350,175 340,170 340,180 Z' stroke='black' /><path d='M175,0 170,10 180,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=335 y=192 style='font-style:italic;font-size:20px'>x</text><circle cx=-25 cy=-25 r=4 fill='red' id='circ'/><text x=350 y=350  id='titl' >-, -</text></svg>";
+}
+
+var xx=1; var yy=1;var cn=0;var wn=0;
+
+
+
+function point2(){
+but.disabled=false;
+xx = (0+Math.floor(Math.random()*12))-6; 
+yy = (0+Math.floor(Math.random()*12))-6 ;
+circ.setAttribute('cx',(175+(xx*25)));
+circ.setAttribute('cy',(yy*-25)+175);
+txtx.value='';txtx.focus();
+txty.value='';
+c2.innerHTML="";
+xy.innerHTML="";
+}
+var cn2=0;var wn2=0;
+function check(){
+but.disabled=true;
+xy.innerHTML= "("+txtx.value+", "+txty.value+")";
+if(txtx.value ==xx && txty.value ==yy ){
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+cn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " <br>&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; වැරදි  පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}else{
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,0 Q6,8 20,20 M20,0 0,20' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+wn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " <br>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; වැරදි  පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}
+
+
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 style='color:blue'>කාටිසීය තලය මත ලක්ෂ්‍ය ලකුණු කිරීම අභ්‍යාස - 4.</h3>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;බටනය මගින් ලක්ෂ්‍යයක් ලබා ගන්න. එහි ඛණ්ඩංක ලියා හරි වැරදි බලන්න .</p>
+<span id='box1'> </span>
+<br>
+<button onclick='point2()' class='btn'>ලක්ෂ්‍ය</button>
+&nbsp; &nbsp; <i>x</i> = <input type='text'  id='txtx' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> &nbsp; &nbsp;&nbsp; &nbsp; <i>y<i>= <input type='text'  id='txty' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> <span id='xy' style='font-size:18px'></span>&nbsp; &nbsp;<span id='c2'></span> 
+<hr>
+<button onclick="check()" class='btn' id='but' disabled='disabled'>හරි වැරදි</button> 
+&nbsp; &nbsp;<span id='cw' style='font-size:18px'></span>
+</body>
+</html>

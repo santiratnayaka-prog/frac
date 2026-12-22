@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+button{cursor:pointer}
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<350;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<350;i=i+5){li+="<line stroke='#cfc' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ } 
+ 
+for(i=0; i<350;i=i+25){li+="<line style='stroke:black' x1=173 y1="+i+" x2=178 y2="+i+" /><line style='stroke:black' y1=173 x1="+i+" y2=178 x2="+i+" />";
+ } 
+ 
+ for(i=1; i<14; i++){
+for(j=1; j<14; j++){
+
+li+="<circle cx="+j*25+" cy="+i*25+" r=3 fill='#eee' style='cursor:pointer;' onclick='point(this)' onmousemove='move(this)' onmouseout='out(this)'  />";
+}
+}
+ 
+ 
+for(i=1;i<14;i++){tx +="<text x='-15' y="+i*25+" transform='translate(175,0)' style='font-size:12px'>"+(7-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,173)' style='font-size:12px'>"+(i-7)+"</text>"}
+
+box1.innerHTML="<svg  width=350 height=325 style='border:solid thin' ><g id='newg'></g><g id='newg2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=175 x2=350 y2=175 /><line style='stroke:black;stroke-width:2' x1=175 y1=0 x2=175 y2=350 />"+tx+"<path d='M350,175 340,170 340,180 Z' stroke='black' /><path d='M175,0 170,10 180,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=335 y=192 style='font-style:italic;font-size:20px'>x</text><g id='g1'></g><g id='g2'></g><g id='g3'></g><g id='g4'></g><text x=350 y=350  id='titl' >-, -</text><text x=350 y=350  id='titl2' ></text></svg>";
+}
+
+
+var cl=0;
+var n1=0;
+var ar1,ar2,ar3,ar4,ar5,ary1,ary2,ar6,ar7,ay1,ay2;
+
+function graph1(){
+
+//var col=new Array('red','green','blue');
+//cl++;if(cl>3){cl=1}
+n1++;if(n1>5){n1=1;
+g4.removeChild(g4.firstChild)
+g3.removeChild(g3.firstChild)
+}
+
+ar1=new Array(3,4,1,-2,-2);
+ar2=new Array(1,1,-2,-4,6);
+
+ary1= new Array(400,200,800,-800,-750);
+ary2= new Array(-300,-150,-600,1300,650);
+
+
+ay1= new Array(-450,-475,425,400,-300);
+ay2= new Array(250,225,-275,-300,50);
+
+
+
+ar4=new Array('<i>x</i> - <i>y</i> = 2','<i>x</i> - 2<i>y</i> = 2','2<i>x</i> - <i>y</i> = 4','3<i>x</i> + <i>y</i> = -10','2<i>x</i> + <i>y</i> = 2');
+
+ar5=new Array('<i>x</i> + <i>y</i> = 4','<i>x</i> + <i>y</i> = 5','<i>x</i> - <i>y</i> = 3','<i>x</i> - <i>y</i> = 2','<i>x</i> + 2<i>y</i> = 10');
+
+ar6=new Array('<i>y</i> = <i>x</i> - 2','<i>y</i> = 0.5<i>x</i> - 1','<i>y</i> = 2<i>x</i> - 4','<i>y</i> = -3<i>x</i> - 10','<i>y</i> = -2<i>x</i> + 2');
+
+ar7=new Array('<i>y</i> = -<i>x</i> + 4','<i>y</i> = -<i>x</i> + 5','<i>y</i> = <i>x</i> - 3','<i>y</i> = <i>x</i> - 2','<i>y</i> = -0.5<i>x</i> + 5');
+
+
+but1.innerHTML= "සමගාමී "+ n1 ;
+
+
+
+var newl,new2;
+
+var grap=document.createElementNS('http://www.w3.org/2000/svg','line');
+grap.setAttribute('x1',-350);
+grap.setAttribute('y1',(ary1[n1-1]));
+grap.setAttribute('x2',350);
+grap.setAttribute('y2',(ary2[n1-1]));
+grap.setAttribute('transform','translate(175,175)');
+grap.setAttribute('stroke','red');
+grap.setAttribute('style','stroke-width:1');
+g3.appendChild(grap);
+
+
+
+var grap=document.createElementNS('http://www.w3.org/2000/svg','line');
+grap.setAttribute('x1',-350);
+grap.setAttribute('y1',(ay1[n1-1]));
+grap.setAttribute('x2',350);
+grap.setAttribute('y2',(ay2[n1-1]));
+grap.setAttribute('transform','translate(175,175)');
+grap.setAttribute('stroke','blue');
+grap.setAttribute('style','stroke-width:1');
+g4.appendChild(grap);
+
+
+
+newg.innerHTML="<circle cx="+(175+(25*ar1[n1-1]))+" cy="+(175-(25*ar2[n1-1]))+" r=5  fill='black'/>"
+
+
+
+
+
+
+
+if(n1>1){
+g3.removeChild(g3.firstChild)
+g4.removeChild(g4.firstChild)
+}
+
+eq1.innerHTML=ar4[n1-1];
+eq2.innerHTML=ar5[n1-1];
+gr1.innerHTML=ar6[n1-1];
+gr2.innerHTML=ar7[n1-1];
+}
+
+function move(me){
+var ttx= (me.getAttribute('cx')/25)-7;
+var tty= 7-(me.getAttribute('cy')/25);
+titl.setAttribute('x',eval(me.getAttribute('cx'))+4)
+titl.setAttribute('y',eval(me.getAttribute('cy'))-4)
+titl.innerHTML= '('+ttx +', '+tty+')' ;
+
+if(ttx==ar1[n1-1] && tty==ar2[n1-1]){
+bx2.innerHTML='<i>x</i>  = '+ttx+"&nbsp; &nbsp; &nbsp; &nbsp; <i>y</i>   = <span style=''>"+tty+"</span>" ;
+bx1.innerHTML='විසඳුම';
+bx2.style.borderBottom='double';
+}
+
+}
+function out(me){titl.innerHTML="";bx2.innerHTML="";bx1.innerHTML="&nbsp"; }
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h2> සමගාමී සමීකරණ.</h2>
+<button onclick='graph1()' id='but1' class='btn'>අරඹන්න</button> <span> &nbsp; &nbsp; සමීකරණවලට ගැළපෙන ප්‍රස්තාර ලබා ගන්න.</span><hr>
+<table border=1 style='border-collapse:collapse' width='352px'>
+<tr><th colspan=2>සමීකරණ</th><th colspan=2>ප්‍රස්තාර</th></tr>
+<tr><td id='eq1' style='color:red;font-size:16px;'></td><td id='eq2' style='color:blue;font-size:16px;'></td><td id='gr1' style='color:red;font-size:16px;'></td><td id='gr2' style='color:blue;font-size:16px;'></td></tr>
+</table>
+
+
+<span id='box1' onmousemove='move(event)'> </span>
+<span>මවුසය ගෙන යමින් ඡේදන ලක්ෂය සොයා ගන්න.</span><br>
+<span id='bx1' style='font-size:18px'></span><br>
+<span id='bx2' style='font-size:20px;color:blue;font-weight:bolder'></span>
+<span>&nbsp;</span>
+</body>
+</html>

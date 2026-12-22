@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line style='stroke:gray' x1=25 y1="+i+" x2=300 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=275 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=22 y1="+i+" x2=27 y2="+i+" /><line style='stroke:black' y1=273 x1="+i+" y2=278 x2="+i+" />";
+ } 
+for(i=1;i<11;i++){tx +="<text x='-13' y="+i*25+" transform='translate(25,30)' style='font-size:12px'>"+(10-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(18,273)' style='font-size:12px'>"+i+"</text>"}
+
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=275 x2=300 y2=275 /><line style='stroke:black;stroke-width:2' x1=25 y1=0 x2=25 y2=300 />"+tx+"<path d='M300,275 290,270 290,280 Z' stroke='black' /><path d='M25,0 20,10 30,10 Z' stroke='black' /><text x=10 y=10 style='font-style:italic;font-size:20px'>y</text><text x=290 y=294 style='font-style:italic;font-size:20px'>x</text><g id='g1'></g><g id='g2'></g></svg>";
+}
+var n=0;
+
+function graph1(){n++;if(n>1){n=1;g1.removeChild(g1.firstChild);g2.removeChild(g2.firstChild);}
+
+var ar= new Array('A','A','B','C','D','E','F','G','H','J','K','L','M');
+var xx = 1+Math.floor(Math.random()*11); 
+var yy = 1+Math.floor(Math.random()*11); 
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute('cx',25*xx);
+dot.setAttribute('cy',25*yy);
+dot.setAttribute('r',4);
+dot.setAttribute('fill','red');
+g1.appendChild(dot);
+
+var tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+tx.setAttribute('x',(25*xx+4));
+tx.setAttribute('y',(25*yy-4));
+tx.innerHTML=ar[xx];
+g2.appendChild(tx);
+
+
+txt1.innerHTML= ar[xx];
+txt2.innerHTML= xx-1;
+txt3.innerHTML= 11-yy;
+txt4.innerHTML= '('+ (xx-1) + ', '+(11-yy)+')';
+}
+
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3>කාටිසීය තලයක ලක්ෂ්‍ය ලකුණු කිරීම හා කියවීම.</h3>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;බටනය ක්ලික් කර ලක්ෂ්‍ය ලබා ගන්න. ඒවා කියවන ආකාරය පහත වගුවෙහි දැක්වේ.හොඳින් විමසා බලන්න.</p>
+<span id='box1'> </span>
+<br><br>
+<button onclick="graph1()" class='btn' >ලක්ෂ්‍ය</button>  <br><br>
+
+<table border=1 style='border-collapse: collapse;font-size:16px' width='350px'>
+<tr><th>ලක්ෂ්‍යය</th><th>x ඛණ්ඩංකය</th><th>y ඛණ්ඩංකය</th><th>ඛණ්ඩංක</th></tr>
+<tr><th id='txt1'></th><th id='txt2'></th><th id='txt3'></th><th id='txt4'></th></tr>
+</table>
+<span id='box2'> </span>
+
+
+</body>
+</html>

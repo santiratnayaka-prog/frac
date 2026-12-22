@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=25 y1="+i+" x2=300 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=275 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=22 y1="+i+" x2=27 y2="+i+" /><line style='stroke:black' y1=273 x1="+i+" y2=278 x2="+i+" />";
+ } 
+for(i=1;i<11;i++){tx +="<text x='-13' y="+i*25+" transform='translate(25,30)' style='font-size:12px'>"+(10-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(18,273)' style='font-size:12px'>"+i+"</text>"}
+for(i=1; i<12; i++){
+for(j=1; j<12; j++){
+
+li+="<circle cx="+j*25+" cy="+i*25+" r=4 fill='#ccc' style='cursor:pointer;' onclick='point(this)' onmousemove='move(this)'  />";
+}
+}
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=275 x2=300 y2=275 /><line style='stroke:black;stroke-width:2' x1=25 y1=0 x2=25 y2=300 />"+tx+"<path d='M300,275 290,270 290,280 Z' stroke='black' /><path d='M25,0 20,10 30,10 Z' stroke='black' /><text x=10 y=10 style='font-style:italic;font-size:20px'>y</text><text x=290 y=294 style='font-style:italic;font-size:20px'>x</text><circle cx=25 cy=275 r=4 fill='red' id='circ'/><text x=300 y=300  id='titl' >-, -</text></svg>";
+}
+
+
+function point(me){
+circ.setAttribute('cx',me.getAttribute('cx'));
+circ.setAttribute('cy',me.getAttribute('cy'));
+box2.innerHTML="රතු පාටින් දැක්වෙන ලක්ෂයේ <b><i>x</i> ඛණ්ඩාංකය "+((me.getAttribute('cx')/25)-1)+"</b> සහ <br><b><i>y</i> ඛණ්ඩාංකය "+(11-(me.getAttribute('cy')/25))+ " &nbsp; ලෙසද </b> එහි <b>ඛණ්ඩාංක( " +((me.getAttribute('cx')/25)-1)+", "+(11-(me.getAttribute('cy')/25)) +") </b>ලෙසද දක්වයි.";
+box3.style.display='block';
+}
+var n=0;
+function move(me){n++;if(n>1){n=1;g1.removeChild(g1.firstChild);g2.removeChild(g2.firstChild)}
+var ttx= (me.getAttribute('cx')/25)-1;
+var tty= 11-(me.getAttribute('cy')/25);
+var ln1=document.createElementNS('http://www.w3.org/2000/svg','line');
+ln1.setAttribute('x1',me.getAttribute('cx'));
+ln1.setAttribute('y1',me.getAttribute('cy'));
+ln1.setAttribute('x2',me.getAttribute('cx'));
+ln1.setAttribute('y2',275);
+ln1.setAttribute('stroke','blue');
+ln1.setAttribute('stroke-width',2);
+ln1.setAttribute('stroke-dasharray',"5,5");
+g1.appendChild(ln1);
+var ln2=document.createElementNS('http://www.w3.org/2000/svg','line');
+ln2.setAttribute('x1',me.getAttribute('cx'));
+ln2.setAttribute('y1',me.getAttribute('cy'));
+ln2.setAttribute('y2',me.getAttribute('cy'));
+ln2.setAttribute('x2',25);
+ln2.setAttribute('stroke','blue');
+ln2.setAttribute('stroke-width',2);
+ln2.setAttribute('stroke-dasharray',"5,5");
+g2.appendChild(ln2);
+titl.setAttribute('x',eval(me.getAttribute('cx'))+4)
+titl.setAttribute('y',eval(me.getAttribute('cy'))-4)
+titl.innerHTML= '('+ttx +', '+tty+')' ;
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h2>කාටිසීය තලය(ඛණ්ඩාංක තලය).</h2>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;මෙහි එකිනෙකට ලමිබවූ සංඛ්‍යා රේඛා දෙකකි. තිරස් රේඛාව <b><i>x</i>- අක්ෂය </b>ලෙසද සිරස් රේඛාව <b><i>y</i>- අක්ෂය </b>ලෙසද හැදින්වේ. කාටීසීය තලය මත ලක්ෂ්‍ය ලකුණු කරන ආකාරය හා ඒවායේ ඛණ්ඩාංක දක්වන ආකාරය ඉගෙන ගන්න.</p>
+<span id='box1'> </span>
+<br>
+<span id='box2'> කාටිසීය තලයේ ලක්ෂ්‍යක් මත ක්ලික් කර එහි <i>x</i> ඛණ්ඩාංකය හා <i>y</y> ඛණ්ඩාංකය ඉගෙන ගන්න.</span>
+<br><br>
+<span id='box3' style='display:none'><u> (0, 0) මූල ලක්ෂය ලෙස හැදින් වේ.</u></span>
+
+
+</body>
+</html>

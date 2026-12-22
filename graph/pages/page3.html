@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<375;i=i+25){li+="<line style='stroke:gray' x1="+i+" y1=45  x2="+i+" y2= 55 />";
+ }
+ for(i=0; i<375;i=i+25){li2+="<line style='stroke:gray' x1="+(i+12.5)+" y1=47  x2="+(i+12.5)+" y2= 53 />";
+ }
+ 
+
+for(t=-6; t<8; t++){tx +="<text x="+(172+t*25)+" y=70 style='font-size:12px'>"+t+"</text>"}
+
+box1.innerHTML="<svg  width=375 height=100 style='border:solid thin'>"+li+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' strke='black' /><circle  id='circ' cx=175 cy=50 r=4 stroke='blue' /><g id='g1' ></g><g id='g2' ></g><g id='g3' ></g></svg>";
+box2.innerHTML="<svg  width=375 height=100 style='border:solid thin'>"+li+li2+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' strke='black' /><circle  id='circ2' cx=175 cy=50 r=4 stroke='blue' /><g id='g1' ></g><g id='g2' ></g><g id='g3' ></g></svg>";
+}
+var n=0;
+function graph1(){
+var num=Math.floor(Math.random()*14);
+point1.innerHTML=  "<i>x</i> = " + (num - 6);
+circ.setAttribute('cx',25+(num)*25);
+}
+
+function graph2(){
+var num=(Math.floor(Math.random()*56)/4).toFixed(2);
+point2.innerHTML=  "<i>x</i> = " + (num - 6);
+circ2.setAttribute('cx',25+(num)*25);
+}
+
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h1>සංඛ්‍යා රේඛාව</h1>
+<h3>සංඛ්‍යා රේඛාව මත සංඛ්‍යා නිරූපණය</h3>
+<span id='box1'> </span>
+<br><br>
+<button onclick="graph1()" class='btn' >වෙනත්</button>  &nbsp; &nbsp;
+<span id='point1'style='font-size:18px'><i>x</i> = 0</span>
+<hr>
+<h3>සංඛ්‍යා රේඛාව මත දශම භාග සංඛ්‍යා නිරූපණය</h3>
+<span id='box2'> </span>
+<br><br>
+<button onclick="graph2()" class='btn' >වෙනත්</button>  &nbsp; &nbsp;
+<span id='point2'style='font-size:18px'><i>x</i> = 0</span>
+</body>
+</html>

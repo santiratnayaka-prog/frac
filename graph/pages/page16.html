@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=147 y1="+i+" x2=153 y2="+i+" /><line style='stroke:black' y1=147 x1="+i+" y2=153 x2="+i+" />";
+ } 
+for(i=1;i<12;i++){tx +="<text x='-15' y="+i*25+" transform='translate(150,0)' style='font-size:12px'>"+(6-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,147)' style='font-size:12px'>"+(i-6)+"</text>"}
+
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=150 x2=300 y2=150 /><line style='stroke:black;stroke-width:2' x1=150 y1=0 x2=150 y2=300 />"+tx+"<path d='M300,150 290,145 290,155 Z' stroke='black' /><path d='M150,0 145,10 155,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=285 y=172 style='font-style:italic;font-size:20px'>x</text><line x1=-5 y1=0 x2=-5 y2=300 stroke='red' style='stroke-width:2' id='xl'/><line x1=0 y1=-5 x2=300 y2=-5 stroke='blue' style='stroke-width:2' id='yl'/></svg>";
+}
+var m=0;var k=0;var lxy=2;var ly=0;
+var n=0;var j=0;var lyx=2;var lx=0;
+var ar1=new Array(-5,-4,-3,-2,-1,0,1,2,3,4,5);
+function graph1(){
+k=k+1;if(k>11){k=0;
+var nn = (0+Math.floor(Math.random()*10)); 
+lxy=ar1[nn];
+but1.disabled=true;
+but2.disabled=false;
+for(i=0;i<12;i++){
+g1.removeChild(g1.firstChild);}
+}
+if(k>10){
+xl.setAttribute('x1',150+(lxy*25));
+xl.setAttribute('x2',150+(lxy*25));
+txt2.innerHTML="x = "+lxy;
+
+}
+
+m++;
+if(m>11){
+
+m=1;
+xl.setAttribute('x1',-5);
+xl.setAttribute('x2',-5);
+txt1.innerHTML="";
+txt2.innerHTML="";
+
+}
+ly=ar1[k-1];
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute('cx',150+(lxy*25));
+dot.setAttribute('cy',(ly*-25)+150);
+dot.setAttribute('r',4);
+dot.setAttribute('fill','red');
+g1.appendChild(dot);
+txt1.innerHTML+=" ("+lxy+", "+ly+") ";
+}
+//----------------------
+function graph2(){
+j=j+1;if(j>11){j=0;
+var nnn = (0+Math.floor(Math.random()*10)); 
+lyx=ar1[nnn];
+but2.disabled=true;
+but1.disabled=false;
+for(i=0;i<12;i++){
+g2.removeChild(g2.firstChild);}
+}
+if(j>10){
+yl.setAttribute('y1',150-(lyx*25));
+yl.setAttribute('y2',150-(lyx*25));
+txt4.innerHTML="y = "+lyx;
+}
+
+n++;
+if(n>11){n=1
+yl.setAttribute('y1',-5);
+yl.setAttribute('y2',-5);
+txt3.innerHTML="";
+txt4.innerHTML="";
+}
+lx=ar1[j-1];
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute('cx',150+(lx*25));
+dot.setAttribute('cy',(lyx*-25)+150);
+dot.setAttribute('r',4);
+dot.setAttribute('fill','blue');
+g2.appendChild(dot);
+txt3.innerHTML+=" ("+lx+", "+lyx+") ";
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 > <i>x</i> හා <i>y</i> අක්ෂවලට සමාන්තර රේඛා .</h3>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;බටනය ක්ලික් කිරීමෙන් ලැබෙන සරල රේඛාවේ සමීකරණය දක්වන්න. </p>
+<span id='box1'> </span>
+<br>
+<button onclick="graph1()" class='btn' id='but1'>y අක්ෂයට සමාන්තර</button> <button onclick="graph2()" class='btn' disabled ='disabled' id='but2'>x අක්ෂයට සමාන්තර</button><br><br> <table border=1 style='border-collapse: collapse;font-size:14px' width='380px'>
+<tr><th width='250px'>ඛණ්ඩාංක</th><th>රේඛාව</th></tr>
+<tr style='color:red'><td id='txt1' style=''></td><th id='txt2'></th></tr><tr style='color:blue'><td id='txt3' style=''></td><th id='txt4' ></th>
+</tr>
+</table>
+
+
+</body>
+</html>

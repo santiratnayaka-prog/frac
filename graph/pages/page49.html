@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var li="";var tx="0";
+function lod(){
+
+for(i=0; i<475;i=i+50){li+="<line style='stroke:gray' x1=0 y1="+i+" x2=375 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=475 x2="+i+" />";
+ }
+ for(i=0; i<475;i=i+5){li+="<line style='stroke:#cfc' x1=0 y1="+i+" x2=375 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=475 x2="+i+" />";
+ }
+
+for(i=-6;i<8;i++){tx +="<text x='4' y="+((i*50)+10)+" transform='translate(250,300)' style='font-size:10px'>"+-i+"</text><text y='12' x="+(4+i*50)+" transform='translate(250,300)' style='font-size:10px'>"+i+"</text>"}
+
+box.innerHTML="<svg  width=375 height=475 style='border:solid thin'>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=300 x2=375 y2=300 /><line style='stroke:black;stroke-width:2' x1=250 y1=0 x2=250 y2=475 />"+tx+"<g id='g1' ></g><g id='g2' ></g><g id='g3' ></g></svg>";
+
+}
+var b=0;
+var bval=1*2/2; var cval=-1*(bval*bval)+(-5);
+var a=1;var xxx= (bval*50)+150; var yyy =(cval*-50)+150;
+//------------------
+function graph21(){
+for(k=-6; k<3; k++){
+var cxx=k*-50;var cyy= (k*k+(2)*k-5)*-50;
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute("cx",(cxx+150));
+dot.setAttribute("cy",(cyy+150));
+dot.setAttribute("r",2);
+dot.setAttribute("stroke","black");
+g1.appendChild(dot);
+var dot2=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot2.setAttribute("cx",(cxx+150));
+dot2.setAttribute("cy",(cyy+150));
+dot2.setAttribute("r",4);
+dot2.setAttribute("stroke","black");
+dot2.setAttribute("fill","none");
+g1.appendChild(dot2);
+}
+}
+//----------------
+function graph22(){
+
+for(i=-400;i<400; i++){b=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a)/50);
+lin.setAttribute("x2",(b*-1));
+lin.setAttribute("y2",((b*b*-1)*a)/50);
+lin.setAttribute("stroke","red");
+lin.setAttribute("transform","translate("+xxx+","+yyy+")");
+g2.appendChild(lin);
+}
+
+
+}
+function graph3(){
+g3.innerHTML="<line  x1=200 y1=0 x2=200 y2=475 stroke='red' stroke-dasharray='5'/>";
+
+}
+function graph4(){
+
+ans4.innerHTML= " &nbsp;උපරිම අගය  6  අවම අගය -2";
+}
+function graph5(){
+
+ans5.innerHTML= " &nbsp; විශාල මූලය  0.75";
+}
+function graph6(){
+
+ans6.innerHTML= " &nbsp; අවම අගය  -3";
+}
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<span id='box'></span>
+
+<button onclick="graph21()" class='btn' >ii ලක්ෂ්‍ය</button>
+<button onclick="graph22()" class='btn'>ii ප්‍රස්තාරය</button>
+<span id='ans2'></span>
+<button onclick="graph3()" class='btn'>iii</button>
+<span id='ans3'></span>
+<button onclick="graph4()" class='btn'>iv</button>
+<span id='ans4'></span><br><br>
+<button onclick="graph5()" class='btn'>v</button>
+<span id='ans5'></span>
+&nbsp; <button onclick="graph6()" class='btn'>vi</button>
+<span id='ans6'></span>
+
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=25 y1="+i+" x2=300 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=275 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=22 y1="+i+" x2=27 y2="+i+" /><line style='stroke:black' y1=273 x1="+i+" y2=278 x2="+i+" />";
+ } 
+for(i=1;i<11;i++){tx +="<text x='-13' y="+i*25+" transform='translate(25,30)' style='font-size:12px'>"+(10-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(18,273)' style='font-size:12px'>"+i+"</text>"}
+for(i=1; i<12; i++){
+for(j=1; j<12; j++){
+
+li+="<circle cx="+j*25+" cy="+i*25+" r=4 fill='#ccc' style='cursor:pointer;' onclick='point(this)' onmousemove='move(this)'  />";
+}
+}
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=275 x2=300 y2=275 /><line style='stroke:black;stroke-width:2' x1=25 y1=0 x2=25 y2=300 />"+tx+"<path d='M300,275 290,270 290,280 Z' stroke='black' /><path d='M25,0 20,10 30,10 Z' stroke='black' /><text x=10 y=10 style='font-style:italic;font-size:20px'>y</text><text x=290 y=294 style='font-style:italic;font-size:20px'>x</text><g id='g1'></g><g id='g2'></g></svg>";
+}
+
+var n=0;
+function point(me){
+n++; 
+if(n>20){
+n=1;
+box2.innerHTML="";
+for(i=0;i<20;i++){g1.removeChild(g1.lastChild);g2.removeChild(g2.lastChild)}
+}
+var ar= new Array('A','B','C','D','E','F','G','H','J','K','L','M','N','P','Q','R','S','T','U','V');
+
+
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute('cx',me.getAttribute('cx'));
+dot.setAttribute('cy',me.getAttribute('cy'));
+dot.setAttribute('r',4);
+dot.setAttribute('fill','red');
+g1.appendChild(dot);
+
+var tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+tx.setAttribute('x',(eval(me.getAttribute('cx'))+4));
+tx.setAttribute('y',(eval(me.getAttribute('cy'))-4));
+tx.innerHTML=ar[n-1];
+g2.appendChild(tx);
+
+
+box2.innerHTML+=ar[n-1]+ "("+((me.getAttribute('cx')/25)-1)+", "+(11-me.getAttribute('cy')/25)+"), ";
+
+}
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3>කාටිසීය තලය මත ලක්ෂ්‍ය ලකුණු කිරීම.</h3>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;කාටිසීය තලය මත ක්ලික් කරමින් ලක්ෂ්‍යය ලකුණු කරන්න. පහතින් ලැබෙන ලක්ෂයට හිමි  ඛණ්ඩාංක කියවමින් ඉගෙන ගන්න.</p>
+<span id='box1'> </span>
+<br>
+<span id='box2'> </span>
+<br><br>
+
+
+
+</body>
+</html>

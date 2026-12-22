@@ -1,0 +1,40 @@
+/* Kid-friendly skin for the lesson pages */
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:linear-gradient(180deg,#fffef7,#fff6e6) fixed}
+body{font-family:"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Nirmala UI",system-ui,sans-serif;color:#26304a;line-height:1.5;-webkit-user-select:none;user-select:none}
+body::after{content:"";display:block;height:28px}
+input,select{-webkit-user-select:text;user-select:text}
+h1,h2,h3{font-weight:800;letter-spacing:.2px}
+h1{color:#7c3aed;font-size:27px;text-shadow:0 2px 0 #fff,0 3px 0 #e3d5ff}
+h2{color:#e8590c;font-size:22px;text-shadow:0 2px 0 #fff}
+h3,.h3{color:#2563eb;font-size:17px;text-shadow:0 1px 0 #fff}
+.texta{font-family:Consolas,monospace;box-shadow:0 3px 8px rgba(0,0,0,.15);background:#eef;border:0;padding:10px;font-size:12px;border-radius:12px}
+p{width:320px;text-align:justify}
+hr{border:0;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,#ffd23f 0 12px,#ff6b6b 12px 24px,#7c3aed 24px 36px,#2ec4a0 36px 48px)}
+/* chunky candy buttons */
+button,.btn{font-family:inherit;font-weight:700;font-size:14px;line-height:1.1;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.28);background:linear-gradient(#ffc15e,#ff8c1a);border:0;border-radius:12px;padding:6px 11px;min-height:32px;min-width:32px;margin:1px;cursor:pointer;box-shadow:0 3px 0 #c76a00,0 6px 10px rgba(0,0,0,.16);transition:transform .08s,box-shadow .08s}
+button:nth-of-type(3n+2){background:linear-gradient(#52e0b3,#12b886);box-shadow:0 3px 0 #0b8a64,0 6px 10px rgba(0,0,0,.16)}
+button:nth-of-type(3n+3){background:linear-gradient(#7fb2ff,#3b82f6);box-shadow:0 3px 0 #1f56b8,0 6px 10px rgba(0,0,0,.16)}
+button:active{transform:translateY(3px);box-shadow:0 0 0 #0000,0 2px 4px rgba(0,0,0,.2)}
+button:disabled{background:#dfe3ee!important;color:#8b93a7;text-shadow:none;box-shadow:0 3px 0 #bcc3d6;cursor:default}
+button[style*="background:white"],button[style*="background: white"]{color:#26304a;text-shadow:none;border:2px solid #cfd8ff;box-shadow:0 3px 0 #cfd8ff}
+input[type=text]{font-family:inherit;font-size:16px;border:2px solid #b8c4ff;border-radius:10px;padding:3px 5px;outline:0}
+input[type=text]:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #e3d5ff}
+select{font-family:inherit;font-size:16px;border:2px solid #b8c4ff;border-radius:10px;padding:3px 4px;background:#fff}
+table{border-radius:10px}
+/* fingers are bigger than mouse pointers: widen the tap target of dots */
+circle[onclick]{stroke:rgba(0,0,0,0)!important;stroke-width:16px!important;pointer-events:all}
+svg{-webkit-user-select:none;user-select:none}
+.dragme{touch-action:none;-webkit-user-select:none;user-select:none}
+.dragscroll{touch-action:none}
+.kid-star{position:fixed;z-index:99999;pointer-events:none;font-size:20px;margin:-10px 0 0 -10px;animation:kidpop .9s ease-out forwards}
+@keyframes kidpop{from{transform:translate(0,0) scale(.4) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kid-star{display:none}}
+
+/* the little close button of the instruction popups */
+#help>span[onclick]{display:inline-block;transform:scale(1.7);transform-origin:top right;margin:2px 2px 0 0}
+#help svg{cursor:pointer}
+/* axis lines and labels must not steal taps from the dots underneath */
+svg line:not([onclick]),svg text:not([onclick]),svg path:not([onclick]),svg polygon:not([onclick]){pointer-events:none}
+#help{height:auto!important;min-height:250px;padding:6px 12px 14px 8px;box-sizing:border-box}
+#help ul{font-size:13px!important;margin:4px 0 0;padding-left:20px}

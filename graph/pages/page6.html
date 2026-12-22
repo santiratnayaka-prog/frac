@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<375;i=i+25){li+="<line style='stroke:gray' x1="+i+" y1=45  x2="+i+" y2= 55 />";
+ }
+ for(i=0; i<375;i=i+25){li2+="<line style='stroke:gray' x1="+(i+12.5)+" y1=47  x2="+(i+12.5)+" y2= 53 />";
+ }
+ 
+
+for(t=-6; t<8; t++){tx +="<text x="+(172+t*25)+" y=70 style='font-size:12px'>"+t+"</text>"}
+
+box1.innerHTML="<svg  width=375 height=100 style='border:solid thin'>"+li+li2+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' strke='black' /><circle cx=-5 cy=50 r=5 stroke='red' fill='red' id='c1'/><circle cx=-5 cy=50 r=5 stroke='red' fill='none' id='c2'/><line x1=-5 y1=50 x2=-5 y2=50 stroke='red' style='stroke-width:3' id='ln1'/></svg>";
+
+box2.innerHTML="<svg  width=375 height=100 style='border:solid thin'>"+li+li2+"<line style='stroke:black;stroke-width:1' x1=0 y1=50 x2=375 y2=50 />"+tx+"<path d='M375,50 370,55 370,45 z' strke='black' /><circle cx=-5 cy=50 r=5 stroke='red' fill='red' id='cc1'/><circle cx=-5 cy=50 r=5 stroke='red' fill='none' id='cc2'/><line x1=0 y1=50 x2=0 y2=50 stroke='red' style='stroke-width:3' id='lnn1'/><circle cx=-5 cy=50 r=5 stroke='red' fill='red' id='ccc1'/><circle cx=-5 cy=50 r=5 stroke='red' fill='none' id='ccc2'/><line x1=-5 y1=50 x2=-5 y2=50 stroke='red' style='stroke-width:3' id='lnnn1'/></svg>";
+}
+var n=0;var cn=0;var cn2=0;
+function graph1(){
+n++;if(n>10){n=1;cn=0;mark1.innerHTML='';}
+sel.disabled=false;
+b1.disabled=true;
+qn.innerHTML=n+'.';
+sel.selectedIndex=0;
+ccww.innerHTML='';
+var ar= new Array('<i>x</i> > 3', '<i>x</i> ≥ 3', '<i>x</i> < -1', '<i/>x<i> ≤ 2','<i>x</i> > -3&frac12;','<i>x</i> ≥ -5.5','<i>x</i> < -4','-2&frac14; ≥ <i>x</i>','<i>x</i> > 4&frac34;','1.25 ≥ <i>x</i>');
+
+var arc1=new Array(-25,250,-25,225,-25,37.5,-25,118.7,-25,206.3);
+var arc2=new Array(250,-25,150,-25,87.5,-25,75,-25,293.8,-25);
+var arx1=new Array(253,250,146,225,90.5,37.5,72,118.7,296.8,206.3);
+var arx2=new Array(375,375,0,0,375,375,0,0,375,0);
+
+
+
+c1.setAttribute('cx',arc1[n-1]);
+c2.setAttribute('cx',arc2[n-1]);
+ln1.setAttribute('x1',arx1[n-1]);
+ln1.setAttribute('x2',arx2[n-1]);
+
+}
+//-----------------
+ 
+var cc="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+var cw="<svg width='20px' height='20px' ><path d='M0,0 Q6,8 20,20 M20,0 0,20' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+
+//--
+
+function chang1(){
+sel.disabled=true;
+b1.disabled=false;
+if(n==1 && sel.selectedIndex==2 ){ccww.innerHTML=cc; cn++;}
+else if(n==2 && sel.selectedIndex==5 ){ccww.innerHTML=cc;cn++}
+else if(n==3 && sel.selectedIndex==7 ){ccww.innerHTML=cc;cn++}
+else if(n==4 && sel.selectedIndex==10 ){ccww.innerHTML=cc;cn++}
+else if(n==5 && sel.selectedIndex==8 ){ccww.innerHTML=cc;cn++}
+else if(n==6 && sel.selectedIndex==4 ){ccww.innerHTML=cc;cn++}
+else if(n==7 && sel.selectedIndex==1 ){ccww.innerHTML=cc;cn++}
+else if(n==8 && sel.selectedIndex==9 ){ccww.innerHTML=cc;cn++}
+else if(n==9 && sel.selectedIndex==3 ){ccww.innerHTML=cc;cn++}
+else if(n==10 && sel.selectedIndex==6 ){ccww.innerHTML=cc;cn++;}
+
+else{ccww.innerHTML=cw;}
+
+if(n==10){mark1.innerHTML=(cn*10)+'%'}
+}
+ 
+//----------------------
+
+var m=0;
+function graph2(){
+m++;if(m>10){m=1;cn2=0;mark2.innerHTML='';}
+sel2.disabled=false;
+b2.disabled=true;
+
+sel2.selectedIndex=0;
+ccww2.innerHTML='';
+qn2.innerHTML=m+'.';
+var ar= new Array('-4 ≤ <i>x</i> ≤ 4', '5 > <i>x</i> ≥ -2', '-1 ≥ <i>x</i> හෝ <i>x</i> ≥ 3', '-3 > <i>x</i> හෝ <i>x</i> > 3','-2.5 < <i>x</i> ≤ 0','-4 < <i>x</i> ≤ 1','3&frac12; ≥ <i>x</i>  > -4&frac12;','2 ≤ <i>x</i> හෝ <i>x</i> < 1','-4 < <i>x</i> ≤ 4', '5 > <i>x</i> ≥ 2');
+
+var arcc1=new Array(75,-25,150,-25,-25,-25,262.5,225,-25,-25);
+var arcc2=new Array(-25,300,-25,100,112.5,75,-25,-25,75,300);
+var arccc1=new Array(275,125,250,-25,175,200,-25,-25,275,225);
+var arccc2=new Array(-25,-25,-25,250,-25,-25,62.5,200,-25,-25);
+
+var arxx1=new Array(75,297,150,253,115.5,78,262.5,225,80,297);
+var arxx2=new Array(275,125,0,375,175,200,59.5,375,275,225);
+var arxxx1=new Array(25,25,250,97,25,25,25,197,25,25);
+var arxxx2=new Array(25,25,375,0,25,25,25,0,25,25);
+
+
+cc1.setAttribute('cx',arcc1[m-1]);
+cc2.setAttribute('cx',arcc2[m-1]);
+ccc1.setAttribute('cx',arccc1[m-1]);
+ccc2.setAttribute('cx',arccc2[m-1]);
+lnn1.setAttribute('x1',arxx1[m-1]);
+lnn1.setAttribute('x2',arxx2[m-1]);
+lnnn1.setAttribute('x1',arxxx1[m-1]);
+lnnn1.setAttribute('x2',arxxx2[m-1]);
+}
+
+
+
+//-------------
+
+
+function chang2(){
+sel2.disabled=true;
+b2.disabled=false;
+if(m==1 && sel2.selectedIndex==10 ){ccww2.innerHTML=cc; cn2++;}
+else if(m==2 && sel2.selectedIndex==3 ){ccww2.innerHTML=cc;cn2++}
+else if(m==3 && sel2.selectedIndex==7 ){ccww2.innerHTML=cc;cn2++}
+else if(m==4 && sel2.selectedIndex==2 ){ccww2.innerHTML=cc;cn2++}
+else if(m==5 && sel2.selectedIndex==4 ){ccww2.innerHTML=cc;cn2++}
+else if(m==6 && sel2.selectedIndex==1 ){ccww2.innerHTML=cc;cn2++}
+else if(m==7 && sel2.selectedIndex==6 ){ccww2.innerHTML=cc;cn2++}
+else if(m==8 && sel2.selectedIndex==5 ){ccww2.innerHTML=cc;cn2++}
+else if(m==9 && sel2.selectedIndex==8 ){ccww2.innerHTML=cc;cn2++}
+else if(m==10 && sel2.selectedIndex==9 ){ccww2.innerHTML=cc;cn2++;mark2.innerHTML=(cn2*10)+'%'}
+else{ccww2.innerHTML=cw;}
+
+if(m==10){mark2.innerHTML=(cn2*10)+'%'}
+}
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 class='h3'>අසමානතා නිරූපණය - අභ්‍යාස.</h3>
+<p>පහත බටනය ක්ලික් කර අසමානතාවයක් ලබා ගන්න. <br>පසුව එය කුමක්දැයි තෝරන්න..</p>
+<span id='box1'> </span>
+<br>
+<button onclick="graph1()" class='btn' id='b1'>අසමානතා</button>&nbsp;<span id='qn'></span>  &nbsp; &nbsp;<select id='sel' onchange='chang1()' disabled=disabled>
+<option>?</option>
+<option><i>x</i> < -4</option>
+<option><i>x</i> > 3</option>
+<option><i>x</i> > 4&frac34;</option>
+<option><i>x</i> ≥ -5.5</option>
+<option><i>x</i> ≥ 3</option>
+<option>1.25 ≥ <i>x</i></option>
+<option><i>x</i> < -1</option>
+<option><i>x</i> > -3&frac12;</option>
+<option>-2&frac14; ≥ <i>x</i></option>
+<option><i/>x<i> ≤ 2</option>
+</select>&nbsp; &nbsp;
+<span id='ccww' ></span>  &nbsp; &nbsp;
+<span id='mark1' style='font-size:18px;color:red'></span>
+<hr>
+
+
+<br>
+
+<span id='box2'> </span>
+<br><br>
+<button onclick="graph2()" class='btn' id='b2'>අසමානතා</button>  &nbsp; &nbsp;<span id='qn2'></span>  &nbsp; &nbsp;<select id='sel2' onchange='chang2()' >
+<option>?</option>
+<option>-4 < <i>x</i> ≤ 1</option>
+<option>-3 > <i>x</i> හෝ <i>x</i> > 3</option>
+<option>5 > <i>x</i> ≥ -2</option>
+<option>-2.5 < <i>x</i> ≤ 0</option>
+<option>2 ≤ <i>x</i> හෝ <i>x</i> < 1</option>
+<option>3&frac12; ≥ <i>x</i>  > -4&frac12;</option>
+<option>-1 ≥ <i>x</i> හෝ <i>x</i> ≥ 3</option>
+<option>-4 < <i>x</i> ≤ 4</option>
+<option>5 > <i>x</i> ≥ 2</option>
+
+<option>-4 ≤ <i>x</i> ≤ 4</option>
+</select>&nbsp; &nbsp;
+<span id='ccww2' ></span>  &nbsp; &nbsp;
+<span id='mark2' style='font-size:18px;color:red'></span>
+</body>
+</html>

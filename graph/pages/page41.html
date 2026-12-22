@@ -1,0 +1,455 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+input{width:40px;background:#ccf;border:solid thin gray;text-align:center}
+span{font-size:18px}
+</style>
+<script src="../js/drag.js"></script> 
+<script language='javascript'>
+
+var qnum=0
+function gr1(){
+qnum=1;n=0;
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2;+2<i>x</i>';
+val1.innerHTML="-1".fontcolor("red"); 
+
+point1.innerHTML='(-1,-1)'.fontcolor("red"); 
+ax1.innerHTML='<i>x</i> = -1';
+
+eq.innerHTML='(1). <i>y</i> = <i>x</i>&sup2; + 2<i>x</i>';
+t1.innerHTML='<i>x</i>&sup2;';
+t2.innerHTML='2<i>x</i>';
+t3.innerHTML='';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '';
+tt5.innerHTML= 0;
+txt.value=0;
+samee.innerHTML='<i>x</i>&sup2; + 2<i>x</i> = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 0, -2';
+moola.style.borderBottom='double';
+}
+function gr2(){
+qnum=2;n=0;
+eq2.innerHTML=' <i>y</i>=<i>x</i>&sup2;-4<i>x</i>+3';
+val2.innerHTML='-1'.fontcolor("red");
+point2.innerHTML='(2,-1)'.fontcolor("red");
+ax2.innerHTML='<i>x</i> = 2';
+eq.innerHTML='(2). <i>y</i> = <i>x</i>&sup2; - 4<i>x</i> + 3';
+t1.innerHTML='<i>x</i>&sup2;';
+t2.innerHTML='- 4<i>x</i>';
+t3.innerHTML='3';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '3';
+tt5.innerHTML= 3;
+txt.value=0;
+samee.innerHTML='<i>x</i>&sup2; - 4<i>x</i> + 3 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 3';
+moola.style.borderBottom='double';
+}
+function gr3(){
+qnum=3;n=0;
+eq3.innerHTML=' <i>y</i>=-<i>x</i>&sup2;+2<i>x</i>+3';
+val3.innerHTML="4".fontcolor("blue"); 
+
+point3.innerHTML='(1, 4)'.fontcolor("blue"); 
+ax3.innerHTML='<i>x</i> = 1';
+//----
+eq.innerHTML='(3). <i>y</i> = -<i>x</i>&sup2; + 2<i>x</i> + 3';
+t1.innerHTML='-<i>x</i>&sup2;';
+t2.innerHTML='2<i>x</i>';
+t3.innerHTML=3;
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= 3;
+tt5.innerHTML= 0;
+txt.value=0;
+samee.innerHTML='-<i>x</i>&sup2; + 2<i>x</i> + 3 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -1, 3';
+moola.style.borderBottom='double';
+}
+
+function gr4(){
+qnum=4;n=0;
+eq4.innerHTML=' <i>y</i>=<i>x</i>&sup2;-5<i>x</i>+4';
+val4.innerHTML='-2.25'.fontcolor("red");
+point4.innerHTML='(2.5,-2.25)'.fontcolor("red");
+ax4.innerHTML='<i>x</i> = 2.5';
+//-----
+eq.innerHTML='(2). <i>y</i> = <i>x</i>&sup2; - 5<i>x</i> + 4';
+t1.innerHTML='<i>x</i>&sup2;';
+t2.innerHTML='- 5<i>x</i>';
+t3.innerHTML='4';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '4';
+tt5.innerHTML= 4;
+txt.value=0;
+samee.innerHTML='<i>x</i>&sup2; - 5<i>x</i> + 4 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 4';
+moola.style.borderBottom='double';
+}
+function gr5(){
+qnum=5;n=0;
+eq5.innerHTML=' <i>y</i>=<i>x</i>&sup2;+2<i>x</i>-1';
+val5.innerHTML='-2'.fontcolor("red");
+point5.innerHTML='(-1, -2)'.fontcolor("red");
+ax5.innerHTML='<i>x</i> = -1';
+//-----
+eq.innerHTML='(5). <i>y</i> = <i>x</i>&sup2; + 2<i>x</i> - 1';
+t1.innerHTML='<i>x</i>&sup2;';
+t2.innerHTML=' 2<i>x</i>';
+t3.innerHTML='-1';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '-1';
+tt5.innerHTML= -1;
+txt.value=0;
+samee.innerHTML='<i>x</i>&sup2; + 2<i>x</i> - 1 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -2.4, 0.4';
+moola.style.borderBottom='double';
+}
+
+function gr6(){
+qnum=6;n=0;
+eq6.innerHTML=' <i>y</i>=-2<i>x</i>&sup2;+4<i>x</i>+2';
+val6.innerHTML="4".fontcolor("blue"); 
+
+point6.innerHTML='(1, 4)'.fontcolor("blue"); 
+ax6.innerHTML='<i>x</i> = 1';
+//----
+eq.innerHTML='(6). <i>y</i> = -2<i>x</i>&sup2; + 4<i>x</i> + 2';
+t1.innerHTML='-2<i>x</i>&sup2;';
+t2.innerHTML='4<i>x</i>';
+t3.innerHTML=3;
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= 2;
+tt5.innerHTML= 2;
+txt.value=0;
+samee.innerHTML='-2<i>x</i>&sup2; + 4<i>x</i> + 2 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -0.4, 2.4';
+moola.style.borderBottom='double';
+}
+function gr7(){
+qnum=7;n=0;
+eq7.innerHTML=' <i>y</i>=&frac12<i>x</i>&sup2;-2<i>x</i>+1.5';
+val7.innerHTML='-0.5'.fontcolor("red");
+point7.innerHTML='(2, -0.5)'.fontcolor("red");
+ax7.innerHTML='<i>x</i> = 2';
+//-----
+eq.innerHTML='(7). <i>y</i> = &frac12<i>x</i>&sup2; - 2<i>x</i> + 1.5';
+t1.innerHTML='&frac12<i>x</i>&sup2;';
+t2.innerHTML=' -2<i>x</i>';
+t3.innerHTML='1.5';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '1.5';
+tt5.innerHTML= 1.5;
+txt.value=0;
+samee.innerHTML='&frac12<i>x</i>&sup2; - 2<i>x</i> + 1.5 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 3';
+moola.style.borderBottom='double';
+}
+
+function gr8(){
+qnum=8;n=0;
+eq8.innerHTML=' <i>y</i>=<i>x</i>&sup2;-2<i>x</i>+2';
+val8.innerHTML='1'.fontcolor("red");
+point8.innerHTML='(1, 1)'.fontcolor("red");
+ax8.innerHTML='<i>x</i> = 1';
+eq.innerHTML='(8). <i>y</i> = <i>x</i>&sup2; - 2<i>x</i> + 2';
+t1.innerHTML='<i>x</i>&sup2;';
+t2.innerHTML='- 2<i>x</i>';
+t3.innerHTML='2';
+
+tt1.innerHTML= 0;
+tt2.innerHTML= 0;
+tt3.innerHTML= 0;
+tt4.innerHTML= '2';
+tt5.innerHTML= 2;
+txt.value=0;
+samee.innerHTML='<i>x</i>&sup2; - 2<i>x</i> + 2 = 0 හි මූල ';
+moola.innerHTML=' - ප්‍රස්තාරයට  <i>x</i> අක්ෂය නොකැපේ. විසඳුම් නැත.';
+moola.style.borderBottom='double';
+}
+//-----------
+var n= 0;
+function nxt(){
+n=n+1;
+
+if(qnum==1){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML='';
+tt5.innerHTML=(n*n)+(2*n);
+
+
+}
+if(qnum==2){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-4*n);
+tt4.innerHTML=3;
+tt5.innerHTML=(n*n)+(-4*n)+3;
+}
+if(qnum==3){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=-1*(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML=3;
+tt5.innerHTML=(-1*n*n)+(2*n)+3;
+}
+if(qnum==4){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-5*n);
+tt4.innerHTML=4;
+tt5.innerHTML=(n*n)+(-5*n)+4;
+}
+if(qnum==5){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML=-1;
+tt5.innerHTML=(n*n)+(2*n)-1;
+}
+if(qnum==6){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=-2*(n*n);
+tt3.innerHTML=(4*n);
+tt4.innerHTML=2;
+tt5.innerHTML=(-2*n*n)+(4*n)+2;
+}
+if(qnum==7){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=0.5*(n*n);
+tt3.innerHTML=(-2*n);
+tt4.innerHTML=1.5;
+tt5.innerHTML=(0.5*n*n)+(-2*n)+1.5;
+}
+if(qnum==8){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-2*n);
+tt4.innerHTML=2;
+tt5.innerHTML=(n*n)+(-2*n)+2;
+}
+}
+ function bac(){
+n=n-1;
+if(qnum==1){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML='';
+tt5.innerHTML=(n*n)+(2*n);
+}
+if(qnum==2){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-4*n);
+tt4.innerHTML=3;
+tt5.innerHTML=(n*n)+(-4*n)+3;
+}
+if(qnum==3){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=-1*(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML=3;
+tt5.innerHTML=(-1*n*n)+(2*n)+3;
+}
+if(qnum==4){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-5*n);
+tt4.innerHTML=4;
+tt5.innerHTML=(n*n)+(-5*n)+4;
+}
+if(qnum==5){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(2*n);
+tt4.innerHTML=-1;
+tt5.innerHTML=(n*n)+(2*n)-1;
+}
+if(qnum==6){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=-2*(n*n);
+tt3.innerHTML=(4*n);
+tt4.innerHTML=2;
+tt5.innerHTML=(-2*n*n)+(4*n)+2;
+}
+if(qnum==7){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=0.5*(n*n);
+tt3.innerHTML=(-2*n);
+tt4.innerHTML=1.5;
+tt5.innerHTML=(0.5*n*n)+(-2*n)+1.5;
+}
+if(qnum==8){
+txt.value=n;
+tt1.innerHTML=n;
+tt2.innerHTML=(n*n);
+tt3.innerHTML=(-2*n);
+tt4.innerHTML=2;
+tt5.innerHTML=(n*n)+(-2*n)+2;
+}
+}
+function put(){
+var num=eval(txt.value);
+if(qnum==1){
+tt1.innerHTML=num;
+tt2.innerHTML=(num*num);
+tt3.innerHTML=(2*num);
+tt4.innerHTML='';
+tt5.innerHTML=(num*num)+(2*num);
+}
+if(qnum==2){
+tt1.innerHTML=num;
+tt2.innerHTML=(num*num);
+tt3.innerHTML=(-4*num);
+tt4.innerHTML=3;
+tt5.innerHTML=(num*num)+(-4*num)+3;
+}
+if(qnum==3){
+tt1.innerHTML=num;
+tt2.innerHTML=(-1*num*num);
+tt3.innerHTML=(2*num);
+tt4.innerHTML=3;
+tt5.innerHTML=(-1*num*num)+(2*num)+3;
+}
+if(qnum==4){
+tt1.innerHTML=num;
+tt2.innerHTML=(num*num);
+tt3.innerHTML=(-5*num);
+tt4.innerHTML=4;
+tt5.innerHTML=(num*num)+(-5*num)+4;
+}
+if(qnum==5){
+tt1.innerHTML=num;
+tt2.innerHTML=(num*num);
+tt3.innerHTML=(2*num);
+tt4.innerHTML=-1;
+tt5.innerHTML=(num*num)+(2*num)-1;
+}
+if(qnum==6){
+tt1.innerHTML=num;
+tt2.innerHTML=(-2*num*num);
+tt3.innerHTML=(4*num);
+tt4.innerHTML=2;
+tt5.innerHTML=(-2*num*num)+(4*num)+2;
+}
+if(qnum==7){
+tt1.innerHTML=num;
+tt2.innerHTML=(0.5*num*num);
+tt3.innerHTML=(-2*num);
+tt4.innerHTML=1.5;
+tt5.innerHTML=(0.5*num*num)+(-2*num)+1.5;
+}
+if(qnum==8){
+tt1.innerHTML=num;
+tt2.innerHTML=(num*num);
+tt3.innerHTML=(-2*num);
+tt4.innerHTML=2;
+tt5.innerHTML=(num*num)+(-2*num)+2;
+}
+}
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" id='body37'>
+<h2>වර්ගජ ශ්‍රිත ප්‍රස්තාර. <i>y</i> = <i>ax</i>&sup2 + <i>bx</i> + <i>c</i></h2>
+<h3>පෙර පිටුවේ ලැබූ ප්‍රස්තාර හඳුනා ගනිමු.</h3>
+<p style='font-size:16px;width:380px;text-align:justify'>
+
+</p>
+<table border=1 style='border-collapse:collapse;font-size:14px;font-family:consolas;width:380px'>
+<tr>
+<th>අංක</th><th>සමීකරණය</th><th>උ/අ.අගය</th><th>උ/අ.ලක්ෂය</th><th>සමමිති අක්ෂය</th>
+</tr>
+<tr>
+<th><button onclick="gr1()" class='btn'>1</button></th>
+<th id='eq1'></th><th id='val1'></th><th id='point1'></th><th id='ax1'></th></tr>
+<tr>
+<th>
+<button onclick="gr2()" class='btn'>2</button>
+</th><th id='eq2'></th><th id='val2'></th><th id='point2'></th><th id='ax2'></th></tr>
+<tr>
+<th>
+<button onclick="gr3()" class='btn'>3</button>
+</th><th id='eq3'></th><th id='val3'></th><th id='point3'></th><th id='ax3'></th></tr>
+<tr>
+<th>
+<button onclick="gr4()" class='btn'>4</button>
+</th><th id='eq4'></th><th id='val4'></th><th id='point4'></th><th id='ax4'></th></tr>
+<tr>
+<th>
+<button onclick="gr5()" class='btn'>5</button>
+</th><th id='eq5'></th><th id='val5'></th><th id='point5'></th><th id='ax5'></th></tr>
+<tr>
+<th>
+<button onclick="gr6()" class='btn'>6</button>
+</th><th id='eq6'></th><th id='val6'></th><th id='point6'></th><th id='ax6'></th></tr>
+<tr>
+<th>
+<button onclick="gr7()" class='btn'>7</button>
+</th><th id='eq7'></th><th id='val7'></th><th id='point7'></th><th id='ax7'></th></tr>
+<tr>
+<th>
+<button onclick="gr8()" class='btn'>8</button>
+</th><th id='eq8'></th><th id='val8'></th><th id='point8'></th><th id='ax8'></th></tr>
+
+
+</table>
+
+<span>අගය වගුව</span>
+<table border=1 borderColor='gray' style='border-collapse:collapse;font-size:14px;font-family:consolas;width:380px;'>
+<tr><th colspan=4 id='eq' style='color:red' >ශ්‍රිතය</th><th><button onclick="bac()" class='btn' > < </button><button onclick="nxt()" class='btn'> > </button></th></tr>
+<tr><th><i>x</i></th><th id='t1'>&nbsp;</th>
+<th id='t2'>&nbsp;</th><th id='t3'>&nbsp;</th><th><i>y</i></th>
+</tr>
+<tr><th id='tt1' style='color:red' >0</th><th id='tt2'>&nbsp;</th>
+<th id='tt3'>&nbsp;</th><th id='tt4'>&nbsp;</th><th id='tt5' style='color:red'>&nbsp;</th>
+</tr>
+<tr><th><input type='text' id='txt' value=0 /></th><th colspan=4 >කැමති අගයක් යොදන්න <button onclick="put()" class='btn' > yහි අගය </button></th>
+
+</tr>
+</table><br>
+<span id='samee'></span><span id='moola'></span><br>
+<span> අවම/උපරිම ලක්ෂ්‍ය රතු පාටින්ද, සමමිති අක්ෂය කඩ ඉරිවලින්ද, මූලයන් කහ පාටින්ද, දැක්වේ.</span>
+</body>
+</html>

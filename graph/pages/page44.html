@@ -1,0 +1,338 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style>
+input{width:30px;text-align:center;font-size:14px;background:#ccf;border:solid thin gray}
+
+.sty1{background-image: -webkit-linear-gradient(#ffffcc, #ffcccc);
+	background-image: -moz-linear-gradient(#ffffcc, #ffcccc);
+	box-shadow: 4px 4px 10px gray;
+	
+	}
+</style>
+<script src="../js/drag1.js"></script> 
+
+<script language='javascript'>
+var li="";var tx="0";
+function lod(){
+
+for(i=0; i<400;i=i+50){li+="<line style='stroke:gray' x1=0 y1="+i+" x2=400 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=400 x2="+i+" />";
+ }
+ for(i=0; i<500;i=i+5){li+="<line style='stroke:#cfc' x1=0 y1="+i+" x2=400 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=400 x2="+i+" />";
+ }
+
+for(i=-6;i<6;i++){tx +="<text x='5' y="+i*50+" transform='translate(150,250)' style='font-size:10px'>"+-i+"</text><text y='15' x="+(3+i*50)+" transform='translate(150,250)' style='font-size:10px'>"+i+"</text>"}
+
+for(i=-6; i<12; i++){
+for(j=-6; j<12; j++){
+
+li+="<circle cx="+j*50+" cy="+i*50+" r=4 fill='#eee' style='cursor:pointer' onclick='point(this)' onmousemove='move(this)'  onmouseout='outt(this)'/>";
+}
+}
+
+
+
+
+
+box.innerHTML="<svg  width=400 height=400 style=''>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=250 x2=400 y2=250 /><line style='stroke:black;stroke-width:2' x1=150 y1=0 x2=150 y2=400 />"+tx+"<g id='g1' ></g><g id='g2'  style='cursor:pointer'></g><g id='g3' ></g></svg>";
+
+}
+var n=0;
+function point(me){
+n++;
+var x1=me.getAttribute('cx');
+var y1=me.getAttribute('cy');
+g3.innerHTML+="<circle cx="+x1+" cy="+y1+" r=3 fill='red' id='cc"+n+"' onclick='del(this)' style='cursor:pointer'/>"
+
+}
+function del(me){
+g3.removeChild(me)
+}
+//---------
+var cr="<svg width='40px' height='40px'><g transform='scale(0.8)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+var wr="<svg width='20px' height='20px'><g transform='scale(0.8)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+var cr2="<svg width='10px' height='10px'><g transform='scale(0.4)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:3px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:3px'/></g></svg>";
+var wr2="<svg width='10px' height='10px'><g transform='scale(0.4)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:3px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:3px'/></g></svg>"
+
+//------------------
+function min(){
+box2.style.display='block';
+box3.style.display='none';
+cor.innerHTML='';
+}
+function max(){
+box3.style.display='block';
+box2.style.display='none';
+cor2.innerHTML='';
+}
+function cl(){
+box3.style.display='none';
+box2.style.display='none';
+}
+//----------------
+
+var mark=0;
+var ans=0
+function gr1(){
+
+graph.innerHTML="<i>y</i>=<i>x</i>&sup2;+2<i>x</i>+1";
+t6.innerHTML=16;
+ans=1;
+box3.style.display='none';
+box2.style.display='none';
+t1.value='';t2.value='';t3.value='';t4.value='';t5.value='';
+cw1.innerHTML='';cw2.innerHTML='';cw3.innerHTML='';
+cw4.innerHTML='';cw5.innerHTML='';
+g3.innerHTML='';
+mark=0;marks.innerHTML='';
+btncheck.disabled=false;
+}
+function gr2(){
+
+graph.innerHTML="<i>y</i>=<i>x</i>&sup2;-4<i>x</i>+2";
+t6.innerHTML=-1;
+ans=2;
+box3.style.display='none';
+box2.style.display='none';
+t1.value='';t2.value='';t3.value='';t4.value='';t5.value='';
+cw1.innerHTML='';cw2.innerHTML='';cw3.innerHTML='';
+cw4.innerHTML='';cw5.innerHTML='';
+g3.innerHTML='';
+mark=0;marks.innerHTML='';
+btncheck.disabled=false;
+}
+function gr3(){
+
+graph.innerHTML="<i>y</i>=-<i>x</i>&sup2;-2<i>x</i>+3";
+t6.innerHTML=-12;
+ans=3;
+box3.style.display='none';
+box2.style.display='none';
+t1.value='';t2.value='';t3.value='';t4.value='';t5.value='';
+cw1.innerHTML='';cw2.innerHTML='';cw3.innerHTML='';
+cw4.innerHTML='';cw5.innerHTML='';
+g3.innerHTML='';
+mark=0;marks.innerHTML='';
+btncheck.disabled=false;
+}
+
+function gr4(){
+
+graph.innerHTML="<i>y</i>=<i>x</i>&sup2;-2<i>x</i>-1";
+t6.innerHTML=2;
+ans=4;
+box3.style.display='none';
+box2.style.display='none';
+t1.value='';t2.value='';t3.value='';t4.value='';t5.value='';
+cw1.innerHTML='';cw2.innerHTML='';cw3.innerHTML='';
+cw4.innerHTML='';cw5.innerHTML='';
+g3.innerHTML='';
+mark=0;marks.innerHTML='';
+btncheck.disabled=false;
+}
+function gr5(){
+
+graph.innerHTML="<i>y</i>=-<i>x</i>&sup2;-2<i>x</i>+1";
+t6.innerHTML=-14;
+ans=5;
+box3.style.display='none';
+box2.style.display='none';
+t1.value='';t2.value='';t3.value='';t4.value='';t5.value='';
+cw1.innerHTML='';cw2.innerHTML='';cw3.innerHTML='';
+cw4.innerHTML='';cw5.innerHTML='';
+g3.innerHTML='';
+mark=0;marks.innerHTML='';
+btncheck.disabled=false;
+}
+
+function check(){
+btncheck.disabled=true;
+var b2left=parseInt(box2.style.left);
+var b2top=parseInt(box2.style.top);
+
+if(ans==1 && b2left >= -51 && b2left <= -49 && b2top <= -99 && b2top >= -101){cor.innerHTML=cr; mark+=50; }
+else if(ans==2 && b2left >= 99 && b2left <= 101 && b2top <= 1 && b2top >= -1){cor.innerHTML=cr; mark+=50;}
+else if(ans==4 && b2left >= 49 && b2left <= 51 && b2top <= 1 && b2top >= -1){cor.innerHTML=cr; mark+=50;}else{cor.innerHTML=wr}
+
+var b3left=parseInt(box3.style.left);
+var b3top=parseInt(box3.style.top);
+
+if(ans==3 && b3left >= -51 && b3left <= -49 && b3top <= -199 && b3top >= -201){cor2.innerHTML=cr; mark+=50;}
+else if(ans==5 && b3left >= -51 && b3left <= -49 && b3top <= -99 && b3top >= -101){cor2.innerHTML=cr; mark+=50;}else{cor2.innerHTML=wr}
+
+//-----------
+switch(ans){
+    case 1:	if(t1.value==1){cw1.innerHTML=cr2; mark+=10;}else{cw1.innerHTML=wr2}
+			if(eval(t2.value)=='0'){cw2.innerHTML=cr2; mark+=10;}else{cw2.innerHTML=wr2}
+			if(t3.value==1){cw3.innerHTML=cr2; mark+=10;}else{cw3.innerHTML=wr2}
+			if(eval(t4.value)==4){cw4.innerHTML=cr2; mark+=10;}else{cw4.innerHTML=wr2}
+			if(t5.value==9){cw5.innerHTML=cr2; mark+=10;}else{cw5.innerHTML=wr2}
+			break;
+    case 2: if(t1.value==14){cw1.innerHTML=cr2; mark+=10;}else{cw1.innerHTML=wr2}
+			if(t2.value==7){cw2.innerHTML=cr2; mark+=10;}else{cw2.innerHTML=wr2}
+			if(t3.value==2){cw3.innerHTML=cr2; mark+=10;}else{cw3.innerHTML=wr2}
+			if(t4.value==-1){cw4.innerHTML=cr2; mark+=10;}else{cw4.innerHTML=wr2}
+			if(t5.value==-2){cw5.innerHTML=cr2; mark+=10;}else{cw5.innerHTML=wr2}
+			break;
+	case 3:	if(t1.value==3){cw1.innerHTML=cr2; mark+=10;}else{cw1.innerHTML=wr2}
+			if(t2.value==4){cw2.innerHTML=cr2; mark+=10;}else{cw2.innerHTML=wr2}
+			if(t3.value==3){cw3.innerHTML=cr2; mark+=10;}else{cw3.innerHTML=wr2}
+			if(t4.value=='0'){cw4.innerHTML=cr2; mark+=10;}else{cw4.innerHTML=wr2}
+			if(t5.value==-5){cw5.innerHTML=cr2; mark+=10;}else{cw5.innerHTML=wr2}
+			break;
+    case 4: if(t1.value==7){cw1.innerHTML=cr2; mark+=10;}else{cw1.innerHTML=wr2}
+			if(t2.value==2){cw2.innerHTML=cr2; mark+=10;}else{cw2.innerHTML=wr2}
+			if(t3.value==-1){cw3.innerHTML=cr2; mark+=10;}else{cw3.innerHTML=wr2}
+			if(t4.value==-2){cw4.innerHTML=cr2; mark+=10;}else{cw4.innerHTML=wr2}
+			if(t5.value==-1){cw5.innerHTML=cr2; mark+=10;}else{cw5.innerHTML=wr2}
+			break;
+	case 5: if(eval(t1.value)==1){cw1.innerHTML=cr2; mark+=10;}else{cw1.innerHTML=wr2}
+			if(t2.value==2){cw2.innerHTML=cr2; mark+=10;}else{cw2.innerHTML=wr2}
+			if(t3.value==1){cw3.innerHTML=cr2; mark+=10;}else{cw3.innerHTML=wr2}
+			if(t4.value==-2){cw4.innerHTML=cr2; mark+=10;}else{cw4.innerHTML=wr2}
+			if(eval(t5.value)==-7){cw5.innerHTML=cr2; mark+=10;}else{cw5.innerHTML=wr2}
+			break;		
+			
+			
+			
+			
+}
+marks.innerHTML=mark+'%';
+}
+//------------------
+function hel(){help.style.display='block'}
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h2>අභ්‍යාස</h2>
+<span onclick='hel()' style='position:absolute;top:25px;left:140px;color:red;cursor:pointer'><b><u>උපදෙස්</u></b></span><span id='marks' style='position:absolute;top:25px;left:340px;color:red;font-size:25px'></span>
+<div  id='graphbox' style='position:absolute;;width:375px;height:355px;overflow:hidden;border:solid thin'>
+<span id='box'></span>
+
+<span style='position:absolute;top:20px;left:100px;display:none' id='box2' width='' height='500' class='dragme'>
+
+<svg height=350 style='cursor:move;'> <g id='g12' ></g>
+<g id='crect1'></g>
+<script>
+var c1=0;var d1=100;
+
+var b1=0;
+var bval1=-1; var cval1;
+var xxx1; var yyy1;
+
+var a1=1;
+cval1=-2*(bval1*bval1)+c1;
+xxx1= (bval1*50)+200; yyy1 =(cval1*-50)+250;
+
+
+for(i=-500;i<500; i++){b1=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a1)/50);
+lin.setAttribute("x2",(b1*-1));
+lin.setAttribute("y2",((b1*b1*-1)*a1)/50);
+lin.setAttribute("stroke",'red');
+lin.setAttribute("transform","translate("+xxx1+","+yyy1+")");
+g12.appendChild(lin);
+}
+
+
+</script>
+<span id='cor' style='position:absolute;top:150px;left:200px'></span>
+</svg></span>
+<span style='position:absolute;top:-220px;left:100px;display:none' id='box3' width='' height='500' class='dragme'>
+<svg height=650 style='cursor:move;'> <g id='g22' ></g>
+
+<script>
+var c2=0;var d2=100;
+
+var b2=0;
+var bval2=-1; var cval2;
+var xxx2; var yyy2;
+
+var a2=-1;
+cval2=-2*(bval2*bval2)+c2;
+xxx2= (bval2*50)+200; yyy2 =(cval2*-50)+150;
+
+
+for(i=-500;i<500; i++){b2=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a2)/50);
+lin.setAttribute("x2",(b2*-1));
+lin.setAttribute("y2",((b2*b2*-1)*a2)/50);
+lin.setAttribute("stroke","blue");
+lin.setAttribute("transform","translate("+xxx2+","+yyy2+")");
+g22.appendChild(lin);
+}
+
+
+
+
+</script>
+<span id='cor2' style='position:absolute;top:320px;left:170px'></span>
+
+</svg></span>
+
+
+
+
+
+
+</div>
+<table border=1 width='378px' style='position:absolute;top:430px;border-collapse:collapse;font-family:consolas;font-size:14px'>
+<tr>
+<th width='70px'>සමීකරණ</th><td colspan=7>
+<button onclick="gr1()" class='btn'>1</button>
+<button onclick="gr2()" class='btn'>2</button>
+<button onclick="gr3()" class='btn'>3</button>
+<button onclick="gr4()" class='btn'>4</button>
+<button onclick="gr5()" class='btn' >5</button>
+<span id='graph' style='font-size:18px;color:red;'></span>
+</td>
+
+</tr>
+<tr>
+<th rowspan=2>වගුව<br> පුරවන්න</th>
+<th><i>x</i></th><th>-2</th><th>-1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><th><i>y</i></th>
+<th><input type='text' id='t1' value='?' /></th>
+<th><input type='text' id='t2' value='?' /></th>
+<th><input type='text' id='t3' value='?' /></th>
+<th><input type='text' id='t4' value='?' /></th>
+<th><input type='text' id='t5' value='?' /></th>
+<th id='t6'></th>
+</tr>
+<th >&nbsp;</th>
+<th></th><th id='cw1'></th><th id='cw2'></th><th id='cw3'></th><th id='cw4'></th><th id='cw5'></th><th ></th></tr>
+<th colspan=8>උපරිම අවම තෝරන්න. <button onclick="min()" class='btn'>1</button><button onclick="max()" class='btn'>2</button><button onclick="cl()" class='btn'>0</button><button onclick="check()" class='btn' disabled=disabled id='btncheck' >හරි වැරදි</button></th></tr>
+</table>
+<div id='help' style='position:absolute;top:135px;left:50px;width:280px;height:250px;border-radius:15px' class='sty1'>
+<span style='float:right' title='ඉවත්වෙන්න' onclick='cls()'>
+<svg width='20px' height='20px' style='cursor:pointer' >
+<circle cx=10 cy=10 r=10 stroke='red' fill='yellow' />
+<line x1=5 y1=5 x2=15 y2=15 stroke-width=2 stroke='red' />
+<line x1=5 y1=15 x2=15 y2=5 stroke-width=2 stroke='red' />
+</svg>
+
+</span>
+<br>
+<ul style='font-size:14px'>
+<li>පළමුව සමීකරණයක් ලබා ගන්න.( 5ක් ඇත)</li>
+<li>අගය වගුව පුරවන්න.</li>
+<li>එම ලක්ෂ්‍ය ඛණ්ඩංක තලයේ ලකුණු කරන්න.(ඛණ්ඩාංක මත ක්ලික් කරන්න. නැවත වරක් ක්ලික් කිරීමෙන්  මකා දැමිය හැක.)</li>
+<li>උපරිම අවම අනුව පරාවලයක් ලබා ගන්න.</li>
+<li>පරාවලය     ප්‍රවේශමෙන් ලක්ෂ්‍ය මතට  ඇද දමන්න.</li>
+<li>හරි වැරදි බලන්න.</li>
+<li>නැවත නැවත කරමින් සම්පූර්ණ ලකුණු ලබා ගන්න.</li>
+</ul>
+</div>
+<script>
+function cls(){help.style.display='none'}
+
+</script>
+
+</body>
+</html>

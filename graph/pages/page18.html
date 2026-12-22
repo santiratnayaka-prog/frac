@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var n= 7;
+function nxt(){
+n=n+1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=n +' &times '+ 2;
+(ty.innerHTML)=n*2;
+}
+ function bak(){
+n=n-1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=n +' &times '+ 2;
+(ty.innerHTML)=n*2;
+}
+
+
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h1>ශ්‍රිත</h1>
+<p style='text-align:justify'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>පොතක මිල පෑනක මිල මෙන් දෙගුණයකි. </b>මෙහි රාශි දෙකක් අතර සම්බන්ධයක් සඳහන් වේ. මෙහි පොතක මිල <i>x</i> ලෙස ද පෑනක මිල <i>y</i> ලෙසද දැක්වුවහොත්  එම රාශි දෙකේහි සම්බන්ධය <i>y</i> = 2<i>x</i>  ලෙස දැක්විය හැක. එය <b>ශ්‍රිතයක් </b>ලෙස දැක්වේ. මෙහි <i>x</i> දර්ශකය 1 නිසා මෙවැනි ශ්‍රිත <b>ඒකජ ශ්‍රිත </b>ලෙස හැඳින් වේ. <br>මෙම ශ්‍රිතයේ අගයන් අතර සම්බන්ධය දැක්වීමට පහත අගය වගුව යොදාගත හැක.</p>
+<table border=1 width='340px' style='border-collapse:collapse;font-family:consolas'>
+<tr><th><i>x</i></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th id='tx1' bgcolor='#ff8'>7</th><th><button onclick='nxt()'>-></button></th></tr>
+<tr><th>2<i>x</i></th><th>1&times;2</th><th>2&times;2</th><th>3&times;2</th><th>4&times;2</th><th>5&times;2</th><th>6&times;2</th><th id='tx2' bgcolor='#ff8'>7&times;2</th><th>&nbsp;</th></tr>
+<tr><th><i>y</i></th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>12</th><th id='ty' bgcolor='#ff8'>14</th><th><button onclick='bak()'><-</button></th></tr>
+</table>
+<p style='text-align:justify'><b><i>y</i> = 2<i>x</i></b> ශ්‍රිතයට අනුව ගොඩ නැඟූ මෙම වගුවෙන්  ඉහත නිදසුනෙහි පෑනක් රු. 10 වන විට පොතක් රු. 20ක් බව සොයා ගන්න.</p>
+<p>මල්ලී මට වඩා අවුරුදු 1ක් බාලය. මල්ලීගේ වයස  <i>y</i> ලෙසද මගේ වයස <i>x</i> ලෙසද සැලකූ විට මෙම සම්බන්ධය දැකවෙන ශ්‍රිතය <b> <i>y</i> =  <i>x</i> - 1  </b>ලෙස දැක්විය හැක.<br> මේ සඳහා අගය වගුවක් සකස් කරමු.</p>
+</body>
+</html>

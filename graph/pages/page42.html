@@ -1,0 +1,174 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+input{width:40px;background:#ccf;border:solid thin gray;text-align:center}
+span{font-size:16px}
+
+</style>
+<script src="../js/drag.js"></script> 
+<script language='javascript'>
+
+var qnum=0
+function gr1(){
+eq.innerHTML= '1. &nbsp;'
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2; + 2<i>x</i>'.fontcolor("red") ;
+yval.innerHTML= '0'.fontcolor("red");
+mv.innerHTML="-1".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = -1'.fontcolor("red");
+
+eq2.innerHTML='<i>y</i> = (<i>x</i> + 1)&sup2; - 1 '.fontcolor("red");
+eq3.innerHTML='<i>y</i> = <i>x</i>(<i>x</i> + 2)'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='<i>x</i>&sup2; + 2<i>x</i> = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 0, -2'.fontcolor("red");
+
+}
+function gr2(){
+eq.innerHTML= '2. &nbsp;'
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2;- 4<i>x</i> + 3'.fontcolor("red");
+eq2.innerHTML='<i>y</i> = (<i>x</i> - 2)&sup2; - 1 '.fontcolor("red");
+eq3.innerHTML='<i>y</i> = (<i>x</i> - 3)(<i>x</i> - 1)'.fontcolor("red");
+yval.innerHTML= '3'.fontcolor("red");
+mv.innerHTML="-1".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = 2'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='<i>x</i>&sup2; - 4<i>x</i> + 3 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 3'.fontcolor("red");;
+
+}
+function gr3(){
+eq.innerHTML= '3. &nbsp;'
+eq1.innerHTML=' <i>y</i> = -<i>x</i>&sup2; + 2<i>x</i> + 3'.fontcolor("blue");
+
+eq2.innerHTML='<i>y</i> = -(<i>x</i> - 1)&sup2; + 4 '.fontcolor("blue");
+eq3.innerHTML='<i>y</i> = (-<i>x</i> + 3)(<i>x</i> + 1)'.fontcolor("blue");
+yval.innerHTML= '3'.fontcolor("blue");
+mv.innerHTML="4".fontcolor("blue"); 
+ax.innerHTML='<i>x</i> = 1'.fontcolor("blue");
+uv.innerHTML='උපරිම ';
+
+samee.innerHTML='-<i>x</i>&sup2; + 2<i>x</i> + 3 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -1, 3'.fontcolor("blue");
+
+}
+
+function gr4(){
+eq.innerHTML= '4. &nbsp;'
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2; - 5<i>x</i> + 4'.fontcolor("red");
+eq2.innerHTML='<i>y</i> = (<i>x</i> - 2.5)&sup2; - 2.25 '.fontcolor("red");
+eq3.innerHTML='<i>y</i> = (<i>x</i> - 4)(<i>x</i> - 1)'.fontcolor("red");
+yval.innerHTML= '4'.fontcolor("red");
+mv.innerHTML="-2.25".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = 2.5'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='<i>x</i>&sup2; - 5<i>x</i> + 4 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 4'.fontcolor("red");
+
+}
+function gr5(){
+eq.innerHTML= '5. &nbsp;'
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2; + 2<i>x</i> - 1'.fontcolor("red");
+eq2.innerHTML='<i>y</i> = (<i>x</i> + 1)&sup2; - 2 '.fontcolor("red");
+eq3.innerHTML='<i>y</i> = (<i>x</i> + 2.4)(<i>x</i> - 0.4)'.fontcolor("red");
+yval.innerHTML= '-1'.fontcolor("red");
+mv.innerHTML="-2".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = -1'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='<i>x</i>&sup2; + 2<i>x</i> - 1 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -2.4, 0.4'.fontcolor("red");
+
+}
+
+function gr6(){
+eq.innerHTML= '6. &nbsp;'
+eq1.innerHTML=' <i>y</i> = -2<i>x</i>&sup2; + 4<i>x</i> + 2'.fontcolor("blue");
+eq2.innerHTML='<i>y</i> = -2(<i>x</i> - 1)&sup2; + 4 '.fontcolor("blue");
+eq3.innerHTML='<i>y</i> = (-2<i>x</i> - 0.8)(<i>x</i> - 2.4)'.fontcolor("blue");
+yval.innerHTML= '2'.fontcolor("blue");
+mv.innerHTML="4".fontcolor("blue"); 
+ax.innerHTML='<i>x</i> = 1'.fontcolor("blue");
+uv.innerHTML='උපරිම ';
+samee.innerHTML='-2<i>x</i>&sup2; + 4<i>x</i> + 2 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = -0.4, 2.4';
+
+}
+function gr7(){
+eq.innerHTML= '7. &nbsp;'
+eq1.innerHTML=' <i>y</i> = &frac12<i>x</i>&sup2; -2<i>x</i> + 1.5 <br> <i>y</i> = &frac12(<i>x</i>&sup2; -4<i>x</i> + 3) '.fontcolor("red");
+
+
+eq2.innerHTML='<i>y</i> = &frac12(<i>x</i> - 2)&sup2; - 0.5 '.fontcolor("red");
+eq3.innerHTML='<i>y</i> = &frac12(<i>x</i> - 3)(<i>x</i> - 1)'.fontcolor("red");
+yval.innerHTML= '1.5'.fontcolor("red");
+mv.innerHTML="-0.5".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = 2'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='&frac12<i>x</i>&sup2; - 2<i>x</i> + 1.5 = 0 හි මූල ';
+moola.innerHTML='&nbsp; &nbsp; <i>x</i> = 1, 3'.fontcolor("red");
+
+}
+
+function gr8(){
+eq.innerHTML= '8. &nbsp;'
+eq1.innerHTML=' <i>y</i> = <i>x</i>&sup2; - 2<i>x</i> + 2'.fontcolor("red");
+eq2.innerHTML='<i>y</i> = (<i>x</i> + 1)&sup2; + 1 '.fontcolor("red");
+eq3.innerHTML='සාධක නොබෙදේ'.fontcolor("red");
+yval.innerHTML= '2'.fontcolor("red");
+mv.innerHTML="1".fontcolor("red"); 
+ax.innerHTML='<i>x</i> = 1'.fontcolor("red");
+uv.innerHTML='අවම ';
+samee.innerHTML='<i>x</i>&sup2; - 2<i>x</i> + 2 = 0 හි මූල ';
+moola.innerHTML='   විසඳුම් නැත.'.fontcolor("red");
+
+}
+
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" id='body37'>
+<h2>වර්ගජ ශ්‍රිත දක්වන ආකාර. </h2>
+<h3>ඉදිරි පිටුවේ  ප්‍රස්තාර  ලබා ගෙන එම තොරතුරු හඳුනා ගන්න.</h3>
+<p style='font-size:18px;width:380px;text-align:justify'>
+ශ්‍රිතය ආකාර 3කින් ලිවිය හැක. ඒ ආකාර දෙස බලා ප්‍රස්තාරයේ තොරතුරු කිව හැක.
+<ol type='i' style='font-size:18px'>
+<li><i>y</i> = <i>ax</i>&sup2; + <i>bx</i> + <i>c</i> &rarr; ප්‍රස්තාරය <i>y</i> අක්ෂය <i>c</i> හිදී කපයි.</li>
+<li><i>y</i> = (<i>x</i> + <i>b</i>)&sup2; + <i>c</i> &rarr; සමමිති අක්ෂය <i>x</i> =  -<i>b</i> අවම හෝ උපරිම අගය  <i>c</i></li>
+<li><i>y</i> = (<i>x</i>+ <i>a</i>)(<i>x</i>+ <i>b</i>) &rarr;  <i>y</i>  = 0 අවස්ථාවේ මූල a, b</li>
+</ol>
+</p>
+
+<table border=1 borderColor='gray' style='border-collapse:collapse;font-size:14px;font-family:consolas;width:380px'>
+<tr><th colspan=3>
+<button onclick="gr1()" class='btn'>1</button>
+<button onclick="gr2()" class='btn'>2</button>
+<button onclick="gr3()" class='btn'>3</button>
+<button onclick="gr4()" class='btn'>4</button>
+<button onclick="gr5()" class='btn'>5</button>
+<button onclick="gr6()" class='btn'>6</button>
+<button onclick="gr7()" class='btn'>7</button>
+<button onclick="gr8()" class='btn'>8</button>
+</th></tr>
+<tr>
+<th><span id='eq'></span> සමීකරණය </th><th colspan=2>තොරතුරු</th>
+</tr>
+<tr>
+<th id='eq1' rowspan=2 style='text-align:left' >&nbsp;</th><th colspan=2><i>y</i> අක්ෂය හමුවන අගය</th></tr>
+
+<tr><th colspan=2 id='yval' >&nbsp;</th></tr>
+<tr>
+<th id='eq2' rowspan=2 style='text-align:left'>&nbsp;</th><th>සමමිති අක්ෂය</th><th><span id='uv'></span> අගය</th></tr>
+
+<tr><th id='ax' >&nbsp;</th><th id='mv'>&nbsp;</th></tr>
+<tr>
+<th id='eq3' rowspan=2 style='text-align:left'>&nbsp;</th><th colspan=2 id='samee' >&nbsp;</th></tr>
+
+<tr><th colspan=2 id='moola' >&nbsp;</th></tr>
+</table>
+
+
+<br>
+<span> අවම අගයක් ඇති තොරතුරු රතු පාටින්ද, උපරිම අගයක් ඇති තොරතුරු නිල් පාටින්ද දැක්වේ.</span>
+</body>
+</html>

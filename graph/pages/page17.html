@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=147 y1="+i+" x2=153 y2="+i+" /><line style='stroke:black' y1=147 x1="+i+" y2=153 x2="+i+" />";
+ } 
+for(i=1;i<12;i++){tx +="<text x='-15' y="+i*25+" transform='translate(150,0)' style='font-size:12px'>"+(6-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,147)' style='font-size:12px'>"+(i-6)+"</text>"}
+
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=150 x2=300 y2=150 /><line style='stroke:black;stroke-width:2' x1=150 y1=0 x2=150 y2=300 />"+tx+"<path d='M300,150 290,145 290,155 Z' stroke='black' /><path d='M150,0 145,10 155,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=285 y=172 style='font-style:italic;font-size:20px'>x</text><line x1=-5 y1=0 x2=-5 y2=300 stroke='red' style='stroke-width:2' id='xl'/><line x1=0 y1=-5 x2=300 y2=-5 stroke='blue' style='stroke-width:2' id='yl'/></svg>";
+}
+
+var n=0;var j=0;var lxy='';var nxy='';
+var ar1=new Array(-5,-4,-3,-2,-1,0,1,2,3,4,5,-5,-4,-3,-2,-1,0,1,2,3,4,5);
+var ar2=new Array('x','x','x','x','x','x','x','x','x','x','x','y','y','y','y','y','y','y','y','y','y','y');
+function line(){
+but.disabled=false;
+txt.value="";txt.focus();
+xy.innerHTML="";
+c2.innerHTML="";
+sel.selectedIndex=0;
+var n = (0+Math.floor(Math.random()*21)); 
+nxy=ar1[n];
+lxy=ar2[n];
+
+if(lxy=='x'){
+xl.setAttribute('x1',150+(nxy*25));
+xl.setAttribute('x2',150+(nxy*25));
+yl.setAttribute('y1',-5);
+yl.setAttribute('y2',-5);
+
+}else{
+yl.setAttribute('y1',150-(nxy*25));
+yl.setAttribute('y2',150-(nxy*25));
+xl.setAttribute('x1',-5);
+xl.setAttribute('x2',-5);
+
+}
+
+
+}
+
+//----------------------
+var cn2=0;var wn2=0;
+function check(){
+but.disabled=true;
+xy.innerHTML= "<i>"+sel.value+"</i>" + " = " + txt.value ;
+if(lxy == 'x' && sel.value == 'x' && txt.value == nxy ){
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+cn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " <br>&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; වැරදි  පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}
+else if(lxy == 'y' && sel.value == 'y' && txt.value == nxy ){
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+cn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " <br>&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; වැරදි  පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}else{
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,0 Q6,8 20,20 M20,0 0,20' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+wn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " <br>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; වැරදි  පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}
+
+
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 style='color:blue'> <i>x</i> හා <i>y</i> අක්ෂවලට සමාන්තර රේඛා අභ්‍යාස .</h3>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;බටනය ක්ලික් කිරීමෙන් ලැබෙන ලක්ෂ්‍යය හා සරල රේඛා හඳුනා ගන්න. </p>
+<span id='box1'> </span>
+<br>
+<button onclick='line()' class='btn'>සරල රේඛාව</button>
+<select id='sel' style='font-style:italic' onchange="txt.focus();">
+<option >x/y</option>
+<option >x</option>
+<option >y</option>
+</select>
+&nbsp; &nbsp;  = <input type='text'  id='txt' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> 
+&nbsp; &nbsp;<span id='xy' style='font-size:18px;border-bottom-style:double'></span>&nbsp; &nbsp;<span id='c2'></span> 
+<hr>
+<button onclick="check()" class='btn' id='but' disabled='disabled'>හරි වැරදි</button> 
+&nbsp; &nbsp;<span id='cw' style='font-size:18px'></span>
+</body>
+</html>

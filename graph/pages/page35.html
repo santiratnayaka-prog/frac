@@ -1,0 +1,287 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script src="../js/drag.js"></script> 
+<script language='javascript'>
+var li="";var tx="0";
+function lod(){
+btn2.disabled=true;btn1.disabled=true;
+for(i=0; i<1500;i=i+50){li+="<line style='stroke:gray' x1=0 y1="+i+" x2=1500 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=1500 x2="+i+" />";
+ }
+ for(i=0; i<1500;i=i+5){li+="<line style='stroke:#cfc' x1=0 y1="+i+" x2=1500 y2="+i+" /><line style='stroke:#cfc' y1=0 x1="+i+" y2=1500 x2="+i+" />";
+ }
+
+for(i=-15;i<15;i++){tx +="<text x='5' y="+i*50+" transform='translate(750,750)' style='font-size:10px'>"+-i+"</text><text y='15' x="+(3+i*50)+" transform='translate(750,750)' style='font-size:10px'>"+i+"</text>"}
+
+box.innerHTML="<svg  width=1500 height=1500 style=''>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=750 x2=1500 y2=750 /><line style='stroke:black;stroke-width:2' x1=750 y1=0 x2=750 y2=1500 />"+tx+"<g id='g1' ></g><g id='g2' ></g><g id='g3' ></g></svg>";
+graphbox.scrollTop=500;
+graphbox.scrollLeft=600;
+}
+
+var n=0;
+var b=0;
+var bval=-1*1; var cval=-1*(bval*bval)+(-1);
+var a=1;var xxx= (bval*50)+800; var yyy =(cval*-50)+650;
+//------------------
+function graph1(){
+btn2.disabled=false;btn1.disabled=true;
+for(k=-6; k<6; k++){
+var cxx=(k*-50)+50;var cyy= a*(k*k)*-50 +100;
+var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot.setAttribute("cx",(cxx+700));
+dot.setAttribute("cy",(cyy+650));
+dot.setAttribute("r",2);
+dot.setAttribute("stroke","black");
+g1.appendChild(dot);
+var dot2=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot2.setAttribute("cx",(cxx+700));
+dot2.setAttribute("cy",(cyy+650));
+dot2.setAttribute("r",4);
+dot2.setAttribute("stroke","black");
+dot2.setAttribute("fill","none");
+g1.appendChild(dot2);
+}
+}
+//----------------
+function graph2(){
+btn2.disabled=true;btn1.disabled=true;
+for(i=-1500;i<1500; i++){b=i+1;
+var lin=document.createElementNS('http://www.w3.org/2000/svg','line');
+lin.setAttribute("x1",(i*-1));
+lin.setAttribute("y1",((i*i*-1)*a)/50);
+lin.setAttribute("x2",(b*-1));
+lin.setAttribute("y2",((b*b*-1)*a)/50);
+lin.setAttribute("stroke","red");
+lin.setAttribute("transform","translate("+xxx+","+yyy+")");
+g2.appendChild(lin);
+}
+
+
+}
+function gr1(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = <i>x</i>&sup2;";
+a=1;
+t1.innerHTML='x&sup2;';
+t2.innerHTML='-3&sup2;';
+t3.innerHTML='-2&sup2;';
+t4.innerHTML='-1&sup2;';
+t5.innerHTML='0&sup2;';
+t6.innerHTML='1&sup2;';
+t7.innerHTML='2&sup2;';
+tx2.innerHTML='3&sup2;';
+tt2.innerHTML=9;
+tt3.innerHTML=4;
+tt4.innerHTML=1;
+tt5.innerHTML=0;
+tt6.innerHTML=1;
+tt7.innerHTML=4;
+ty.innerHTML=9;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+function gr2(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = 2<i>x</i>&sup2;";
+a=2;
+t1.innerHTML=a+'x&sup2;';
+t2.innerHTML=a+'&times;-3&sup2;';
+t3.innerHTML=a+'&times;-2&sup2;';
+t4.innerHTML=a+'&times;-1&sup2;';
+t5.innerHTML=a+'&times;0&sup2;';
+t6.innerHTML=a+'&times;1&sup2;';
+t7.innerHTML=a+'&times;2&sup2;';
+tx2.innerHTML=a+'&times;3&sup2;';
+tt2.innerHTML=18;
+tt3.innerHTML=8;
+tt4.innerHTML=2;
+tt5.innerHTML=0;
+tt6.innerHTML=2;
+tt7.innerHTML=8;
+ty.innerHTML=18;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+function gr3(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = 3<i>x</i>&sup2;";
+a=3;
+t1.innerHTML=a+'x&sup2;';
+t2.innerHTML=a+'&times;-3&sup2;';
+t3.innerHTML=a+'&times;-2&sup2;';
+t4.innerHTML=a+'&times;-1&sup2;';
+t5.innerHTML=a+'&times;0&sup2;';
+t6.innerHTML=a+'&times;1&sup2;';
+t7.innerHTML=a+'&times;2&sup2;';
+tx2.innerHTML=a+'&times;3&sup2;';
+tt2.innerHTML=27;
+tt3.innerHTML=12;
+tt4.innerHTML=3;
+tt5.innerHTML=0;
+tt6.innerHTML=3;
+tt7.innerHTML=12;
+ty.innerHTML=27;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+
+function gr4(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = &frac12;<i>x</i>&sup2;";
+a=(1/2);
+t1.innerHTML='&frac12;x&sup2;';
+t2.innerHTML='&frac12;&times;-3&sup2;';
+t3.innerHTML='&frac12;&times;-2&sup2;';
+t4.innerHTML='&frac12;&times;-1&sup2;';
+t5.innerHTML='&frac12;&times;0&sup2;';
+t6.innerHTML='&frac12;&times;1&sup2;';
+t7.innerHTML='&frac12;&times;2&sup2;';
+tx2.innerHTML='&frac12;&times;3&sup2;';
+tt2.innerHTML=3.5;
+tt3.innerHTML=2;
+tt4.innerHTML=0.5;
+tt5.innerHTML=0;
+tt6.innerHTML=0.5;
+tt7.innerHTML=2;
+ty.innerHTML=3.5;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+function gr5(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = &frac14;<i>x</i>&sup2;";
+a=(1/4);
+t1.innerHTML='&frac14;x&sup2;';
+t2.innerHTML='&frac14;&times;-3&sup2;';
+t3.innerHTML='&frac14;&times;-2&sup2;';
+t4.innerHTML='&frac14;&times;-1&sup2;';
+t5.innerHTML='&frac14;&times;0&sup2;';
+t6.innerHTML='&frac14;&times;1&sup2;';
+t7.innerHTML='&frac14;&times;2&sup2;';
+tx2.innerHTML='&frac14;&times;3&sup2;';
+tt2.innerHTML=2.25;
+tt3.innerHTML=1;
+tt4.innerHTML=0.25;
+tt5.innerHTML=0;
+tt6.innerHTML=0.25;
+tt7.innerHTML=1;
+ty.innerHTML=2.25;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+
+function gr6(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = -<i>x</i>&sup2;";
+a=-1;
+t1.innerHTML='-x&sup2;';
+t2.innerHTML='-3&sup2;';
+t3.innerHTML='-2&sup2;';
+t4.innerHTML='-1&sup2;';
+t5.innerHTML='0&sup2;';
+t6.innerHTML='1&sup2;';
+t7.innerHTML='2&sup2;';
+tx2.innerHTML='3&sup2;';
+tt2.innerHTML=-9;
+tt3.innerHTML=-4;
+tt4.innerHTML=-1;
+tt5.innerHTML=-0;
+tt6.innerHTML=-1;
+tt7.innerHTML=-4;
+ty.innerHTML=-9;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+function gr7(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = -2<i>x</i>&sup2;";
+a=-2;
+t1.innerHTML='-2x&sup2;';
+t2.innerHTML='-2&times;-3&sup2;';
+t3.innerHTML='-2&times;-2&sup2;';
+t4.innerHTML='-2&times;-1&sup2;';
+t5.innerHTML='-2&times;0&sup2;';
+t6.innerHTML='-2&times;1&sup2;';
+t7.innerHTML='-2&times;2&sup2;';
+tx2.innerHTML='-2&times;3&sup2;';
+tt2.innerHTML=-18;
+tt3.innerHTML=-8;
+tt4.innerHTML=-2;
+tt5.innerHTML=-0;
+tt6.innerHTML=-2;
+tt7.innerHTML=-8;
+ty.innerHTML=-18;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+
+function gr8(){
+btn1.disabled=false;
+graph.innerHTML="<i>y</i> = -&frac12;<i>x</i>&sup2;";
+a=-(1/2);
+t1.innerHTML='-&frac12;x&sup2;';
+t2.innerHTML='-&frac12;&times;-3&sup2;';
+t3.innerHTML='-&frac12;&times;-2&sup2;';
+t4.innerHTML='-&frac12;&times;-1&sup2;';
+t5.innerHTML='-&frac12;&times;0&sup2;';
+t6.innerHTML='-&frac12;&times;1&sup2;';
+t7.innerHTML='-&frac12;&times;2&sup2;';
+tx2.innerHTML='-&frac12;&times;3&sup2;';
+tt2.innerHTML=-3.5;
+tt3.innerHTML=-2;
+tt4.innerHTML=-0.5;
+tt5.innerHTML=-0;
+tt6.innerHTML=-0.5;
+tt7.innerHTML=-2;
+ty.innerHTML=-3.5;
+for(k=-12; k<12; k++){
+g1.removeChild(g1.firstChild)}
+}
+//------------------
+var n= 3;
+function nxt(){
+n=n+1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=a+'&times;'+n+'&sup2;';
+(ty.innerHTML)=a*n*n;
+}
+ function bak(){
+n=n-1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=a+'&times;'+n+'&sup2;';
+(ty.innerHTML)=a*n*n;
+}
+</script>
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h2>වර්ගජ ශ්‍රිත ප්‍රස්තාර. <i>y</i> = <i>ax</i>&sup2;</h2>
+<div class="dragscroll" id='graphbox' style='cursor:move;width:375px;height:350px;overflow:hidden;border:solid thin'>
+<span id='box'></span>
+</div>
+
+<button onclick="gr1()" class='btn'>1</button>
+<button onclick="gr2()" class='btn'>2</button>
+<button onclick="gr3()" class='btn'>3</button>
+<button onclick="gr4()" class='btn'>4</button>
+<button onclick="gr5()" class='btn'>5</button>
+<button onclick="gr6()" class='btn'>6</button>
+<button onclick="gr7()" class='btn'>7</button>
+<button onclick="gr8()" class='btn'>8</button>
+<button onclick="graph1()" class='btn' disabled=disabled id='btn1' >ලක්ෂ්‍ය</button>
+<button onclick="graph2()" class='btn' disabled=disabled id='btn2' > ප්‍රස්තාරය</button>
+<br><br>
+<span id='graph' style='font-size:20px;color:red;'>&nbsp;</span>
+<table border=1 width='340px' style='border-collapse:collapse;font-family:consolas;font-size:14px'>
+<tr><th><i>x</i></th><th>-3</th><th>-2</th><th>-1</th><th>0</th><th>1</th><th>2</th><th id='tx1' bgcolor='#ff8'>3</th><th><button onclick='nxt()'>-></button></th></tr>
+<tr><th id='t1'><i>x&sup2;</i></th><th id='t2'>-3&sup2;</th><th id='t3'>-2&sup2;</th><th id='t4'>-1&sup2;</th><th id='t5'>0&sup2;</th><th id='t6'>1&sup2;</th><th id='t7'>2&sup2;</th><th id='tx2' bgcolor='#ff8'>3&sup2;</th><th>&nbsp;</th></tr>
+<tr><th><i>y</i></th><th id='tt2'>9</th><th id='tt3'>4</th><th id='tt4'>1</th><th id='tt5'>0</th><th id='tt6'>1</th><th id='tt7'>4</th><th id='ty' bgcolor='#ff8'>9</th><th><button onclick='bak()'><-</button></th></tr>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ප්‍රස්තාර පාඩම්</title>
+<meta name="claude:search" content="Interactive Sinhala maths book about graphs for grades 6 to 11. Children tap through number lines, coordinate planes, straight-line and quadratic graphs, with sounds, one page at a time, like a colourful kids' activity book.">
+<meta name="theme-color" content="#6ccbff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+/* Layout: one big candy-bordered frame, a dock of big buttons at the bottom, no top bar. */
+:root{
+  --sky1:#5ec6ff; --sky2:#c7edff; --sun:#ffd23f; --coral:#ff6b6b; --grape:#7c3aed; --mint:#12b886; --blue:#3b82f6; --orange:#ff8c1a; --ink:#26304a; --paper:#fffdf5;
+  --font:"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fall:max(8px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 58%,#fff1bd 100%);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;max-width:100vw}
+/* drifting maths symbols in the background */
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;font-style:normal;font-weight:800;color:#fff;opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+#bg i:nth-child(1){left:6%;top:12%;font-size:38px}
+#bg i:nth-child(2){left:82%;top:8%;font-size:46px;animation-delay:-3s}
+#bg i:nth-child(3){left:70%;top:46%;font-size:30px;animation-delay:-6s}
+#bg i:nth-child(4){left:10%;top:60%;font-size:44px;animation-delay:-2s}
+#bg i:nth-child(5){left:88%;top:72%;font-size:34px;animation-delay:-8s}
+#bg i:nth-child(6){left:40%;top:4%;font-size:28px;animation-delay:-5s}
+#bg i:nth-child(7){left:24%;top:84%;font-size:36px;animation-delay:-9s}
+#bg i:nth-child(8){left:56%;top:90%;font-size:30px;animation-delay:-1s}
+@keyframes drift{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-22px) rotate(10deg)}}
+#stage{position:relative;flex:1;min-height:0;z-index:1;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .22s,transform .22s,visibility 0s .22s;padding:calc(max(6px,env(safe-area-inset-top,0px)) + 44px) var(--fall) 6px}
+.screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+.screen.left{transform:translateX(-26px)}
+
+/* ---- cover ---- */
+#cover{justify-content:center;gap:clamp(6px,1.6vh,16px);text-align:center}
+.art{width:min(88vw,360px);max-height:32vh;height:auto;filter:drop-shadow(0 10px 16px rgba(20,60,120,.25))}
+.art .face{animation:hop 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.art .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.art .curve{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.6s .2s ease-out forwards}
+.art .dot{opacity:0;animation:appear .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes appear{to{opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.book-title{margin:0;font-size:clamp(44px,13vw,64px);line-height:1.15;font-weight:900;background:linear-gradient(90deg,#ff4d6d,#ff8c1a 30%,#f2b705 50%,#12b886 70%,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #fff)}
+.sub{margin:0;max-width:21em;font-size:clamp(14px,4vw,17px);font-weight:600;line-height:1.5;color:#1d3a6b;padding:0 8px}
+.author{margin:0;font-size:15px;font-weight:700;color:#7c3aed}
+.big{font-family:var(--font);font-weight:900;font-size:22px;color:#fff;border:0;border-radius:999px;padding:12px 38px;min-height:54px;background:linear-gradient(#ffb347,#ff7a00);box-shadow:0 6px 0 #c25b00,0 12px 18px rgba(0,0,0,.2);cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #c25b00}
+.big.alt{background:linear-gradient(#52e0b3,#12b886);box-shadow:0 6px 0 #0b8a64,0 12px 18px rgba(0,0,0,.2);font-size:18px;min-height:46px;padding:8px 28px}
+.big.alt:active{box-shadow:0 1px 0 #0b8a64}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* ---- contents ---- */
+#toc{justify-content:flex-start}
+#toc h2{margin:6px 0 10px;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 #3b82f6,0 6px 8px rgba(0,0,0,.2);letter-spacing:1px}
+.grid{width:min(100%,640px);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 2px 12px}
+.card{font-family:var(--font);display:flex;align-items:center;gap:9px;text-align:left;border:0;border-radius:18px;padding:9px 10px;min-height:62px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;box-shadow:0 4px 0 var(--c2),0 8px 14px rgba(20,60,120,.18);transition:transform .08s,box-shadow .08s}
+.card:active{transform:translateY(4px);box-shadow:0 0 0 var(--c2)}
+.card .num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c1);color:#fff;font-size:17px;font-weight:900;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.card .ttl{min-width:0;overflow-wrap:anywhere}
+.c0{--c1:#ff6b6b;--c2:#e04848}.c1{--c1:#ff8c1a;--c2:#c25b00}.c2{--c1:#12b886;--c2:#0b8a64}.c3{--c1:#3b82f6;--c2:#1f56b8}.c4{--c1:#7c3aed;--c2:#5726b8}
+
+/* ---- viewer ---- */
+#viewer{padding-left:0;padding-right:0;padding-bottom:4px;align-items:center;justify-content:flex-start}
+.frame{position:relative;padding:6px;border-radius:26px;background:linear-gradient(135deg,#ff6b6b,#ffd23f 28%,#2ec4a0 55%,#3b82f6 78%,#7c3aed);box-shadow:0 12px 26px rgba(20,60,120,.3),0 3px 0 rgba(255,255,255,.6) inset;transition:opacity .12s,transform .12s}
+.frame.swap{opacity:0;transform:scale(.97)}
+.frame-in{position:relative;overflow:hidden;border-radius:20px;background:#fff8ea}
+#pg{position:absolute;left:0;top:0;border:0;background:#fff8ea;transform-origin:0 0}
+
+/* ---- back cover ---- */
+#end{justify-content:center;gap:14px;text-align:center}
+#end h2{margin:0;font-size:30px;font-weight:900;color:#fff;text-shadow:0 3px 0 #7c3aed}
+.contact{background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 6px 0 #cfd8ff,0 12px 18px rgba(20,60,120,.2);text-align:left;font-size:17px;line-height:1.7;font-weight:600;-webkit-user-select:text;user-select:text}
+.contact b{display:block;color:#7c3aed;font-size:19px}
+.contact div{display:flex;align-items:center;gap:10px}
+.contact svg{flex:none}
+
+/* ---- dock ---- */
+#dock{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;margin:4px auto 0;padding:7px 10px;background:rgba(255,255,255,.88);border-radius:999px;box-shadow:0 8px 20px rgba(20,60,120,.25);max-width:calc(100% - 16px)}
+#install-wrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px auto calc(4px + env(safe-area-inset-bottom,0px))}
+#install{display:none;border:0;border-radius:999px;padding:5px 11px;min-height:28px;font:700 12px var(--font);color:#fff;background:linear-gradient(#52c878,#239447);box-shadow:0 2px 0 #167436;cursor:pointer}
+#install:active{transform:translateY(2px);box-shadow:none}
+#install-help{margin:0;max-width:92vw;text-align:center;font-size:11px;line-height:1.35;color:#26304a}
+#install:disabled{opacity:.6;cursor:wait}
+.nb{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--b);box-shadow:0 4px 0 var(--s),0 7px 10px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;padding:0}
+.nb:active{transform:translateY(4px);box-shadow:0 0 0 var(--s)}
+.nb:disabled{background:#d5dae6;--s:#b3bace;box-shadow:0 4px 0 #b3bace;cursor:default}
+.nb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.nb.p{--b:#8b5cf6;--s:#5726b8}.nb.o{--b:#ff9a2e;--s:#c25b00}.nb.m{--b:#2ccba0;--s:#0b8a64}
+#num{flex:none;min-width:66px;height:46px;border:3px solid #ffd23f;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--font);font-weight:900;font-size:21px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:8px 6px 0;cursor:pointer}
+#num small{font-size:12px;font-weight:700;color:#7c8db5}
+#snd{position:fixed;z-index:5;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));width:42px;height:42px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 0 #cfd8ff,0 6px 10px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;padding:0}
+#snd:active{transform:translateY(3px)}
+#snd svg{width:24px;height:24px;fill:none;stroke:#7c3aed;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#snd .x{display:none;stroke:#ff4d6d}
+#snd.off .x{display:block}#snd.off .w{display:none}
+button:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+@media (max-width:360px){#dock{gap:5px;padding:6px 7px}.nb{width:42px;height:42px}#num{min-width:58px;height:42px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){#bg i,.art .face,.art .eye{animation:none}.art .curve{animation:none;stroke-dashoffset:0}.art .dot{animation:none;opacity:1}.screen,.frame{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bg" aria-hidden="true"><i>+</i><i>x²</i><i>÷</i><i>π</i><i>−</i><i>√</i><i>×</i><i>y</i></div>
+
+  <button id="snd" aria-label="සවුන්ඩ්" title="සවුන්ඩ්">
+    <svg viewBox="0 0 24 24"><path class="w" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></svg>
+  </button>
+
+  <main id="stage">
+    <!-- 1: cover -->
+    <section id="cover" class="screen" aria-label="පොතේ කවරය">
+      <svg class="art" viewBox="0 0 360 290" role="img" aria-label="ප්‍රස්තාරයක්">
+        <defs>
+          <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".35" stop-color="#ff9a2e"/><stop offset=".6" stop-color="#2ccba0"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+          <pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dbe9ff" stroke-width="1.5"/></pattern>
+        </defs>
+        <rect x="6" y="6" width="348" height="278" rx="28" fill="#fff"/>
+        <rect x="6" y="6" width="348" height="278" rx="28" fill="url(#gp)"/>
+        <rect x="6" y="6" width="348" height="278" rx="28" fill="none" stroke="#ffd23f" stroke-width="6"/>
+        <path d="M24 236H338M180 262V30" stroke="#26304a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M338 236l-10-6v12zM180 30l-6 10h12z" fill="#26304a"/>
+        <g id="ticks" stroke="#26304a" stroke-width="2"></g>
+        <path class="curve" d="M62 44Q180 428 298 44" fill="none" stroke="url(#rb)" stroke-width="9" stroke-linecap="round"/>
+        <g id="dots"></g>
+        <g class="face">
+          <circle cx="180" cy="188" r="24" fill="#ffd23f" stroke="#e6a800" stroke-width="3"/>
+          <ellipse class="eye" cx="171" cy="183" rx="3.4" ry="4.6" fill="#26304a"/><ellipse class="eye" cx="189" cy="183" rx="3.4" ry="4.6" fill="#26304a"/>
+          <path d="M169 194q11 11 22 0" fill="none" stroke="#26304a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="165" cy="192" r="4" fill="#ff8fa3" opacity=".7"/><circle cx="195" cy="192" r="4" fill="#ff8fa3" opacity=".7"/>
+        </g>
+        <text x="332" y="226" font-size="18" font-weight="800" fill="#26304a" font-style="italic">x</text>
+        <text x="190" y="46" font-size="18" font-weight="800" fill="#26304a" font-style="italic">y</text>
+      </svg>
+      <h1 class="book-title">ප්‍රස්තාර</h1>
+      <p class="sub">6 - 11 ශ්‍රේණිවල ගණිතයට අදාළ ප්‍රස්තාර පාඩම් සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස ඇතුළත් කර ඇත.</p>
+      <p class="author">උපාලි ජිනතිස්ස</p>
+      <div class="row"><button class="big" id="start">අරඹන්න</button></div>
+    </section>
+
+    <!-- 2: contents -->
+    <section id="toc" class="screen" aria-label="පටුන">
+      <h2>පටුන</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- 3..58: one lesson page at a time -->
+    <section id="viewer" class="screen" aria-label="පාඩම් පිටුව">
+      <div class="frame" id="frame"><div class="frame-in" id="frameIn"><iframe id="pg" title="පිටුව" scrolling="yes"></iframe></div></div>
+    </section>
+
+    <!-- 59: back cover -->
+    <section id="end" class="screen" aria-label="අවසාන පිටුව">
+      <h2>ස්තුතියි.</h2>
+      <div class="contact">
+        <b>Upali Jinatissa</b>
+        <div>Polgolla, Kanadeniyawala, Kurunegala.</div>
+        <div>0718371318</div>
+        <div>jinatissa@gmail.com</div>
+      </div>
+      <div class="row"><button class="big alt" id="again">මුලට</button></div>
+    </section>
+  </main>
+
+  <nav id="dock" aria-label="පොත">
+    <button class="nb p" id="bFirst" title="මුලට" aria-label="මුලට"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6z"/></svg></button>
+    <button class="nb o" id="bBack" title="ආපසු" aria-label="ආපසු"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nb m" id="bToc" title="පටුන" aria-label="පටුන"><svg viewBox="0 0 24 24"><path d="M9 7h10M9 12h10M9 17h10"/><path d="M5 7h.01M5 12h.01M5 17h.01"/></svg></button>
+    <button id="num" title="පටුන" aria-label="පිටුව"><span id="cur">1</span><small>/59</small></button>
+    <button class="nb o" id="bNext" title="ඉදිරියට" aria-label="ඉදිරියට"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nb p" id="bLast" title="අගට" aria-label="අගට"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z"/></svg></button>
+  </nav>
+  <div id="install-wrap">
+    <button id="install" type="button">ෆෝන් එකේ ස්ථාපනය කරන්න</button>
+    <small id="install-help" role="status" aria-live="polite"></small>
+  </div>
+</div>
+
+
+<script>window.__KID_PAGE=false;</script>
+<script src="js/kid.js"></script>
+<script>
+(function(){
+  var TOTAL=59, FIRST=3, LAST=58;
+  var TOC=[[3, "සංඛ්‍යා රේඛාව"], [7, "ඛණ්ඩාංකතලය මත ලක්ෂ්‍ය"], [12, "ඍණ අගයන් සහිත ඛණඩාංක තලය"], [18, "ශ්‍රිත, ප්‍රස්තාර"], [20, "<i>y</i> = <i>mx</i> ආකාරයේ ප්‍රස්තාර"], [22, "අනුක්‍රමණය"], [24, "<i>y</i> = <i>mx + c</i> ආකාරයේ ප්‍රස්තාර"], [30, "අසමානතා"], [34, "සමගාමී සමීකරණ විසඳීම"], [35, "වර්ගජ ශ්‍රිත  <i>y</i> = <i>ax</i>&sup2;"], [37, "වර්ගජ ශ්‍රිත <i>y</i> = <i>ax</i>&sup2; + <i>b</i>"], [40, "වර්ගජ ශ්‍රිත <i>y</i> = <i>ax</i>&sup2; + <i>bx + c</i>"], [42, "වර්ගජ ශ්‍රිත දක්වන ආකාර"], [43, "ප්‍රස්තාරයක විශේෂ තැන්"], [46, "ප්‍රස්තාරයක සමීකරණය සෙවීම"], [47, "පසුගිය විභාග ගැටළු"]];
+  var $=function(i){return document.getElementById(i)};
+  var cover=$('cover'),toc=$('toc'),viewer=$('viewer'),end=$('end'),frame=$('frame'),frameIn=$('frameIn'),pg=$('pg'),stage=$('stage');
+  var cur=0, W=400, scale=1;
+
+  /* cover art: dots on the curve and axis ticks */
+  (function(){
+    var d='',t='';
+    for(var i=0;i<=8;i++){
+      var u=i/8, x=(1-u)*(1-u)*62+2*(1-u)*u*180+u*u*298, y=(1-u)*(1-u)*44+2*(1-u)*u*428+u*u*44;
+      if(i===4) continue;
+      var c=['#ff4d6d','#ff9a2e','#2ccba0','#3b82f6'][i%4];
+      d+='<circle class="dot" style="animation-delay:'+(0.5+i*0.12)+'s" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+c+'" stroke="#fff" stroke-width="3"/>';
+    }
+    for(var k=-6;k<=6;k++){ if(k===0) continue; t+='<path d="M'+(180+k*25)+' 231v10"/>'; }
+    $('dots').innerHTML=d; $('ticks').innerHTML=t;
+  })();
+
+  /* contents */
+  (function(){
+    var h='';
+    TOC.forEach(function(e,i){ h+='<button class="card c'+(i%5)+'" data-p="'+e[0]+'"><span class="num">'+e[0]+'</span><span class="ttl">'+e[1]+'</span></button>'; });
+    $('grid').innerHTML=h;
+    $('grid').addEventListener('click',function(ev){
+      var b=ev.target.closest('.card'); if(!b) return;
+      KidSound.play('pop',(+b.dataset.p)%8); go(+b.dataset.p,1,'pop');
+    });
+  })();
+
+  function compose(html){
+    return html.replace('<!--KID-->',function(){
+      return '<style>'+window.__KIDCSS+'<\/style><script>'+window.__KIDJS.replace(/<\/script/gi,'<\\/script')+'<\/script>';
+    });
+  }
+  function sendMute(){ try{ pg.contentWindow.postMessage({kidMute:KidSound.isMuted()},'*'); }catch(e){} }
+
+  function loadPage(n){
+    frame.classList.add('swap');
+    setTimeout(function(){
+      if(window.__PAGES && window.__PAGES[n]) pg.srcdoc=compose(window.__PAGES[n]);
+      else pg.src='pages/page'+n+'.html';
+    },110);
+  }
+  pg.addEventListener('load',function(){ sendMute(); frame.classList.remove('swap'); });
+
+  function layout(){
+    var r=stage.getBoundingClientRect();
+    var cs=getComputedStyle(viewer), top=parseFloat(cs.paddingTop)||0, bot=parseFloat(cs.paddingBottom)||0;
+    var pad=12, chrome=12; /* frame padding */
+    var aw=Math.max(200,r.width-pad*2-chrome), ah=Math.max(200,r.height-top-bot-chrome);
+    var s=Math.min(aw/W, 1.5, Math.max(0.9, ah/560));
+    s=Math.max(0.5,s);
+    var fw=W*s, fh=Math.min(ah, Math.max(260,ah));
+    scale=s;
+    frameIn.style.width=fw+'px'; frameIn.style.height=fh+'px';
+    pg.style.width=W+'px'; pg.style.height=(fh/s)+'px'; pg.style.transform='scale('+s+')';
+  }
+
+  function go(n,dir,snd){
+    n=Math.max(1,Math.min(TOTAL,n));
+    if(n===cur) return;
+    var old=cur; cur=n; dir=dir||(n>old?1:-1);
+    var sections=[cover,toc,viewer,end];
+    var idx=n===1?0:n===2?1:n===TOTAL?3:2;
+    sections.forEach(function(s,i){ s.classList.toggle('on',i===idx); s.classList.toggle('left',i<idx); });
+    if(idx===2){ layout(); loadPage(n); }
+    $('cur').textContent=n;
+    $('bFirst').disabled=$('bBack').disabled=(n===1);
+    $('bNext').disabled=$('bLast').disabled=(n===TOTAL);
+    if(snd!=='pop'){
+      if(snd==='sweep') KidSound.play('sweep',dir); else if(snd==='bell') KidSound.play('bell'); else KidSound.play('whoosh',dir);
+    }
+    try{ history.replaceState(null,'','#p'+n); }catch(e){}
+  }
+
+  $('start').onclick=function(){ KidSound.play('bell'); go(2,1,'bell'); };
+  $('again').onclick=function(){ go(1,-1,'sweep'); };
+  $('bFirst').onclick=function(){ go(1,-1,'sweep'); };
+  $('bLast').onclick=function(){ go(TOTAL,1,'sweep'); };
+  $('bBack').onclick=function(){ go(cur-1,-1); };
+  $('bNext').onclick=function(){ go(cur+1,1); };
+  $('bToc').onclick=function(){ go(2,cur>2?-1:1,'bell'); };
+  $('num').onclick=function(){ go(2,cur>2?-1:1,'bell'); };
+
+  var snd=$('snd');
+  function showMute(){ snd.classList.toggle('off',KidSound.isMuted()); }
+  snd.onclick=function(){ KidSound.setMuted(!KidSound.isMuted()); showMute(); sendMute(); if(!KidSound.isMuted()) KidSound.play('pop',3); };
+  showMute();
+
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1,1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1,-1);
+  });
+  window.addEventListener('resize',function(){ if(cur>=FIRST&&cur<=LAST) layout(); });
+  window.addEventListener('orientationchange',function(){ setTimeout(function(){ if(cur>=FIRST&&cur<=LAST) layout(); },250); });
+
+  window.addEventListener('hashchange',function(){ var h=/^#p(\d+)$/.exec(location.hash||''); if(h) go(Math.max(1,Math.min(TOTAL,parseInt(h[1],10)))); });
+  var m=/^#p(\d+)$/.exec(location.hash||''); var startAt=m?parseInt(m[1],10):1;
+  go(startAt>=1&&startAt<=TOTAL?startAt:1,1,'pop');
+  var deferredInstall=null,installButton=$('install'),installHelp=$('install-help');
+  function isInstalled(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+  function showInstallHelp(){
+    var apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    installHelp.textContent=apple?'Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.':'බ්‍රවුසර මෙනුවෙන් “Install app” හෝ “Add to Home screen” තෝරන්න.';
+  }
+  if(!isInstalled()) installButton.style.display='block';
+  installButton.addEventListener('click',function(){
+    if(!deferredInstall){showInstallHelp();return;}
+    var promptEvent=deferredInstall;
+    deferredInstall=null;
+    installButton.disabled=true;
+    Promise.resolve(promptEvent.prompt()).then(function(){return promptEvent.userChoice;}).then(function(choice){
+      installButton.disabled=false;
+      if(choice.outcome==='accepted') installButton.style.display='none';
+      else showInstallHelp();
+    }).catch(function(error){
+      installButton.disabled=false;
+      console.error('App installation prompt failed:',error);
+      showInstallHelp();
+    });
+  });
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();
+    deferredInstall=event;
+    if(!isInstalled()) installButton.style.display='block';
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredInstall=null;
+    installButton.style.display='none';
+    installHelp.textContent='';
+  });
+  if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(error){console.error('Offline support could not be enabled:',error);});
+    });
+  }
+})();
+</script>
+</body>
+</html>

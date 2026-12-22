@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+<script language='javascript'>
+var n= 6;
+function nxt(){
+n=n+1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=n +'- '+ 1;
+(ty.innerHTML)=n-1;
+}
+ function bak(){
+n=n-1;
+(tx1.innerHTML)=n;
+(tx2.innerHTML)=n +' - '+ 1;
+(ty.innerHTML)=n-1;
+}
+//----------------------
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=0 y1="+i+" x2=350 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=350 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=147 y1="+i+" x2=153 y2="+i+" /><line style='stroke:black' y1=147 x1="+i+" y2=153 x2="+i+" />";
+ } 
+for(i=1;i<12;i++){tx +="<text x='-15' y="+i*25+" transform='translate(150,0)' style='font-size:12px'>"+(6-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(-7,147)' style='font-size:12px'>"+(i-6)+"</text>"}
+
+box.innerHTML="<svg  width=300 height=300 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=150 x2=300 y2=150 /><line style='stroke:black;stroke-width:2' x1=150 y1=0 x2=150 y2=300 />"+tx+"<path d='M300,150 290,145 290,155 Z' stroke='black' /><path d='M150,0 145,10 155,10 Z' stroke='black' /><text x=160 y=10 style='font-style:italic;font-size:20px'>y</text><text x=285 y=172 style='font-style:italic;font-size:20px'>x</text></svg>";
+}
+var dot1=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot1.setAttribute('r',3);
+dot1.setAttribute('fill','red');
+var dot2=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot2.setAttribute('r',3);
+dot2.setAttribute('fill','red');
+var dot3=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot3.setAttribute('r',3);
+dot3.setAttribute('fill','red');
+var dot4=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot4.setAttribute('r',3);
+dot4.setAttribute('fill','red');
+var dot5=document.createElementNS('http://www.w3.org/2000/svg','circle');
+dot5.setAttribute('r',3);
+dot5.setAttribute('fill','red');
+
+function dot(me){
+if(me.id=='t1' && me.bgColor=='#ddd'){
+t2.bgColor='#ddd';
+dot1.setAttribute('cx',25*7);
+dot1.setAttribute('cy',25*6);
+g1.appendChild(dot1);
+}
+if(me.id=='t2' && me.bgColor=='#ddd'){
+t3.bgColor='#ddd';
+dot2.setAttribute('cx',25*8);
+dot2.setAttribute('cy',25*5);
+g1.appendChild(dot2);
+}
+if(me.id=='t3' && me.bgColor=='#ddd'){
+t4.bgColor='#ddd';
+dot3.setAttribute('cx',25*9);
+dot3.setAttribute('cy',25*4);
+g1.appendChild(dot3);
+}
+if(me.id=='t4' && me.bgColor=='#ddd'){
+t5.bgColor='#ddd';
+dot4.setAttribute('cx',25*10);
+dot4.setAttribute('cy',25*3);
+g1.appendChild(dot4);
+}
+if(me.id=='t5' && me.bgColor=='#ddd'){
+dot5.setAttribute('cx',25*11);
+dot5.setAttribute('cy',25*2);
+g1.appendChild(dot5);
+var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+ln.setAttribute('x1',300);
+ln.setAttribute('y1',25);
+ln.setAttribute('x2',25);
+ln.setAttribute('y2',300);
+ln.setAttribute('stroke','red');
+g1.appendChild(ln);
+}
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+<h3>ශ්‍රිතයක ප්‍රස්තාරය.</h3>
+<p><b> <i>y</i> =  <i>x</i> - 1  </b></p>
+<table border=1 width='350px' style='border-collapse:collapse;font-family:consolas;font-size:12px'>
+<tr><th><i>x</i></th><th id='t1' onclick='dot(this)' bgcolor='#ddd' style='cursor:pointer'>1</th><th id='t2' onclick='dot(this)' style='cursor:pointer'>2</th><th id='t3' onclick='dot(this)' style='cursor:pointer'>3</th><th id='t4' onclick='dot(this)' style='cursor:pointer'>4</th><th id='t5' onclick='dot(this)' style='cursor:pointer'>5</th><th id='tx1' bgcolor='#ff8'>6</th><th><button onclick='nxt()'>-></button></th></tr>
+<tr><th><i>x</i> - 1</th><th>1 - 1</th><th>2 - 1</th><th>3 - 1</th><th>4 - 1</th><th>5 - 1</th><th id='tx2' bgcolor='#ff8'>6 - 1</th><th>&nbsp;</th></tr>
+<tr><th><i>y</i></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th id='ty' bgcolor='#ff8'>5</th><th><button onclick='bak()'><-</button></th></tr>
+</table>
+<p style='text-align:justify'><b><i>y</i> = <i>x</i> - 1</b> ශ්‍රිතය ප්‍රස්තාරයක දක්වමු. වගුවේ 1,  2,..... අගයයන් මත ක්ලික් කරන්න.</p>
+<span id='box'></span>
+</body>
+</html>

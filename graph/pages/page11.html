@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Graph  </title>
+
+<style = 'text/css'>
+
+</style>
+
+<script language='javascript'>
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<300;i=i+25){li+="<line stroke='gray' x1=25 y1="+i+" x2=300 y2="+i+" /><line style='stroke:gray' y1=0 x1="+i+" y2=275 x2="+i+" />";
+ }
+for(i=0; i<300;i=i+25){li+="<line style='stroke:black' x1=22 y1="+i+" x2=27 y2="+i+" /><line style='stroke:black' y1=273 x1="+i+" y2=278 x2="+i+" />";
+ } 
+for(i=1;i<11;i++){tx +="<text x='-13' y="+i*25+" transform='translate(25,30)' style='font-size:12px'>"+(10-i)+"</text><text y='17' x="+(3+i*25)+" transform='translate(18,273)' style='font-size:12px'>"+i+"</text>"}
+
+
+box1.innerHTML="<svg  width=300 height=300 style='border:solid thin'><g id='g1'></g><g id='g2'></g>"+li+"<line style='stroke:black;stroke-width:2' x1=0 y1=275 x2=300 y2=275 /><line style='stroke:black;stroke-width:2' x1=25 y1=0 x2=25 y2=300 />"+tx+"<path d='M300,275 290,270 290,280 Z' stroke='black' /><path d='M25,0 20,10 30,10 Z' stroke='black' /><text x=10 y=10 style='font-style:italic;font-size:20px'>y</text><text x=290 y=294 style='font-style:italic;font-size:20px'>x</text><circle cx=-25 cy=275 r=4 fill='red' id='circ'/></svg>";
+}
+
+var xx=1; var yy=1;var cn=0;var wn=0;
+
+
+
+function point2(){
+but.disabled=false;
+xx = Math.floor(Math.random()*11); 
+yy = Math.floor(Math.random()*11);
+circ.setAttribute('cx',(25+xx*25));
+circ.setAttribute('cy',(11-yy)*25);
+txtx.value='';txtx.focus();
+txty.value='';
+c2.innerHTML="";
+xy.innerHTML="";
+}
+var cn2=0;var wn2=0;
+function check(){
+but.disabled=true;
+xy.innerHTML= "("+txtx.value+", "+txty.value+")";
+if(txtx.value ==xx && txty.value ==yy ){
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,10 3,18 Q10,8 20,0' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+cn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}else{
+c2.innerHTML="<svg width='20px' height='20px' ><path d='M0,0 Q6,8 20,20 M20,0 0,20' stroke='red' fill='none' style='stroke-width:2px' /></svg>";
+wn2++;
+cw.innerHTML= " නිවැරදි පිළිතුරු ගණන :- " + cn2 + " &nbsp; &nbsp; වැරදි පිළිතුරු ගණන :- <span style='color:red'> "  + wn2+ "</span>";
+}
+
+
+}
+</script> 
+<link rel="stylesheet" href="../css/kid.css"><script src="../js/kid.js"></script></head>
+<body onload="lod()" >
+
+<h3 style='color:blue'>කාටිසීය තලය මත ලක්ෂ්‍ය ලකුණු කිරීම අභ්‍යාස - 2.</h3>
+<p style='text-align:justify'>&nbsp; &nbsp; &nbsp; &nbsp;බටනය මගින් ලක්ෂ්‍යයක් ලබා ගන්න. එහි ඛණ්ඩංක ලියා හරි වැරදි බලන්න .</p>
+<span id='box1'> </span>
+<br>
+<button onclick='point2()' class='btn'>ලක්ෂ්‍ය</button>
+&nbsp; &nbsp; <i>x</i> = <input type='text'  id='txtx' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> &nbsp; &nbsp;&nbsp; &nbsp; <i>y<i>= <input type='text'  id='txty' style='font-size:18px;background:#cbb;width:50px;border:solid thin;text-align:center' value='?'/> <span id='xy' style='font-size:18px'></span>&nbsp; &nbsp;<span id='c2'></span> 
+<hr>
+<button onclick="check()" class='btn' id='but' disabled='disabled'>හරි වැරදි</button><br><br> 
+<span id='cw' style='font-size:18px'></span>
+</body>
+</html>
