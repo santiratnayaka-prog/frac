@@ -1,0 +1,111 @@
+ <!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    
+
+
+
+
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../css/kids.css">
+<script src="../js/algebra-0.2.6.min.js"></script><script src="../katex/katex.min.js"></script>
+<script src="../js/sfx.js"></script><script src="../js/pagefx.js" defer></script></head>
+  <body>
+
+
+<style>
+div{font-size:18px;text-align:justify}
+table{font-size:18px;}
+td{text-align:center}
+
+</style>
+
+<h2>ගත් මිල සෙවීම.</h2>
+
+<p> &nbsp; &nbsp; ලැබෙන ගැටළු හොඳින් කියවන්න. විසඳා ඇති ආකාරය ඉගෙන ගන්න.</p>
+<script>
+//katex.render(algebra.toTex('3\\frac {2}{9}'),tx4);
+</script>
+
+
+
+
+<button  onclick='nxt()' style='' id='btn1'>අරඹන්න</button>
+<br><br><br>
+<div id='box1'></div> 
+<br><br>
+<button  onclick='ans()' style='display:none'    id='btn2'>සොයන්න</button>
+<br>
+<span id='box2'></span> 
+
+
+
+
+<script>
+var q1="1). &nbsp; &nbsp; වෙළෙන්දෙක්   භාණ්ඩයක්  50%  ක ලාභ ප්‍රතිශතයක් තබා රු. 90ට විකුණයි. ඔහු එය ගත් මිල සොයන්න .";
+var q2="2). &nbsp; &nbsp;  අල්මාරියක්  රු. 6000ක් ලාභ තබාගෙන විකුණා  25%  ක ලාභ ප්‍රතිශතයක් ලබයි. එහි   නිෂ්පාදන වියදම සොයන්න.";
+var q3="3). &nbsp; &nbsp;  භාණ්ඩයක්   රු. 200 ට විකුණා 20%ක අලාභ ප්‍රතිශතය ක් ලැබුවේය. එහි ගත් මිල සොයන්න.";
+var q4="4). &nbsp; &nbsp; එකක් රු. 70 බැගින් පොල් ගෙඩි 50 ක්  විකුණා 75% ක ලාභ ප්‍රතිශතයක් ලබයි.  ගෙඩි සියල්ල ගත් මිල සොයන්න..";
+var q5="5). &nbsp; &nbsp;  මුං ඇට කිලෝග්‍රෑම් 20ක් 25%ක ලාභ ප්‍රතිශතයක් තබා ගෙන විකුණා රු. 600ක් ලාභ ගනී. කිලෝග්‍රෑමයක ගත් මිල සොයන්න. ";
+var q6="6). &nbsp; &nbsp; මිලට ගත් එළවලු කිලෝග්‍රෑම් 50 කින් නරක් වීම නිසා විකුණා ගත හැකි වූයේ කි.ග්‍රෑ. 30ක් පමණි. ඒවා  කි.ග්‍රෑ. 1ක්  රු. 90 බැගින් විකිණීමෙන් ලැබූ අලාභ ප්‍රතිශතය  10% ක් විය. මුලින් ඔහු කිලෝග්‍රෑමයක් මිලට ගත්තේ කීයටද?";
+var q7="7). &nbsp; &nbsp; පර්චස් 75ක ඉඩමක්  මිලට ගෙන  පර්චස් 15 කොටස්වලට කඩා   එම කොටසක් රු. 1 800 000 කට විකිණීමෙන්   100% ක ලාභ ප්‍රතිශතයක් ලැබුවේය. මුලු ඉඩම ගත් මිළ සොයන්න.";
+var q8="8). &nbsp; &nbsp;  කෙසෙල් ගෙඩි  25kgක් මිලට ගෙන ඒවා  සියල්ල රු. 3750 ට විකුණා 150%ක ලාභ ප්‍රතිශතයක් ලබයි.  1kg ක් ගත් මිළ සොයන්න.";
+var q9="9). &nbsp; &nbsp; වෙළෙන්දෙක් ලීබඩුවක්  මිලට ගෙන ප්‍රවාහනය සඳහා රු. 500ක් ද ගෙවන ලදි. ඔහු  එය  62.5% ලාභ ප්‍රතිශතයක් තබා විකිණීමෙන්  රු. 5000ක් ලාභ ලබයි. ඔහු එම භාණ්ඩය මිලට ගත්තේ කීයටද?";
+var q10="10). &nbsp; &nbsp; වඩු බාස්කෙනෙක් ලී සඳහා රු. 12 500 ක්ද,  වෙනත් වියදම් වශයෙන් රු. 3 000 ක්ද  වැය කොට සෑදූ  අල්මාරියක් 40% ලාභ ප්‍රතිශතයක් තබා රු. 35 000 කට විකුණයි. ඔහු ගේ වැඩ කුළිය කීයක් තබා ගත්තේ දැයි සොයන්න."
+
+
+var a1="<table border=0><tr><td>   වික්ක මිල</td><td>=</td><td style='text-align:left'>150 ක් වන විට</td></tr> <tr><td>ගත් මිල වන්නේ</td><td>=</td><td style='text-align:left'>100 කි.</td></tr><tr ><td rowspan=2>&there4;  ගත් මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin;color:blue'>100</td><td rowspan=2 style='color:blue'>&times; 90</td></tr> <tr ><td  style='color:blue'>150</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' > රු. 60</td><td></td></tr>   </table>";
+
+var a2="<table border=0><tr><td>   ලාභය</td><td>=</td><td style='text-align:left'>25 ක් වන විට</td></tr> <tr><td>නිෂ්පාදන මිල වන්නේ</td><td>=</td><td style='text-align:left'>100 කි.</td></tr><tr ><td rowspan=2>&there4;  නිෂ්පාදන මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin;color:blue'>100</td><td rowspan=2 style='color:blue'>&times; 6 000</td></tr> <tr ><td  style='color:blue'>25</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' > රු. 24 000</td><td></td></tr>   </table>";
+
+var a3="<table border=0><tr><td>   වික්ක මිල</td><td>=</td><td style='text-align:left'>80 ක් වන විට</td></tr> <tr><td>ගත් මිල වන්නේ</td><td>=</td><td style='text-align:left'>100 කි.</td></tr><tr ><td rowspan=2>&there4;  ගත් මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin;color:blue'>100</td><td rowspan=2 style='color:blue'>&times; 200</td></tr> <tr ><td  style='color:blue'>80</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' > රු. 250</td><td></td></tr>   </table>";
+
+var a4="<table border=0><tr><td>විකුණා ලද මුදල</td><td>=</td><td>70 &times; 50</td></tr> <tr><td></td><td>=</td><td style='text-align:left'>රු. 3500</td></tr><tr><td rowspan=2>සියල්ල ගත් මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 3500</td></tr> <tr><td >175</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' >රු. 2000</td><td></td></tr>   </table>";
+
+var a5="<table border=0><tr><td>1kg කින් ලබන ලාභය</td><td>=</td><td>600 &divide; 20</td></tr> <tr><td></td><td>=</td><td style='text-align:left'>රු. 30</td></tr><tr><td rowspan=2>1kgක්  ගත් මිළ</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 30</td></tr> <tr><td >25</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' >රු. 120</td><td></td></tr>   </table>";
+
+var a6="<table border=0><tr><td>විකුණා ලද මුදල</td><td>=</td><td>90 &times; 30</td></tr> <tr><td></td><td>=</td><td style='text-align:left'>රු. 2700</td></tr><tr><td rowspan=2>මිල දී ගැනීමට ගිය මුදල</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 2700</td></tr> <tr><td >90</td></tr> <tr><td></td><td >=</td><td  >රු. 3000</td><td></td></tr><tr><td>කිලෝග්‍රෑමයක් ගත්මිල</td><td>=</td><td>3000 &divide; 50</td></tr> <tr><td></td><td>=</td><td style='text-align:left;border-bottom:double'>රු. 60</td></tr>   </table>";
+
+var a7="<table border=0><tr><td>පර්චසයක් වික්ක මිල</td><td>=</td><td>1 800 000 &divide; 15</td></tr> <tr><td></td><td>=</td><td style='text-align:left'>රු. 120 000</td></tr><tr><td rowspan=2>පර්චසයක් ගත් මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 120 000</td></tr> <tr><td >200</td></tr> <tr><td></td><td >=</td><td style='' > රු. 60 000</td><td></td></tr><tr><td>ඉඩම ගත් මිල</td><td>=</td><td> 60 000 &times; 75 </td></tr> <tr><td></td><td>=</td><td style='text-align:left;border-bottom:double'>රු.  4 500 000</td></tr>   </table>";
+
+var a8="<table border=0><tr><td>1kg වික්ක මිල</td><td>=</td><td>3750 &divide; 25</td></tr> <tr><td></td><td>=</td><td style='text-align:left'>රු. 150</td></tr><tr><td rowspan=2>1kg ගත් මිල</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 150</td></tr> <tr><td >250</td></tr> <tr><td></td><td >=</td><td style='border-bottom:double' > රු. 60</td><td></td></tr>   </table>";
+
+var a9="<table border=0><tr><tr><td rowspan=2>භාණ්ඩයට වියදම් වූ මුදල</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 5 000</td></tr> <tr><td >62.5</td></tr> <tr><td></td><td >=</td><td style='' > රු. 8 000</td><td></td></tr> <tr><td>භාණ්ඩය ගත් මිල</td><td>=</td><td>8000 - 500</td></tr> <tr><td></td><td>=</td><td style='text-align:left ;border-bottom:double'>රු. 7 500</td></tr>  </table>";
+
+var a10="<table border=0><tr><td rowspan=2>අල්මාරියේ වටිනාකම</td><td rowspan=2>=</td><td style='border-bottom:solid thin'>100</td><td rowspan=2>&times; 35 000</td></tr> <tr><td >140</td></tr> <tr><td></td><td >=</td><td style='text-align:left' > රු. 25 000</td><td></td></tr><tr><td>වෙනත් වියදම්</td><td>=</td><td>12 500 + 3 000</td></tr> <tr><td></td><td>=</td><td style='text-align:left;'>රු. 15 500</td></tr> <tr><td>වැඩ කුළිය</td><td>=</td><td>25 000 - 15 500</td></tr> <tr><td></td><td>=</td><td style='text-align:left;border-bottom:double'>රු. 9 500</td></tr>   </table>";
+
+
+var n=0;
+function nxt(){
+btn2.style.display='block';
+btn1.disabled=true;
+btn1.innerHTML="වෙනත්";
+box2.innerHTML='';
+n++;if(n>10)n=1;
+var ar=new Array(q1,q2,q3,q4,q5,q6,q7,q8,q9,q10);
+box1.innerHTML= ar[n-1];
+
+}
+function ans(){
+btn1.disabled=false;
+btn2.style.display='none';
+var ar2=new Array(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10)
+box2.innerHTML=ar2[n-1];
+
+}
+//-------------
+
+ 
+
+
+</script>
+
+
+</body>
+</body>

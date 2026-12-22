@@ -1,0 +1,98 @@
+:root {
+  --bg1: #ffd54f; --bg2: #ffb300; --ink: #3b2a00; --frame: #ffffff;
+  --c-first: #7e57c2; --c-back: #26a69a; --c-toc: #29b6f6; --c-next: #ff7043; --c-last: #7e57c2;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg1: #d98a00; --bg2: #a85d00; } }
+:root[data-theme="dark"] { --bg1: #d98a00; --bg2: #a85d00; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: "Iskoola Pota", "Noto Sans Sinhala", "Nirmala UI", "Sinhala Sangam MN", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.35) 0 2px, transparent 3px) 0 0 / 38px 38px,
+              linear-gradient(160deg, var(--bg1), var(--bg2));
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+#app {
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); padding-top: calc(8px + env(safe-area-inset-top));
+}
+#frame {
+  position: relative; flex: 1 1 auto; min-height: 0; width: 100%; max-width: 640px;
+  background: var(--frame); border-radius: 20px; overflow: hidden;
+  border: 5px solid #fff; box-shadow: 0 0 0 3px #ff8f00, 0 10px 24px rgba(120, 60, 0, .35);
+}
+#stage { position: absolute; inset: 0; }
+#pg {
+  position: absolute; left: 0; top: 0; width: 440px; border: 0; background: #fff;
+  transform-origin: 0 0; display: none;
+}
+#native { position: absolute; inset: 0; overflow: auto; -webkit-overflow-scrolling: touch; display: none; }
+
+/* ශබ්ද බොත්තම - රාමුවේ කොනේ */
+#snd {
+  position: absolute; right: 8px; top: 8px; z-index: 5; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: #fff; box-shadow: 0 3px 0 #ffa000, 0 4px 10px rgba(0,0,0,.2); cursor: pointer;
+  display: grid; place-items: center; padding: 0; transition: transform .1s;
+}
+#snd:active { transform: translateY(3px); box-shadow: 0 0 0 #ffa000; }
+#snd svg { width: 26px; height: 26px; }
+#snd .off { display: none; }
+#snd.muted .on { display: none; } #snd.muted .off { display: block; }
+
+/* පහළ සංචලන පේළිය */
+#nav {
+  flex: 0 0 auto; width: 100%; max-width: 640px; margin-top: 8px; display: flex; align-items: center; gap: 6px;
+  justify-content: space-between;
+}
+.nb {
+  flex: 0 0 auto; width: 52px; height: 52px; border: 0; border-radius: 16px; color: #fff; cursor: pointer;
+  display: grid; place-items: center; padding: 0; touch-action: manipulation;
+  box-shadow: 0 5px 0 rgba(0,0,0,.28), 0 8px 10px rgba(0,0,0,.18); transition: transform .08s, box-shadow .08s, opacity .2s;
+}
+.nb:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+.nb:disabled { opacity: .35; cursor: default; }
+.nb svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+#bFirst { background: var(--c-first); } #bBack { background: var(--c-back); } #bToc { background: var(--c-toc); }
+#bNext { background: var(--c-next); width: 60px; } #bLast { background: var(--c-last); }
+#pgno {
+  flex: 1 1 auto; min-width: 54px; text-align: center; font-weight: 800; font-size: 17px; line-height: 1;
+  background: #fff; border-radius: 14px; padding: 9px 4px; box-shadow: 0 3px 0 #ffa000; color: #b34700;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+#pgno small { font-weight: 600; color: #b78a4a; }
+
+/* ස්වදේශීය පිටු: කවරය, පටුන, පෙරවදන, සම්බන්ධ කිරීම */
+.nat { min-height: 100%; padding: 18px 16px 26px; }
+.cover, .backcov { position: relative; padding: 0; height: 100%; display: grid; place-items: center; background: #d9a21e; overflow: hidden; }
+.cover::before, .backcov::before { content: ""; position: absolute; inset: -30px; background: var(--bg) center / cover; filter: blur(34px) saturate(1.15); }
+.cover img, .backcov img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
+.nat h1 {
+  margin: 0 0 14px; padding-left: 52px; padding-right: 52px; text-align: center; font-size: 28px; color: #fff; border-radius: 16px;
+  padding-top: 8px; padding-bottom: 8px; background: linear-gradient(90deg, #ff7043, #ffb300); box-shadow: 0 4px 0 #d9541e; text-shadow: 0 2px 0 rgba(0,0,0,.2);
+}
+.sec { margin: 16px 2px 8px; font-weight: 800; color: #5e35b1; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+.sec::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, #b39ddb 0 8px, transparent 8px 14px); }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.toc li button {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font: 600 18px/1.3 inherit; font-family: inherit;
+  padding: 10px 12px; border: 0; border-radius: 16px; background: #fff7e0; color: #3b2a00; cursor: pointer;
+  box-shadow: 0 4px 0 #ffcc80, 0 6px 8px rgba(0,0,0,.08); touch-action: manipulation; transition: transform .08s, box-shadow .08s;
+}
+.toc li button:active { transform: translateY(3px); box-shadow: 0 1px 0 #ffcc80; }
+.toc .chip {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-weight: 800; font-size: 17px; text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.toc .pn { margin-left: auto; flex: 0 0 auto; font-size: 14px; color: #a1704a; font-weight: 700; }
+.pref p { font-size: 21px; line-height: 1.7; text-align: justify; margin: 12px 4px; }
+.pref .by { text-align: right; font-weight: 800; color: #d84315; font-size: 22px; }
+.pref .badge { display: block; width: 120px; margin: 8px auto 4px; }
+.contact { display: grid; place-items: center; }
+.contact img { width: min(100%, 360px); border-radius: 16px; background: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.15); }
+#install {
+  display: none; margin: 14px auto 0; font: 800 17px inherit; font-family: inherit; color: #fff; border: 0; border-radius: 16px;
+  padding: 12px 20px; background: linear-gradient(#66bb6a, #2e9e4f); box-shadow: 0 5px 0 #1f7a3a; cursor: pointer;
+}
+@media (max-width: 380px) { .nb { width: 46px; height: 46px; } #bNext { width: 54px; } .nb svg { width: 26px; } #pgno { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

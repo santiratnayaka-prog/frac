@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    
+
+
+
+
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../css/kids.css">
+<script src="../js/algebra-0.2.6.min.js"></script><script src="../katex/katex.min.js"></script>
+<script src="../js/sfx.js"></script><script src="../js/pagefx.js" defer></script></head>
+<style>
+
+span{font-size:18px;}
+td{vertical-align:top}
+
+</style>
+  <body style='margin:20px' >
+ <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+	<h2>භාග බෙදමු.</h2>
+<p>සංඛ්‍යාවක පරස්පරය හඳුනා ගන්න.</p>	
+<span id='tx1'>2</span> &nbsp; &nbsp;<button onclick='back()'>පරස්පරය</button>&nbsp;&nbsp;&nbsp;<span id='tx2'></span><br>
+<span>6 &divide 2 = 3 </span>&nbsp; &nbsp; &nbsp;  <span>6 &times <span id='bx'></span> = 3</span><br>
+<p><span>2</span> න් බෙදුවත් <span id='bx2'></span>න් ගුණ කළත් එකම ප්‍රතිඵලය ලැබේ. එබැවින් සංඛ්‍යාවකින් බෙදීම වෙනුවට එහි පරස්පරයෙන් ගුණ කිරීම කළ හැක.</p>
+<script>
+katex.render(algebra.toTex('\\cfrac 1 2'),bx);
+katex.render(algebra.toTex('\\cfrac 1 2'),bx2);
+var num=0;
+function back(){
+num++; if(num>10){num=1}
+var s1=new Array('2','3','1/2','2/3','6/5','3/4','1/7','4/5','12/5','3/10');
+var s2=new Array('1/2','1/3','2','3/2','5/6','4/3','7','5/4','5/12','10/3');
+var f1=s1[num-1];
+var f2=s2[num-1];
+var pr1=new algebra.parse(''+f1+'');
+var pr2=new algebra.parse(''+f2+'');
+katex.render(algebra.toTex(pr1),tx1);
+katex.render(algebra.toTex(pr2),tx2);
+
+}
+
+</script>
+
+<button onclick='frac()'>උදාහරණ</button><br><br>
+<span id='box1'></span><br>
+<span id='box2'></span><br>
+<span id='box3'></span><br><span id='box4'></span>
+<span id='box5'></span><span id='box6'></span>
+<script>
+var ar1,ar2,ar3,arr1,arr2,arr3;
+var a1,a2,a3,aa1,aa2,aa3;
+var gcd;var up;var first;
+var n=0;
+function frac(){
+n++;if(n>10){n=1}
+box1.innerHTML='';box2.innerHTML='';
+box3.innerHTML='';box4.innerHTML='';
+box5.innerHTML='';box6.innerHTML='';
+ar1=new Array('','',1,3,2,4,3,2,2,1);
+ar2=new Array(1,1,2,3,1,4,1,3,4,5);
+ar3=new Array(3,4,5,4,2,5,3,4,5,7);
+
+arr1=new Array('','',2,1,2,2,1,1,'',2);
+arr2=new Array(1,3,2,1,1,3,5,3,1,4);
+arr3=new Array(4,4,3,2,3,4,6,4,4,5);
+
+a1=ar1[n-1];a2=ar2[n-1];a3=ar3[n-1];
+aa1=arr1[n-1];aa2=arr2[n-1];aa3=arr3[n-1];
+
+
+var f1=a1+'\\cfrac{'+a2+'}{'+a3+'} \\div'+ aa1+'\\cfrac{'+aa2+'}{'+aa3+'}';
+katex.render(algebra.toTex(f1),box1);
+var up1=(a1*a3)+a2;var up2=(aa1*aa3)+aa2;
+var f2= '= \\cfrac{'+up1+'}{'+ a3+'} \\div \\cfrac{'+up2+'}{'+aa3+'}';;
+katex.render(algebra.toTex(f2),box2);
+
+var f3= '= \\cfrac{'+up1+'}{'+ a3+'} \\times \\cfrac{'+aa3+'}{'+up2+'}';
+katex.render(algebra.toTex(f3),box3);
+
+var f4= '= \\cfrac{'+up1*aa3+'}{'+ a3*up2+'}';
+katex.render(algebra.toTex(f4),box4);
+
+
+var b2=up1*aa3; var d=a3*up2;
+var a, b, c;
+b = b2;c = d;
+while (c != 0) {
+a = b % c;b = c;c = a;
+}
+var a9=b2/b ;
+var a10=d/b ;
+
+if(b!=1 && b2%b==0 && d%b==0){
+
+var f5=' = \\cfrac{'+a9+'}{'+a10+'}';
+katex.render(algebra.toTex(f5),box5);
+
+}
+if(a9>a10){
+
+
+var f6= ' = '+parseInt(a9/a10) +'\\cfrac{'+a9%a10+'}{'+a10+'}';katex.render(algebra.toTex(f6),box6);}
+
+
+}
+
+
+
+
+</script>
+
+
+<script>
+
+
+
+</script>
+
+  </body></html>

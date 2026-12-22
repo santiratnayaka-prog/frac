@@ -1,0 +1,148 @@
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../css/kids.css">
+<script src="../js/algebra-0.2.6.min.js"></script><script src="../katex/katex.min.js"></script>
+<script src="../js/sfx.js"></script><script src="../js/pagefx.js" defer></script></head>
+<body onload='lod()'>
+
+<h2 >&nbsp &nbsp &nbsp ඇගයීම 4.</h2>
+<table border=0 width='380px'  >
+
+<tr><td colspan=2 ><p>ගත් මිල  සොයන්න.</p></td><td><span id='mark' style='font-size:24px;color:red'></span></td>
+</tr>
+<tr>
+<td><table style='font-size:18px;' border=0>
+<tr><td >1). &nbsp;</td><td style=''>  20% ක ලාභ ප්‍රතිශතයක් තබා රු. 60 ට විකිණීම.</td>
+</tr>
+
+
+
+</table> 
+
+</td>
+<td>
+<table>
+<tr><td>රු.</td><th  contentEditable=true bgcolor='#fee' id='inn1' width='60px' height='30px'>?</th>
+</tr>
+
+</table>
+</td>
+<td><span id='box1'></span></td>
+</tr>
+<tr>
+<td><table style='font-size:18px;'>
+<tr><td style='vertical-align:top'>2). &nbsp;</td><td>10% ක අලාභ ප්‍රතිශතයක් තබා  රු. 270 ට විකිණීම.</td>
+</tr>
+
+
+
+</table> 
+
+</td>
+<td>
+<table>
+<tr><td>රු.</td><th  contentEditable=true bgcolor='#fee' id='inn2' width='60px' height='30px'>?</th>
+
+</tr>
+</table>
+</td>
+<td><span id='box2'></span></td>
+</tr>
+
+<tr>
+
+<td><table style='font-size:18px;'>
+<tr><td style='vertical-align:top'>3). &nbsp;</td><td > 25% ක ලාභ ප්‍රතිශතයකට විකුණා රු. 30 ක ලාභයක් ලැබීම. </td>
+</tr>
+
+
+
+</table> 
+
+<td>
+<table>
+<tr><td>රු.</td><th  contentEditable=true bgcolor='#fee' id='inn3' width='60px' height='30px'>?</th>
+</tr>
+
+</table>
+</td>
+<td><span id='box3'></span></td>
+</tr>
+
+<tr>
+<td>
+
+<table style='font-size:18px;'>
+<tr><td >4). &nbsp;</td><td > රු. 1100 ට  විකුණා  12% ක අලාභයක් සිදුවීම.</td>
+</tr>
+
+
+
+</table> 
+
+
+
+<td>
+<table>
+<tr><td>රු.</td><th  contentEditable=true bgcolor='#fee' id='inn4' width='60px' height='30px'>?</th>
+</tr>
+
+</table>
+</td>
+<td><span id='box4'></span></td>
+</tr>
+<tr>
+
+<td><table style='font-size:18px;'>
+<tr><td >5). &nbsp;</td><td>රු. 693  ට විකුණා 15.5% ලාභ ප්‍රතිශතයක් ලැබීම.</td>
+</tr>
+
+
+
+</table> 
+<td>
+<table>
+<tr><td>රු.</td><th  contentEditable=true bgcolor='#fee' id='inn5' width='60px' height='30px'>?</th>
+</tr>
+
+</table>
+</td>
+<td><span id='box5'></span></td>
+</tr>
+
+
+
+</table>
+<br>
+<button title="Check"  onclick='check()' id='but' style=''>හරි වැරදි</button>
+
+<script>
+var c,w; var m=0
+c="<svg width='20px' height='20px'><g transform='scale(0.6)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+w="<svg width='20px' height='20px'><g transform='scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+//-------------------
+
+var x; var dat;
+function lod(){
+
+}
+//--------------
+function check(){m=0;
+
+but.disabled='disabled';
+if(inn1.innerHTML==50){box1.innerHTML=c;m+=20;}else{box1.innerHTML=w}
+if(inn2.innerHTML==300){box2.innerHTML=c;m+=20;}else{box2.innerHTML=w}
+if(inn3.innerHTML==120){box3.innerHTML=c;m+=20;}else{box3.innerHTML=w}
+if(inn4.innerHTML==1250){box4.innerHTML=c;m+=20;}else{box4.innerHTML=w}
+if(inn5.innerHTML==600){box5.innerHTML=c;m+=20;}else{box5.innerHTML=w}
+
+mark.innerHTML=m+'%';
+
+
+
+
+}
+
+</script>
+</body>

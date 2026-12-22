@@ -1,0 +1,30 @@
+{
+ "name": "භාග, දශම හා ප්‍රතිශත",
+ "short_name": "භාග",
+ "lang": "si",
+ "description": "6-11 ශ්‍රේණි ගණිත ක්‍රියාකාරකම් හා අභ්‍යාස - උපාලි ජිනතිස්ස",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffd54f",
+ "theme_color": "#ffb300",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

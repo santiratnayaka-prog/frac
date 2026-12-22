@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+
+
+
+
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../katex/katex.min.css"><link rel="stylesheet" href="../css/kids.css">
+<script src="../js/algebra-0.2.6.min.js"></script><script src="../katex/katex.min.js"></script>
+<script src="../js/sfx.js"></script><script src="../js/pagefx.js" defer></script></head>
+<style>th{vertical-align:top} span{font-size:18px}</style>
+  <body style='margin:20px' >
+
+
+<h2>ප්‍රකාශනවල "න් "භාවිතය .</h2>
+
+<span>රු. 100 න් <span id='b1' ></span>  රු. 25  .</span><br><br>
+<span>ළමයි 24 න් <span id='b2' ></span>  ගැහැණු ළමයි වේ. <br>ගැහැණු ළමයි ගණන <span id='b3' ></span> .</span>
+<script>
+katex.render(algebra.toTex('\\cfrac 1 4 = 100 \\times \\cfrac 1 4 ='),b1);
+katex.render(algebra.toTex('\\cfrac 2 3 '),b2);
+katex.render(algebra.toTex('24 \\times\\cfrac 2 3 = 16'),b3);
+
+</script>
+<center>
+<br>
+<table height='270px' style='font-size:16px'>
+<tr><td id='box1' height='60px'></td><th id='tt1'><th></tr>
+<tr><th id='tt2'></th><th></th></tr>
+<tr><th colspan=2><span id='tt3'></span><span id='t3' style='font-size:22px'></span><span id='tt4'></span><span id='tt5' style='color:blue'></span></th>
+</tr>
+</table>
+
+<br>
+
+<button class='btn2' onclick='frac2()' id='btn'>අරඹන්න</button>
+</center>
+
+<script>
+
+var n=0; var p=" න් ";
+var n1=1;var m1=0;  var n2=1; var n3=1; var n4=1;var n5=1;
+var s1,s2,s3;var ar1,ar2;
+function frac2(){
+n++;if(n>21){n=1}
+btn.innerHTML=' නැවත ';
+
+ar1=new Array(2,3,3,4,5,4,5)
+ar2=new Array(1,1,2,3,2,1,3)
+
+
+ar3=new Array(2,3,3,2,2,3,4)
+ar4=new Array(1,1,1,1,1,2,3)
+
+s1="";s2="";s3="";
+
+if(n==1){n1=ar1[n-1];n2=ar2[n-1]; }
+if(n==2){n1=ar1[n-2];n2=ar2[n-2]; n3=ar3[n-2]; n4=ar4[n-2]; }
+
+
+if(n==3){n1=0;n2=0;n3=0;n4=0; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';}
+if(n==4){n1=ar1[n-3];n2=ar2[n-3];}
+if(n==5){n1=ar1[n-4];n2=ar2[n-4]; n3=ar3[n-4]; n4=ar4[n-4]; }
+
+if(n==6){n1=0;n2=0;n3=0;n4=0;}
+if(n==7){n1=ar1[n-5];n2=ar2[n-5];}
+if(n==8){n1=ar1[n-6];n2=ar2[n-6]; n3=ar3[n-6]; n4=ar4[n-6]; }
+
+if(n==9){n1=0;n2=0;n3=0;n4=0;}
+if(n==10){n1=ar1[n-7];n2=ar2[n-7];}
+if(n==11){n1=ar1[n-8];n2=ar2[n-8]; n3=ar3[n-8]; n4=ar4[n-8]; }
+
+if(n==12){n1=0;n2=0;n3=0;n4=0;}
+if(n==13){n1=ar1[n-9];n2=ar2[n-9];}
+if(n==14){n1=ar1[n-10];n2=ar2[n-10]; n3=ar3[n-10]; n4=ar4[n-10]; }
+if(n==15){n1=0;n2=0;n3=0;n4=0;}
+if(n==16){n1=ar1[n-11];n2=ar2[n-11];}
+if(n==17){n1=ar1[n-12];n2=ar2[n-12]; n3=ar3[n-12]; n4=ar4[n-12]; }
+
+if(n==18){n1=0;n2=0;n3=0;n4=0;}
+if(n==19){n1=ar1[n-13];n2=ar2[n-13];}
+if(n==20){n1=ar1[n-14];n2=ar2[n-14]; n3=ar3[n-14]; n4=ar4[n-14]; }
+
+if(n==21){n1=0;n2=0;n3=0;n4=0;}
+box1.innerHTML="";
+s1="<svg width='240px' height='120px'>";
+for(i=0;i<n1;i++){
+s1+="<rect x="+(((200/n1)*i)+10)+" y=10 width="+(200/n1)+" height=100 stroke='black' fill='none' />";
+}
+for(i=0;i<n2;i++){
+s1+="<rect x="+(((200/n1)*i)+10)+" y=10 width="+(200/n1)+" height=100 stroke='black' fill='#bbb' />";
+}
+//------------------
+
+for(i=0;i<n3;i++){
+s1+="<rect y="+(((100/n3)*i)+10)+" x=10 height="+(100/n3)+" width=200 stroke='black' fill='none' />";
+}
+for(i=0;i<n4;i++){
+s1+="<rect y="+(((100/n3)*i)+10)+" x=10 height="+(100/n3)+" width=200 stroke='black' fill='#ddd'  opacity='0.2' />";
+}
+//----------------------
+s1+="<rect x=10 y=10 height="+(100/n3)*n4+" width="+(200/n1)*n2+" stroke='black' fill='red' opacity='0.5' />"
+box1.innerHTML=s1+"</svg>";
+
+katex.render(algebra.toTex('\\cfrac{'+n4+'}{'+n3+'}'),tt1);
+katex.render(algebra.toTex('\\cfrac{'+n2+'}{'+n1+'}'),tt2);
+
+
+var ff3='\\cfrac{'+n2+'}{'+n1+'}';
+katex.render(algebra.toTex(ff3),tt3);
+t3.innerHTML=p;
+var ff4='\\cfrac{'+n4+'}{'+n3+'} = ';
+katex.render(algebra.toTex(ff4),tt4);
+var ff5='\\cfrac{'+n2+'}{'+n1+'}\\times\\cfrac{'+n4+'}{'+n3+'}=\\cfrac{'+(n2*n4)+'}{'+(n1*n3)+'} ';
+katex.render(algebra.toTex(ff5),tt5);
+
+
+
+if(n==3){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==6){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==9){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==12){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==15){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==18){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+if(n==21){n1=1;n2=1;n3=1;n4=1; tt1.innerHTML='';tt2.innerHTML='';tt3.innerHTML='';tt4.innerHTML='';tt5.innerHTML='';t3.innerHTML='';}
+}
+
+</script>
+
+</body>

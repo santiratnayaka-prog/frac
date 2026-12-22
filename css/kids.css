@@ -1,0 +1,52 @@
+/* ළමයින්ට ආකර්ශනීය පිටු පෙනුම (මුල් පිටුවල ව්‍යුහය නොවෙනස්ව) */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 !important; padding: 16px 20px 28px;
+  background: #fffdf2 radial-gradient(circle, #ffe9a8 1.4px, transparent 1.6px) 0 0 / 22px 22px;
+  font-family: "Iskoola Pota", "Noto Sans Sinhala", "Nirmala UI", "Sinhala Sangam MN", sans-serif;
+  -webkit-tap-highlight-color: transparent; color: #2b2b3a;
+}
+h2 {
+  margin-right: 50px !important;
+  background: linear-gradient(90deg, #ff8a65, #ffb74d) !important; color: #fff;
+  padding: 8px 14px !important; border-radius: 14px; font-size: 21px; line-height: 1.35;
+  text-shadow: 0 1px 0 rgba(0,0,0,.18); box-shadow: 0 3px 0 #e0673f;
+}
+h3 { color: #3949ab; }
+p { font-size: 20px; line-height: 1.55; }
+input[type=text], input:not([type]) {
+  background: #e8f0ff !important; font-size: 18px !important; height: 38px; border: 2px solid #7c9cff !important;
+  border-radius: 10px; box-sizing: border-box; outline: none; color: #1a237e;
+}
+input:focus { border-color: #ff7043 !important; box-shadow: 0 0 0 3px rgba(255,112,67,.25); background: #fff !important; }
+table { max-width: 100%; }
+
+/* ලොකු, වර්ණවත් බටන් */
+button {
+  font: 700 17px "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", sans-serif !important;
+  min-height: 46px; padding: 8px 18px !important; margin: 4px 4px 4px 0;
+  color: #fff !important; text-shadow: 0 1px 0 rgba(0,0,0,.25) !important;
+  border: 0 !important; border-radius: 16px !important;
+  background: linear-gradient(#66bb6a, #2e9e4f) !important;
+  box-shadow: 0 5px 0 #1f7a3a, 0 8px 10px rgba(0,0,0,.18) !important;
+  transition: transform .08s, box-shadow .08s, filter .15s; touch-action: manipulation; cursor: pointer;
+}
+button:nth-of-type(2n) { background: linear-gradient(#ffb74d, #fb8c00) !important; box-shadow: 0 5px 0 #c96a00, 0 8px 10px rgba(0,0,0,.18) !important; }
+button:hover { filter: brightness(1.07); }
+button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #1f7a3a, 0 2px 4px rgba(0,0,0,.2) !important; }
+button:disabled {
+  background: linear-gradient(#cfd8dc, #b0bec5) !important; box-shadow: 0 5px 0 #90a4ae !important;
+  color: #eceff1 !important; cursor: default; text-shadow: none !important;
+}
+button:disabled:hover { filter: none; }
+.fx-yes { animation: fx-pop .5s ease; }
+.fx-no  { animation: fx-shake .45s ease; }
+@keyframes fx-pop { 0%{transform:scale(1)} 35%{transform:scale(1.18) rotate(-2deg)} 70%{transform:scale(.96)} 100%{transform:scale(1)} }
+@keyframes fx-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
+.fx-star {
+  position: absolute; z-index: 9999; pointer-events: none; font-size: 22px; line-height: 1;
+  transform: translate(-50%, -50%); animation: fx-fly .85s ease-out forwards;
+  text-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+@keyframes fx-fly { 0%{opacity:1; transform:translate(-50%,-50%) scale(.5)} 60%{opacity:1} 100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(160deg)} }
+@media (prefers-reduced-motion: reduce) { .fx-yes,.fx-no{animation:none} .fx-star{animation-duration:.01s} }
