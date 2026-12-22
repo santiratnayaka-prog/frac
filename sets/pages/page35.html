@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:30px;font-size:14px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white;'>අභ්‍යාස. </h2>
+
+<p >හිස් තැන් පුරවන්න.</p>
+<table><tr><th id='num'>(1).</th><td>
+<svg width='280px' height='150px'  id='box2' style=''> 
+<g transform='translate(20,0)scale(0.7)' >   
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='s1' />  
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set4()' id='s4' />
+	
+	<ellipse cx=150 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set2()' id='s2' />
+		
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='none' style='stroke-width:2'   />
+	
+	<path d="M 185,67 Q144,83  141,120 Q144,157 185,173 Q226,157  229,120 Q227,84 185,67" stroke="none" fill='#fff'  onclick='set3()' id='s3'  style='cursor:pointer'/>
+	<text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>A</text>
+	<text x=-25 y=140 style=''>	
+	</text>
+	
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>B</text>
+	
+	<text x=325 y=145 style=''></text>
+	
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(370, 1)scale(-1 ,1)'/>
+	
+	
+	
+	<text x=280 y=60   id='about' font-size=25 >5</text>
+	<text x=100 y=120   id='aa' font-size=25  >20</text>
+	<text x=180 y=120  id='aabb' font-size=25 >12</text>
+	<text x=250 y=120  id='bb' font-size=25 >18</text>
+	
+	</g>
+  </svg>
+  </td><td style='color:red;font-size:30px' id='mark'></td></tr></table>
+  <table width='370px' border=0 id='' style='font-size:16px'>
+  <tr>
+  <td width='30px' >1.</td><td width='80px'><i>n</i>(<i>A</i>)</td> <td ><input type='test' id='ans1' /></td><td id='cw1'></td> 
+  <td  width='30px'> &nbsp; 2.</td><td><i>n</i>(<i>B</i>)</td> <td ><input type='test' id='ans2' /></td><td id='cw2'></td> 
+  </tr>
+  
+  <tr>
+  <td width='30px' >3.</td><td><i>n</i>(<i>A</i>&prime;)</td> <td ><input type='test' id='ans3' /></td><td id='cw3'></td> 
+  <td  width='30px'> &nbsp; 4.</td><td><i>n</i>(<i>B</i>&prime;)</td><td ><input type='test' id='ans4' /></td><td id='cw4'></td> 
+  </tr>
+  
+  <tr>
+  <td width='30px' >5.</td><td><i>n</i>(<i>A</i> &cap;  <i>B</i>)</td> <td ><input type='test' id='ans5' /></td><td id='cw5'></td> 
+  <td  width='30px'> &nbsp; 6.</td><td><i>n</i>(<i>A</i> &cup; <i>B</i>)</td> <td ><input type='test' id='ans6' /></td><td id='cw6'></td> 
+  </tr>
+  
+  <tr>
+  <td width='30px' >7.</td><td><i>n</i>(<i>A</i>&prime; &cup; <i>B</i>)</td> <td ><input type='test' id='ans7' /></td><td id='cw7'></td> 
+  <td  width='30px'> &nbsp; 8.</td><td><i>n</i>(<i>A</i> &cup; <i>B</i>&prime;)</td> <td ><input type='test' id='ans8' /></td><td id='cw8'></td> 
+  </tr>
+  
+ <tr>
+  <td width='30px' >9.</td><td><i>n</i>(<i>A</i>&prime; &cap; <i>B</i>)</td> <td ><input type='test' id='ans9' /></td><td id='cw9'></td> 
+  <td  width='30px'> &nbsp; 10.</td><td><i>n</i>(<i>A</i> &cap; <i>B</i>&prime;)</td> <td ><input type='test' id='ans10' /></td><td id='cw10'></td> 
+  </tr>
+  <tr>
+  <td width='30px' >11.</td><td><i>n</i>(<i>A</i> &cup; <i>B</i>)&prime;</td> <td ><input type='test' id='ans11' /></td><td id='cw11'></td> 
+  <td  width='30px'> &nbsp; 12.</td><td><i>n</i>(<i>A</i> &cap; <i>B</i>)&prime;</td> <td ><input type='test' id='ans12' /></td><td id='cw12'></td> 
+  </tr>
+
+  
+  
+  <tr>
+  <td width='30px' >13.</td>
+  <td colspan=4><i>n</i>{(<i>A</i> &cup; <i>B</i>) &cap; (<i>A</i> &cap; <i>B</i>)&prime;}</td> 
+  <td ><input type='test' id='ans13' /></td>
+  <td id='cw13' colspan=2></td> 
+  </tr>
+  
+  <tr><td width='30px' >14.</td><td colspan=4><i>n</i>{(<i>A</i> &cap; <i>B</i>) &cup; (<i>A</i> &cup; <i>B</i>)&prime;}</td> <td ><input type='test' id='ans14' /></td><td id='cw14'colspan=2></td> 
+  </tr>
+  
+  <tr><td width='30px' >15.</td><td ><i>n</i>(&Escr;)</td> <td ><input type='test' id='ans15' /></td><td id='cw15' ></td> <th colspan=4 style='cursor:pointer;color:red' onclick='marks()' id='msg1'></th>
+  </tr>
+  </table>
+<br>
+<button onclick='check()' id='btn1' style=''>හරි වැරදි</button> 
+
+<button onclick='nxt()' id='btn2'  style='display:none'>වෙනත්</button>
+
+<div style='position:absolute;top:10px;left:10px;width:360px;height:520px;background:white;border:solid thin;display:none' id='msgmarks'><span style='padding:5px;border:solid thin;float:right;color:red;border-radius:5px;background:#ee3;cursor:pointer' onclick='cls()'>&times;</span>
+<table border=0 cellpadding=5>
+<tr><td id='mm1' style='vertical-align:top'></td><td id='mm2' style='vertical-align:top'></td><td id='mm3' style='vertical-align:top'></td><td id='mm4' style='vertical-align:top'></td></tr><table>
+
+</div>
+<script>
+var a = 20; var ab = 12; var b = 18; var c = 5;
+var n=1;var msg='';
+function nxt(){
+n++; if(n>100){n=0;
+mm1.innerHTML="";mm2.innerHTML="";
+mm3.innerHTML="";mm4.innerHTML="";
+}
+num.innerHTML="("+n+").";
+
+for(i=1;i<16; i++){eval('ans'+i).value="";
+eval('cw'+i).innerHTML="";
+}
+btn1.style.display='block';
+btn2.style.display='none';
+
+mark.innerHTML='';
+ma=0;
+
+
+if(n<10){  
+a = 1 + Math.floor(Math.random()*20);
+b = 1 + Math.floor(Math.random()*20);
+ab = 1 + Math.floor(Math.random()*10);
+c =  Math.floor(Math.random()*10);
+aa.innerHTML=a;
+aabb.innerHTML=ab;
+bb.innerHTML=b;
+about.innerHTML=c;
+}else{
+a = 1 + Math.floor(Math.random()*60);
+b = 1 + Math.floor(Math.random()*60);
+ab = 1 + Math.floor(Math.random()*30);
+c =  Math.floor(Math.random()*20);
+aa.innerHTML=a;
+aabb.innerHTML=ab;
+bb.innerHTML=b;
+about.innerHTML=c;
+
+}
+}
+
+function marks(){
+msgmarks.style.display='block';
+
+}
+function cls(){
+msgmarks.style.display='none';
+
+}
+
+
+var ma=0;
+function check(){
+if(ans1.value==(a+ab)){cw1.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw1.innerHTML='&cross;'.fontcolor('red') }
+if(ans2.value==(b+ab)){cw2.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw2.innerHTML='&cross;'.fontcolor('red') }
+if(ans3.value==(b+c)){cw3.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw3.innerHTML='&cross;'.fontcolor('red') }
+if(ans4.value==(a+c)){cw4.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw4.innerHTML='&cross;'.fontcolor('red') }
+if(ans5.value==(ab)){cw5.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw5.innerHTML='&cross;'.fontcolor('red') }
+if(ans6.value==(a+ab+b)){cw6.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw6.innerHTML='&cross;'.fontcolor('red') }
+if(ans7.value==(b+ab+c)){cw7.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw7.innerHTML='&cross;'.fontcolor('red') }
+if(ans8.value==(a+ab+c)){cw8.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw8.innerHTML='&cross;'.fontcolor('red') }
+if(ans9.value==(b)){cw9.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw9.innerHTML='&cross;'.fontcolor('red') }
+if(ans10.value==(a)){cw10.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw10.innerHTML='&cross;'.fontcolor('red') }
+if(ans11.value==(c)){cw11.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw11.innerHTML='&cross;'.fontcolor('red') }
+if(ans12.value==(a+b+c)){cw12.innerHTML='&check;'.fontcolor('red')  ; ma=ma+6 }else{cw12.innerHTML='&cross;'.fontcolor('red') }
+
+if(ans13.value==(a+b)){cw13.innerHTML='&check;'.fontcolor('red')  ; ma=ma+10 }else{cw13.innerHTML='&cross;'.fontcolor('red') }
+if(ans14.value==(c+ab)){cw14.innerHTML='&check;'.fontcolor('red')  ; ma=ma+10 }else{cw14.innerHTML='&cross;'.fontcolor('red') }
+
+if(ans15.value==(a+ab+b+c)){cw15.innerHTML='&check;'.fontcolor('red')  ; ma=ma+8 }else{cw15.innerHTML='&cross;'.fontcolor('red') }
+
+mark.innerHTML=ma+"%";
+btn1.style.display='none';
+btn2.style.display='block';
+msg1.innerHTML=" මෙතෙක් ලකුණු  ?";
+msg1.bgColor='#eee';
+msg1.style.border='solid thin';
+msg= n +'). '+ ma +'% <br>';
+if(n<=25){mm1.innerHTML+=msg;}
+else if(n<=50){mm2.innerHTML+=msg;}
+else if(n<=75){mm3.innerHTML+=msg;}
+else if(n<=100){mm4.innerHTML+=msg;}
+}
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

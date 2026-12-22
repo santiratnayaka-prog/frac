@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සම්භාවිතාව.  </h2>
+
+<p >&nbsp; &nbsp; &nbsp;සසම්භාවී පරීක්ෂණවල සම්භාවිතාව.</p>
+ <table style='font-size:18px;color:blue' width='290px'><tr><th rowspan=2>සම්භාවිතාව &nbsp; &nbsp; = &nbsp; &nbsp;</th><th>තෝරා ගත් ප්‍රතිඵල<th></tr>
+ <tr><th style='border-top:solid thin'>සියළු ප්‍රතිඵල</th></tr></table><br>
+ 
+<button onclick='prob1()' >පරීක්ෂණ 1 </button>&nbsp; &nbsp;
+<button onclick='prob2()' >පරීක්ෂණ 2</button>
+<div id='box2' style='display:none'>
+<u>මල්ලක දොඩම් රස ටොෆි 2කි. අඹ රස ටොෆි 3කි. අහඹු ලෙස ටොෆියක් ගෙන රස බැලීම.</u><br><br>
+සියළු ප්‍රතිඵල (5යි) - අඹ, අඹ, අඹ,  දොඩම්, දොඩම්.<br>
+අපේක්ෂිත ප්‍රතිඵලය (අඹ) <br>ප්‍රතිඵල (3යි) - අඹ, අඹ, අඹ.<br>
+එම නිසා අඹ රස  ලැබීමේ සම්භාවිතාව = <span id='t1'></span>
+<br><br>
+අපේක්ෂිත ප්‍රතිඵලය  (දොඩම්) <br>ප්‍රතිඵල (2 යි) - දොඩම්, දොඩම්.<br>
+දොඩම් රස  ලැබීමේ සම්භාවිතාව = <span id='t2'></span>
+<br><br>
+
+
+</div>
+
+<div id='box1' style='display:none'>
+<u>1-6 අංක යෙදූ දාදු කැටයක් උඩ දැමීම.</u><br>
+සියළු ප්‍රතිඵල (6 යි) - 1, 2, 3, 4, 5, 6<br>
+අපේක්ෂිත ප්‍රතිඵලය (4) <br>ප්‍රතිඵල (1 යි) - 4.<br>
+එම නිසා 4 ලැබීමේ සම්භාවිතාව = <span id='t3'></span>
+<br><br>
+අපේක්ෂිත ප්‍රතිඵලය (ඉරට්ට සංඛ්‍යාවක්) <br>ප්‍රතිඵල (3 යි) - 2,4,6<br>
+ඉරට්ට සංඛ්‍යාවක් ලැබීමේ සම්භාවිතාව = <span id='t4'></span>
+
+<br><br>
+අපේක්ෂිත ප්‍රතිඵලය (3ට අඩු සංඛ්‍යාවක්) <br>ප්‍රතිඵල (2 යි) - 1,2<br>
+3ට අඩු සංඛ්‍යාවක් ලැබීමේ සම්භාවිතාව = <span id='t5'></span>
+
+
+
+</div>
+
+<script>
+
+function prob1(){
+box1.style.display='block';
+box2.style.display='none';
+
+}
+function prob2(){
+box2.style.display='block';
+box1.style.display='none';
+
+}
+
+katex.render(algebra.toTex('\\frac 3 5 '),t1);
+katex.render(algebra.toTex('\\frac 2 5 '),t2);
+
+katex.render(algebra.toTex('\\frac 1 6 '),t3);
+katex.render(algebra.toTex('\\frac 3 6 = \\frac 1 2'),t4);
+katex.render(algebra.toTex('\\frac 2 6 = \\frac 1 3'),t5);
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

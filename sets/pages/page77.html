@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:20px;font-size:14px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+ 
+
+   
+    
+   
+  
+ 
+  </script>
+<h2 style='background:white'>අභ්‍යාස.</h2>
+
+
+<table  style='font-size:17px;display:none1' border=0 id='box1' width='370px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>1). &nbsp; &nbsp; මල්ලක රතු බෝල3ක්ද, නිල් බෝල 1ක්ද ඇත. අහඹු ලෙස බෝලයක් ගෙන පාට බලා නැවත මල්ලට දමා <b>(ප්‍රතිස්ථාපනය සහිතව) </b>දෙවන වර බෝලයක් ගනී. <br>(i). ක්ලික් කරමින් කතිර යොදා නියැදි අවකාශය ලකුණු කරන්න.</td><td>&nbsp;</td><td>
+<svg width='160px' height='190px'>
+<text x=0 y=12> දෙවන ගැනීම</text>
+<line x1=20 y1=20 x2=20 y2=150 stroke='black' />
+<line x1=20 y1=150 x2=160 y2=150 stroke='black' />
+<text x=70 y=185>පළමු ගැනීම</text>
+
+<line x1=50 y1=20 x2=50 y2=150 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=150 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=150 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=150 stroke='#bbb' />
+
+
+
+<line x1=20 y1=120 x2=160 y2=120 stroke='#bbb' />
+<line x1=20 y1=90 x2=160 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=160 y2=60 stroke='#bbb' />
+<line x1=20 y1=30 x2=160 y2=30 stroke='#bbb' />
+<text x=45 y=170>R&#8321;</text>
+<text x=75 y=170>R&#8322;</text>
+<text x=105 y=170>R&#8323;</text>
+<text x=135 y=170>B&#8321;</text>
+
+
+
+
+<text x=0 y=120>R&#8321;</text>
+<text x=0 y=90>R&#8322;</text>
+<text x=0 y=60>R&#8323;</text>
+<text x=0 y=30>B&#8321;</text>
+
+
+<circle cx=50 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hit1()'/>
+<circle cx=50 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hit2()'/>
+<circle cx=50 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hit3()'/>
+<circle cx=50 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hit4()'/>
+
+<circle cx=80 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hit5()'/>
+<circle cx=80 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hit6()'/>
+<circle cx=80 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hit7()'/>
+<circle cx=80 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hit8()'/>
+
+<circle cx=110 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hit9()'/>
+<circle cx=110 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hit10()'/>
+<circle cx=110 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hit11()'/>
+<circle cx=110 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hit12()'/>
+
+<circle cx=140 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hit13()'/>
+<circle cx=140 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hit14()'/>
+<circle cx=140 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hit15()'/>
+<circle cx=140 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hit16()'/>
+<text x=43 y=127 style='font-size:24px;cursor:pointer' id='q1t1' onclick='hitt1()'></text>
+<text x=43 y=97 style='font-size:24px;cursor:pointer' id='q1t2' onclick='hitt2()'></text>
+<text x=43 y=67 style='font-size:24px;cursor:pointer' id='q1t3' onclick='hitt3()'>
+</text>
+<text x=43 y=37 style='font-size:24px;cursor:pointer' id='q1t4' onclick='hitt4()'>
+</text>
+
+
+<text x=73 y=127 style='font-size:24px;cursor:pointer' id='q1t5' onclick='hitt5()'></text>
+<text x=73 y=97 style='font-size:24px;cursor:pointer' id='q1t6' onclick='hitt6()'></text>
+<text x=73 y=67 style='font-size:24px;cursor:pointer' id='q1t7' onclick='hitt7()'>
+</text>
+<text x=73 y=37 style='font-size:24px;cursor:pointer' id='q1t8' onclick='hitt8()'>
+</text>
+
+
+
+<text x=103 y=127 style='font-size:24px;cursor:pointer' id='q1t9' onclick='hitt9()'></text>
+<text x=103 y=97 style='font-size:24px;cursor:pointer' id='q1t10'onclick='hitt10()'></text>
+<text x=103 y=67 style='font-size:24px;cursor:pointer' id='q1t11' onclick='hitt11()'>
+</text>
+<text x=103 y=37 style='font-size:24px;cursor:pointer' id='q1t12' onclick='hitt12()'>
+</text>
+
+
+<text x=133 y=127 style='font-size:24px;cursor:pointer' id='q1t13'onclick='hitt13()'></text>
+<text x=133 y=97 style='font-size:24px;cursor:pointer' id='q1t14'onclick='hitt14()'></text>
+<text x=133 y=67 style='font-size:24px;cursor:pointer' id='q1t15' onclick='hitt15()'>
+</text>
+<text x=133 y=37 style='font-size:24px;cursor:pointer' id='q1t16' onclick='hitt16()'>
+</text>
+
+
+<text x=140 y=143 style='font-size:28px;fill:red' id='cw'></text>
+
+
+
+
+<script>
+
+</script>
+</svg>
+</td></tr>
+
+</table>
+
+
+
+<table id='tab1' style='font-size:17px;display:none1' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>රතු බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans1u'></td><td id='cw1' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans1d'></td></tr>
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>නිල් බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans2u'></td><td id='cw2' rowspan=2 width='20px' style='color:red' ></td></tr>
+<tr><td></td><td><input type='text' id='ans2d'></td></tr>
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>පළමුව රතු බෝලයක්  ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans3u'></td><td id='cw3' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans3d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>වෙනස් පාට බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans4u'></td><td id='cw4' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans4d'></td></tr>
+<tr><td width='20px'>(vi).</td><td rowspan=2 style='vertical-align:top'>යටත් පිරිසෙයින්  නිල් බෝලයක්  හෝ ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans5u'></td><td id='cw5' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans5d'></td></tr>
+</table>
+<script>
+var a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16;
+function hit1(){
+q1t1.innerHTML='&times;';a1=1;
+
+}
+function hitt1(){
+q1t1.innerHTML='';a1=0;
+}
+function hit2(){
+q1t2.innerHTML='&times;';a2=1;
+}
+function hitt2(){
+q1t2.innerHTML='';a2=0;
+}
+function hit3(){
+q1t3.innerHTML='&times;';a3=1;
+}
+function hitt3(){
+q1t3.innerHTML='';a3=0;
+}
+function hit4(){
+q1t4.innerHTML='&times;';a4=1;
+}
+function hitt4(){
+q1t4.innerHTML='';a4=0;
+}
+function hit5(){
+q1t5.innerHTML='&times;';a5=1;
+}
+function hitt5(){
+q1t5.innerHTML='';a5=0;
+}
+function hit6(){
+q1t6.innerHTML='&times;';a6=1;
+}
+function hitt6(){
+q1t6.innerHTML='';a6=0;
+}
+function hit7(){
+q1t7.innerHTML='&times;';a7=1;
+}
+function hitt7(){
+q1t7.innerHTML='';a7=0;
+}
+function hit8(){
+q1t8.innerHTML='&times;';a8=1;
+}
+function hitt8(){
+q1t8.innerHTML='';a8=0;
+}
+function hit9(){
+q1t9.innerHTML='&times;';a9=1;
+}
+function hitt9(){
+q1t9.innerHTML='';a9=0;
+}
+function hit10(){
+q1t10.innerHTML='&times;';a10=1;
+}
+function hitt10(){
+q1t10.innerHTML='';a10=0;
+}
+function hit11(){
+q1t11.innerHTML='&times;';a11=1;
+}
+function hitt11(){
+q1t11.innerHTML='';a11=0;
+}
+function hit12(){
+q1t12.innerHTML='&times;';a12=1;
+}
+function hitt12(){
+q1t12.innerHTML='';a12=0;
+}
+function hit13(){
+q1t13.innerHTML='&times;';a13=1;
+}
+function hitt13(){
+q1t13.innerHTML='';a13=0;
+}
+function hit14(){
+q1t14.innerHTML='&times;';a14=1;
+}
+function hitt14(){
+q1t14.innerHTML='';a14=0;
+}
+function hit15(){
+q1t15.innerHTML='&times;';a15=1;
+}
+function hitt15(){
+q1t15.innerHTML='';a15=0;
+}
+function hit16(){
+q1t16.innerHTML='&times;';a16=1;
+}
+function hitt16(){
+q1t16.innerHTML='';a16=0;
+}
+
+
+
+
+</script>
+
+<table  style='font-size:17px;display:none' border=0 id='box2' width='370px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>2). &nbsp; &nbsp; මල්ලක අඹ රස ටොෆි 3ක්ද, දෙහි රස ටොෆි  1ක්ද ඇත. අහඹු ලෙස ටොෆියක් ගෙන රස බලා දෙවන වර තව ටොෆියක්  ගනී. <br>(i). ක්ලික් කරමින් කතිර යොදා නියැදි අවකාශය ලකුණු කරන්න. <br>පහත සම්භාවිතා සොයන්න.</td><td>&nbsp;</td><td>
+<svg width='160px' height='190px'>
+<text x=0 y=12> දෙවන ගැනීම</text>
+<line x1=20 y1=20 x2=20 y2=150 stroke='black' />
+<line x1=20 y1=150 x2=160 y2=150 stroke='black' />
+<text x=70 y=185>පළමු ගැනීම</text>
+
+<line x1=50 y1=20 x2=50 y2=150 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=150 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=150 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=150 stroke='#bbb' />
+
+
+
+<line x1=20 y1=120 x2=160 y2=120 stroke='#bbb' />
+<line x1=20 y1=90 x2=160 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=160 y2=60 stroke='#bbb' />
+<line x1=20 y1=30 x2=160 y2=30 stroke='#bbb' />
+<text x=45 y=170>අ&#8321;</text>
+<text x=75 y=170>අ&#8322;</text>
+<text x=105 y=170>අ&#8323;</text>
+<text x=130 y=170>දෙ&#8321;</text>
+
+
+
+
+<text x=0 y=120>අ&#8321;</text>
+<text x=0 y=90>අ&#8322;</text>
+<text x=0 y=60>අ&#8323;</text>
+<text x=0 y=30>දෙ&#8321;</text>
+
+
+<circle cx=50 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hhit1()'/>
+<circle cx=50 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hhit2()'/>
+<circle cx=50 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hhit3()'/>
+<circle cx=50 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hhit4()'/>
+
+<circle cx=80 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hhit5()'/>
+<circle cx=80 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hhit6()'/>
+<circle cx=80 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hhit7()'/>
+<circle cx=80 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hhit8()'/>
+
+<circle cx=110 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hhit9()'/>
+<circle cx=110 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hhit10()'/>
+<circle cx=110 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hhit11()'/>
+<circle cx=110 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hhit12()'/>
+
+<circle cx=140 cy=120 r=3 fill='white' style='cursor:pointer'  onclick='hhit13()'/>
+<circle cx=140 cy=90 r=3 fill='white' style='cursor:pointer'  onclick='hhit14()'/>
+<circle cx=140 cy=60 r=3 fill='white' style='cursor:pointer'  onclick='hhit15()'/>
+<circle cx=140 cy=30 r=3 fill='white' style='cursor:pointer'  onclick='hhit16()'/>
+<text x=43 y=127 style='font-size:24px;cursor:pointer' id='q2t1' onclick='hhitt1()'></text>
+<text x=43 y=97 style='font-size:24px;cursor:pointer' id='q2t2' onclick='hhitt2()'></text>
+<text x=43 y=67 style='font-size:24px;cursor:pointer' id='q2t3' onclick='hhitt3()'>
+</text>
+<text x=43 y=37 style='font-size:24px;cursor:pointer' id='q2t4' onclick='hhitt4()'>
+</text>
+
+
+<text x=73 y=127 style='font-size:24px;cursor:pointer' id='q2t5' onclick='hhitt5()'></text>
+<text x=73 y=97 style='font-size:24px;cursor:pointer' id='q2t6' onclick='hhitt6()'></text>
+<text x=73 y=67 style='font-size:24px;cursor:pointer' id='q2t7' onclick='hhitt7()'>
+</text>
+<text x=73 y=37 style='font-size:24px;cursor:pointer' id='q2t8' onclick='hhitt8()'>
+</text>
+
+
+
+<text x=103 y=127 style='font-size:24px;cursor:pointer' id='q2t9' onclick='hhitt9()'></text>
+<text x=103 y=97 style='font-size:24px;cursor:pointer' id='q2t10'onclick='hhitt10()'></text>
+<text x=103 y=67 style='font-size:24px;cursor:pointer' id='q2t11' onclick='hhitt11()'>
+</text>
+<text x=103 y=37 style='font-size:24px;cursor:pointer' id='q2t12' onclick='hhitt12()'>
+</text>
+
+
+<text x=133 y=127 style='font-size:24px;cursor:pointer' id='q2t13'onclick='hhitt13()'></text>
+<text x=133 y=97 style='font-size:24px;cursor:pointer' id='q2t14'onclick='hhitt14()'></text>
+<text x=133 y=67 style='font-size:24px;cursor:pointer' id='q2t15' onclick='hhitt15()'>
+</text>
+<text x=133 y=37 style='font-size:24px;cursor:pointer' id='q2t16' onclick='hhitt16()'>
+</text>
+
+
+<text x=140 y=143 style='font-size:28px;fill:red' id='ccw'></text>
+
+
+
+
+<script>
+
+</script>
+</svg>
+</td></tr>
+
+</table>
+<table id='tab2' style='font-size:17px;display:none' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>අඹ රස ටොෆි දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans1u'></td><td id='ccw1' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans1d'></td></tr>
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>දෙහි රස ටොෆි දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans2u'></td><td id='ccw2' rowspan=2 width='20px' style='color:red' ></td></tr>
+<tr><td></td><td><input type='text' id='aans2d'></td></tr>
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>පළමුව දෙහි රස ටොෆියක්  ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans3u'></td><td id='ccw3' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans3d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>වෙනස් රස ටොෆි  දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans4u'></td><td id='ccw4' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans4d'></td></tr>
+<tr><td width='20px'>(vi).</td><td rowspan=2 style='vertical-align:top'>පළමුව අඹ රස ලැබී දෙවනුව දෙහි රස ටොෆි ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans5u'></td><td id='ccw5' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans5d'></td></tr>
+</table>
+<script>
+var aa2,aa3,aa4,aa5,aa7,aa8,aa9,aa10,aa12,aa13,aa14,aa15;
+var aa1=0;var aa6=0;var aa11=0;var aa16=0;
+
+function hhit1(){
+q2t1.innerHTML='&times;';aa1=1;
+
+}
+function hhitt1(){
+q2t1.innerHTML='';aa1=0;
+}
+function hhit2(){
+q2t2.innerHTML='&times;';aa2=1;
+}
+function hhitt2(){
+q2t2.innerHTML='';aa2=0;
+}
+function hhit3(){
+q2t3.innerHTML='&times;';aa3=1;
+}
+function hhitt3(){
+q2t3.innerHTML='';aa3=0;
+}
+function hhit4(){
+q2t4.innerHTML='&times;';aa4=1;
+}
+function hhitt4(){
+q2t4.innerHTML='';aa4=0;
+}
+function hhit5(){
+q2t5.innerHTML='&times;';aa5=1;
+}
+function hhitt5(){
+q2t5.innerHTML='';aa5=0;
+}
+function hhit6(){
+q2t6.innerHTML='&times;';aa6=1;
+}
+function hhitt6(){
+q2t6.innerHTML='';aa6=0;
+}
+function hhit7(){
+q2t7.innerHTML='&times;';aa7=1;
+}
+function hhitt7(){
+q2t7.innerHTML='';aa7=0;
+}
+function hhit8(){
+q2t8.innerHTML='&times;';aa8=1;
+}
+function hhitt8(){
+q2t8.innerHTML='';aa8=0;
+}
+function hhit9(){
+q2t9.innerHTML='&times;';aa9=1;
+}
+function hhitt9(){
+q2t9.innerHTML='';aa9=0;
+}
+function hhit10(){
+q2t10.innerHTML='&times;';aa10=1;
+}
+function hhitt10(){
+q2t10.innerHTML='';aa10=0;
+}
+function hhit11(){
+q2t11.innerHTML='&times;';aa11=1;
+}
+function hhitt11(){
+q2t11.innerHTML='';aa11=0;
+}
+function hhit12(){
+q2t12.innerHTML='&times;';aa12=1;
+}
+function hhitt12(){
+q2t12.innerHTML='';aa12=0;
+}
+function hhit13(){
+q2t13.innerHTML='&times;';aa13=1;
+}
+function hhitt13(){
+q2t13.innerHTML='';aa13=0;
+}
+function hhit14(){
+q2t14.innerHTML='&times;';aa14=1;
+}
+function hhitt14(){
+q2t14.innerHTML='';aa14=0;
+}
+function hhit15(){
+q2t15.innerHTML='&times;';aa15=1;
+}
+function hhitt15(){
+q2t15.innerHTML='';aa15=0;
+}
+function hhit16(){
+q2t16.innerHTML='&times;';aa16=1;
+}
+function hhitt16(){
+q2t16.innerHTML='';aa16=0;
+}
+
+
+
+
+</script>
+
+
+<p style='font-size:18px;display:none' id='box3' >
+3). &nbsp; &nbsp;එක්තරා ශිෂ්‍යයෙක්  ගණිත විෂය   සමත්වීමේ සම්භාවිතාව <span id='t1'></span> ද විද්‍යාව විෂය  සමත්වීමේ සම්භාවිතාව <span id='t2'></span> ලෙසද අනුමාන කරයි.  (i). ඔහු විෂයයන් දෙකෙන්ම  සමත්වීම (ii).  එක් විෂයක්වත් සමත්වීම යන  සම්භාවිතා සොයන්න.
+</p>
+<table id='tab3' style='font-size:17px;display:none' border=0 width='370px'>
+<tr><td width='20px'>(i).</td><td rowspan=2 style='vertical-align:top'>ඔහු විෂයයන් දෙකෙන්ම  සමත්වීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans1u'></td><td id='cccw1' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaans1d'></td></tr>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>එක් විෂයක්වත් සමත්වීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans2u'></td><td id='cccw2' rowspan=2 width='20px' style='color:red' ></td></tr>
+<tr><td></td><td><input type='text' id='aaans2d'></td></tr>
+
+</table>
+<div id='box4' style='display:none'>
+<h3>ලකුණු විස්තරය : </h3>
+<p id='marks' ></p>
+<h1 id='mark' style='color:red'></h1>
+</div>
+<button onclick='check()' id='btn1'>හරි වැරදි</button>
+<button onclick='nxt()' id='btn2' disabled=disabled>වෙනත්</button>
+
+
+
+<script>
+var m=0;var n=0; var mm=0;var mmm=0;
+function check(){
+btn1.disabled=true;
+btn2.disabled=false;
+if(n==0 && a1==1 && a2==1 && a3==1 && a4==1 && a5==1 && a6==1 && a7==1 && a8==1 && a9==1 && a10==1 && a11==1 && a12==1 && a13==1 && a14==1 && a15==1 && a16==1){
+cw.innerHTML='&check;'; m=m+5;
+}else{cw.innerHTML='&cross;';}
+
+
+
+if(n==0 && ans1u.value==9 && ans1d.value==16){
+cw1.innerHTML='&check;'; m=m+3;
+}else{cw1.innerHTML='&cross;';}
+if(n==0 && ans2u.value==1 && ans2d.value==16){
+cw2.innerHTML='&check;'; m=m+3;
+}else{cw2.innerHTML='&cross;';}
+if((n==0 && ans3u.value==12 && ans3d.value==16) || (n==0 && ans3u.value==3 && ans3d.value==4)){
+cw3.innerHTML='&check;'; m=m+3;
+}else{cw3.innerHTML='&cross;';}
+if((n==0 && ans4u.value==6 && ans4d.value==16) || (n==0 && ans4u.value==3 && ans4d.value==8)){
+cw4.innerHTML='&check;'; m=m+3;
+}else{cw4.innerHTML='&cross;';}
+if(n==0 && ans5u.value==7 && ans5d.value==16){
+cw5.innerHTML='&check;'; m=m+3;
+}else{cw5.innerHTML='&cross;';}
+//-2-------
+
+
+if(n==1 && aa1==0 && aa2==1 && aa3==1 && aa4==1 && aa5==1 && aa6==0 && aa7==1 && aa8==1 && aa9==1 && aa10==1 && aa11==0 && aa12==1 && aa13==1 && aa14==1 && aa15==1 && aa16==0){
+ccw.innerHTML='&check;'; mm=mm+5;
+}else{ccw.innerHTML='&cross;';}
+
+
+
+if((n==1 && aans1u.value==6 && aans1d.value==12) ||(n==1 && aans1u.value==3 && aans1d.value==6) || (n==1 && aans1u.value==1 && aans1d.value==2) ){
+ccw1.innerHTML='&check;'; mm=mm+3;
+}else{ccw1.innerHTML='&cross;';}
+if((n==1 && aans2u.value=='0' && aans2d.value==12) || (n==1 && aans2u.value=='0' && aans2d.value=='')){
+ccw2.innerHTML='&check;'; mm=mm+3;
+}else{ccw2.innerHTML='&cross;';}
+if((n==1 && aans3u.value==3 && aans3d.value==12) || (n==1 && aans3u.value==1 && aans3d.value==4)){
+ccw3.innerHTML='&check;'; mm=mm+3;
+}else{ccw3.innerHTML='&cross;';}
+if((n==1 && aans4u.value==6 && aans4d.value==12) || (n==1 && aans4u.value==3 && aans4d.value==6) || (n==1 && aans4u.value==1 && aans4d.value==2)){
+ccw4.innerHTML='&check;'; mm=mm+3;
+}else{ccw4.innerHTML='&cross;';}
+if((n==1 && aans5u.value==3 && aans5d.value==12) || (n==1 && aans5u.value==1 && aans5d.value==4)){
+ccw5.innerHTML='&check;'; mm=mm+3;
+}else{ccw5.innerHTML='&cross;';}
+//-------------------
+if(n==2 && aaans1u.value==9 && aaans1d.value==20){
+cccw1.innerHTML='&check;'; mmm=mmm+5;
+}else{cccw1.innerHTML='&cross;';}
+if((n==2 && aaans2u.value==18 && aaans2d.value==20) || (n==2 && aaans2u.value==9 && aaans2d.value==10)){
+cccw2.innerHTML='&check;'; mmm=mmm+5;
+
+ }else{cccw2.innerHTML='&cross;';
+}
+
+marks.innerHTML="&#10112;.... <span id='m1'></span><br><br>&#10113;.... <span id='m2'></span><br><br>&#10114;.... <span id='m3'></span>" ; 
+katex.render(algebra.toTex(' \\color{#ff0000} \\frac {'+m*2+'}{40} '),m1);
+katex.render(algebra.toTex(' \\color{#ff0000}\\frac {'+mm*2+'}{40} '),m2);
+katex.render(algebra.toTex(' \\color{#ff0000}\\frac {'+mmm*2+'}{20} '),m3);
+mark.innerHTML=m*2+mm*2+mmm*2+"%";
+}
+
+
+
+function nxt(){
+n++;
+ccw.innerHTML="";
+ccw1.innerHTML="";
+ccw2.innerHTML="";
+ccw3.innerHTML="";
+ccw4.innerHTML="";
+ccw5.innerHTML="";
+cccw1.innerHTML="";
+cccw2.innerHTML="";
+
+if(n==1){
+box1.style.display='none';
+tab1.style.display='none';
+box2.style.display='block';
+tab2.style.display='block';
+btn2.disabled=true;
+btn1.disabled=false;
+}
+
+if(n==2){
+box2.style.display='none';
+tab2.style.display='none';
+box3.style.display='block';
+tab3.style.display='block';
+btn2.disabled=true;
+btn1.disabled=false;
+btn2.innerHTML='ලකුණු';
+}
+if(n==3){
+box3.style.display='none';
+tab3.style.display='none';
+box4.style.display='block';
+btn2.disabled=false;
+btn1.style.display='none';
+btn2.innerHTML='නැවතත්';
+}
+if(n==4){ window.location.reload(); }
+}
+ 
+katex.render(algebra.toTex(' \\frac {3}{4} '),t1);
+
+katex.render(algebra.toTex(' \\frac {3}{5} '),t2);
+
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

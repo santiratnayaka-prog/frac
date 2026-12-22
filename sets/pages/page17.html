@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:170px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >වෙන් රූප. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  කුලක ගැටළු විසඳීමේදී වෙන් රූප සටහන් භාවිතය පහසු වේ.  සර්වත්‍ර  කුලකය  නිරූපණය සඳහා ඍජුකෝණාස්‍රය  සහ එහි උප කුලක සඳහා වෘත්තය හෝ ඉලිප්සය යොදා ගැනේ. </p>
+<p id='txt1'>&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඉරට්ටේ සංඛ්‍යා } 
+ </p>
+
+
+<table >
+<tr><td>
+<svg width='250px' height='200px' style='font-size:18px'>
+<text x=5 y=15 >&Escr;</text>
+<rect x=30 y=20 width=200 height=150 stroke='black' fill='white' id='rec' style='cursor:pointer' onmousemove='set1()' onmouseout='set3()'/>
+<circle cx=130 cy=95 r=55 stroke='black' fill='white'  id='cir' onmousemove='set2()' style='cursor:pointer'/>
+<text x=0 y=85 style='font-style:italic' id='txt2'>A</text>
+<g>
+<line x1=20 y1=80 x2=70 y2=80 stroke='black' />
+<path d='M70,80 60,83 60,77 Z' /> </g>
+<text x=120 y=65 id='t1'>2</text>
+<text x=90 y=100 id='t2'>4</text>
+<text x=160 y=100 id='t3'>6</text>
+<text x=130 y=135 id='t4'>8</text>
+<text x=125 y=103 id='t5'></text>
+
+<text x=50 y=60 id='tt1'>1</text>
+<text x=190 y=50 id='tt2'>3</text>
+<text x=195 y=120 id='tt3'>5</text>
+<text x=45 y=120 id='tt4'>7</text>
+<text x=70 y=150 id='tt5'>9</text>
+<text x=180 y=150 id='tt6'></text>
+</svg>
+</td><td><span style='color:red'>මවුස් හිස වෙන් රූපය වෙත ගෙන යන්න.</span></td></tr></table>
+<span style='font-size:18px;padding:10px;' id='tx1'></span>
+<br><br>
+
+
+
+<button onclick='nxt()'>වෙනත්</button>
+
+<script>
+var note1='&Escr; = {1,2,3,4,5,6,7,8,9}';
+var note2='<i>A</i> = {2,4,6,8}';
+function set1(){
+rec.setAttribute('fill','#fdd')
+
+cir.setAttribute('fill','#fdd')
+tx1.innerHTML=note1;
+tx1.style.background="#ddf";
+}
+function set2(){
+rec.setAttribute('fill','#fff')
+cir.setAttribute('fill','#fdd')
+tx1.innerHTML=note2;
+tx1.style.background="#ddf";
+}
+function set3(){
+rec.setAttribute('fill','#fff')
+cir.setAttribute('fill','#fff')
+tx1.innerHTML="&nbsp;";
+tx1.style.background="";
+}
+var n=0;
+function nxt(){
+n++;if(n>6)n=1;
+if(n==1){
+txt1.innerHTML="&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>C</i> = {7827 සංඛ්‍යාවේ ඉලක්කම්  }  ";
+txt2.innerHTML="C";
+note1= "&Escr; = {1,2,3,4,5,6,7,8,9}";
+note2= "<i>C</i> = {7,8,2}";
+t1.innerHTML="7";t5.innerHTML="8";
+t3.innerHTML="2";
+t4.innerHTML="";t2.innerHTML="";
+
+tt1.innerHTML="1";tt2.innerHTML="3";
+tt3.innerHTML="4";tt4.innerHTML="5";
+tt5.innerHTML="6";tt6.innerHTML="9";
+}
+if(n==2){
+txt1.innerHTML="&Escr; = {ඉංග්‍රීසි හෝඩියේ  මුල් සිම්පල් අකුරු 8 <br><i>B</i> = {'head' වචනයේ අකුරු  }  ";
+txt2.innerHTML="B";
+note1= "&Escr; = {a,b,c,d,e,f,g,h}";
+note2= "<i>B</i> = {h,e,a,d}";
+t1.innerHTML="h";t5.innerHTML="a";
+t3.innerHTML="d";
+t4.innerHTML="";t2.innerHTML="e";
+
+tt1.innerHTML="b";tt2.innerHTML="c";
+tt3.innerHTML="f";tt4.innerHTML="g";
+tt5.innerHTML="h";tt6.innerHTML="9";
+}
+if(n==3){
+txt1.innerHTML="&Escr; = {0ත් 5ත් අතර පූර්ණ සංඛ්‍යා } <br><i>P</i> = {0ත් 5ත් අතර ඔත්තේ සංඛ්‍යා }  ";
+txt2.innerHTML="P";
+note1= "&Escr; = {1,2,3,4}";
+note2= "<i>P</i> = {1,3}";
+t1.innerHTML="1";t5.innerHTML="";
+t3.innerHTML="3";
+t4.innerHTML="";t2.innerHTML="";
+
+tt1.innerHTML="";tt2.innerHTML="2";
+tt3.innerHTML="";tt4.innerHTML="";
+tt5.innerHTML="4";tt6.innerHTML="";
+}
+
+if(n==4){
+txt1.innerHTML="&Escr; = {'කතරගම' වචනයේ අකුරු } <br><i>Q</i> = {'කමත' වචනයේ අකුරු }  ";
+txt2.innerHTML="Q";
+note1= "&Escr; = {ක,ත,ර,ග,ම}";
+note2= "<i>Q</i> = {ක,ම,ත}";
+t1.innerHTML="ක";t5.innerHTML="";
+t3.innerHTML="ම";
+t4.innerHTML="";t2.innerHTML="ත";
+
+tt1.innerHTML="ර";tt2.innerHTML="ග";
+tt3.innerHTML="";tt4.innerHTML="";
+tt5.innerHTML="";tt6.innerHTML="";
+}
+if(n==5){
+txt1.innerHTML="&Escr; = {0ත් 10ත්  අතර පූර්ණ සංඛ්‍යා } <br><i>Y</i> = {0ත් 10ත් අතර වර්ග සංඛ්‍යා}  ";
+txt2.innerHTML="Y";
+note1= "&Escr; = {1,2,3,4,5,6,7,8,9}";
+note2= "<i>Y</i> = {1,4,9}";
+t1.innerHTML="1";t5.innerHTML="";
+t3.innerHTML="4";
+t4.innerHTML="";t2.innerHTML="9";
+
+tt1.innerHTML="2";tt2.innerHTML="3";
+tt3.innerHTML="5";tt4.innerHTML="6";
+tt5.innerHTML="7";tt6.innerHTML="8";
+}
+if(n==6){
+txt1.innerHTML="{0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඉරට්ටේ සංඛ්‍යා }  ";
+txt2.innerHTML="A";
+note1= "&Escr; = {1,2,3,4,5,6,7,8,9}";
+note2= "<i>A</i> = {2,4,6,8}";
+t1.innerHTML="2";t5.innerHTML="";
+t3.innerHTML="6";
+t4.innerHTML="8";t2.innerHTML="4";
+
+tt1.innerHTML="1";tt2.innerHTML="3";
+tt3.innerHTML="5";tt4.innerHTML="7";
+tt5.innerHTML="9";tt6.innerHTML="";
+}
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

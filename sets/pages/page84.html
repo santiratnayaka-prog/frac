@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:15px;font-size:12px;border:solid thin #aaa;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+ 
+
+   
+    
+   
+  
+ 
+  </script>
+<h2 style='background:white'>අභ්‍යාස.</h2>
+
+
+<table  style='font-size:17px;display:none1' border=0 id='box1' width='380px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>1). &nbsp; &nbsp; මල්ලක රතු බෝල3ක්ද, නිල් බෝල 1ක්ද ඇත. අහඹු ලෙස බෝලයක් ගෙන පාට බලා නැවත මල්ලට දමා දෙවන වර බෝලයක් ගනී. <br>(i). අතුවල සම්භාවිතා යොදන්න.</td><td>&nbsp;</td><td>
+<svg width='220px' height='220px'>
+<g id='g1' style='' transform='translate(0,30)'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>ර </text>
+<text x=103 y=126>නි</text>
+</g>
+<g transform='translate(0,30)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans1u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans1d' />
+  </foreignObject>
+<text x=70 y=55 id='cw1' fill='red'></text>
+</g>
+
+<g transform='translate(0,120)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans2u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans2d' />
+  </foreignObject>
+<text x=70 y=55 id='cw2' fill='red'></text>
+</g>
+
+<g transform='translate(120,-10)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans3u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans3d' />
+  </foreignObject>
+<text x=70 y=55 id='cw3' fill='red'></text>
+</g>
+<g transform='translate(120,38)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans4u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans4d' />
+  </foreignObject>
+<text x=70 y=55 id='cw4' fill='red'></text>
+</g>
+<g transform='translate(120,88)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans5u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans5d' />
+  </foreignObject>
+<text x=70 y=55 id='cw5' fill='red'></text>
+</g>
+<g transform='translate(120,138)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='ans6u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='ans6d' />
+  </foreignObject>
+<text x=70 y=55 id='cw6' fill='red'></text>
+</g>
+<text x=20 y=10 style='font-size:14px'>පළමු ගැනීම</text>
+<text x=110 y=10 style='font-size:14px'>දෙවන ගැනීම</text>
+<g id='g2' style='' transform='translate(0,30)'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=190 y=25>ර </text>
+<text x=190 y=125>ර </text>
+<text x=190 y=73>නි </text>
+<text x=190 y=175>නි</text>
+
+
+</g>
+</svg>
+</td></tr>
+
+</table>
+
+
+
+<table id='tab1' style='font-size:17px;display:none1' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>රතු බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans7u'></td><td id='cw7' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans7d'></td></tr>
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>නිල් බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans8u'></td><td id='cw8' rowspan=2 width='20px' style='color:red' ></td></tr>
+<tr><td></td><td><input type='text' id='ans8d'></td></tr>
+
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>වෙනස් පාට බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans9u'></td><td id='cw9' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans9d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>යටත් පිරිසෙයින්  නිල් බෝලයක්  හෝ ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='ans10u'></td><td id='cw10' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='ans10d'></td></tr>
+</table>
+<script>
+
+
+</script>
+
+<table  style='font-size:17px;display:none' border=0 id='box2' width='380px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>2). &nbsp; &nbsp; මල්ලක අඹ රස ටොෆි 3ක්ද, දෙහි රස ටොෆි  1ක්ද ඇත. අහඹු ලෙස ටොෆියක් ගෙන රස බලා දෙවන වර තව ටොෆියක්  ගනී. <br>(i). අතුවල සම්භාවිතා යොදන්න.</td><td>&nbsp;</td><td>
+<svg width='220px' height='220px'>
+<g id='g1' style='' transform='translate(0,30)'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>අ </text>
+<text x=103 y=126>දෙ</text>
+</g>
+<g transform='translate(0,30)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans1u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans1d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw1' fill='red'></text>
+</g>
+
+<g transform='translate(0,120)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans2u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans2d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw2' fill='red'></text>
+</g>
+
+<g transform='translate(120,-10)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans3u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans3d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw3' fill='red'></text>
+</g>
+<g transform='translate(120,38)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans4u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans4d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw4' fill='red'></text>
+</g>
+<g transform='translate(120,88)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans5u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans5d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw5' fill='red'></text>
+</g>
+<g transform='translate(120,138)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aans6u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aans6d' />
+  </foreignObject>
+<text x=70 y=55 id='ccw6' fill='red'></text>
+</g>
+<text x=20 y=10 style='font-size:14px'>පළමු ගැනීම</text>
+<text x=110 y=10 style='font-size:14px'>දෙවන ගැනීම</text>
+<g id='g2' style='' transform='translate(0,30)'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=190 y=25>අ </text>
+<text x=190 y=125>අ </text>
+<text x=190 y=73>දෙ</text>
+<text x=190 y=175>දෙ</text>
+
+
+</g>
+</svg>
+</td></tr>
+
+</table>
+<table id='tab2' style='font-size:17px;display:none' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>අඹ රස ටොෆි දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans7u'></td><td id='ccw7' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans7d'></td></tr>
+
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>පළමුව දෙහි රස ටොෆියක්  ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans8u'></td><td id='ccw8' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans8d'></td></tr>
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>වෙනස් රස ටොෆි  දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans9u'></td><td id='ccw9' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans9d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>පළමුව අඹ රස ලැබී දෙවනුව දෙහි රස ටොෆි ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aans10u'></td><td id='ccw10' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aans10d'></td></tr>
+</table>
+<script>
+
+</script>
+<table  style='font-size:16px;display:none' border=0 id='box3' width='380px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>3). &nbsp;  මල්ලක රතු බෝල  3ක්ද, නිල් බෝල   1ක්ද ඇත. තව මල්ලක රතු බෝල  1ක්ද, නිල් බෝල   3ක්ද ඇත. පළමු මල්ලෙන් බෝලයක් ගෙන පාට බලා දෙවන මල්ලට දමා ඉන් බෝලයක් ඉවතට  ගනී. <br>(i). අතුවල සම්භාවිතා යොදන්න.</td><td>&nbsp;</td><td>
+<svg width='220px' height='220px'>
+<g id='g1' style='' transform='translate(0,30)'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>ර </text>
+<text x=103 y=126>නි</text>
+</g>
+<g transform='translate(0,30)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans1u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans1d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw1' fill='red'></text>
+</g>
+
+<g transform='translate(0,120)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans2u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans2d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw2' fill='red'></text>
+</g>
+
+<g transform='translate(120,-10)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans3u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans3d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw3' fill='red'></text>
+</g>
+<g transform='translate(120,38)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans4u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans4d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw4' fill='red'></text>
+</g>
+<g transform='translate(120,88)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans5u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans5d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw5' fill='red'></text>
+</g>
+<g transform='translate(120,138)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaans6u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaans6d' />
+  </foreignObject>
+<text x=70 y=55 id='cccw6' fill='red'></text>
+</g>
+<text x=20 y=10 style='font-size:14px'>පළමු ගැනීම</text>
+<text x=110 y=10 style='font-size:14px'>දෙවන ගැනීම</text>
+<g id='g2' style='' transform='translate(0,30)'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=190 y=25>ර </text>
+<text x=190 y=125>ර </text>
+<text x=190 y=73>නි</text>
+<text x=190 y=175>නි</text>
+
+
+</g>
+</svg>
+</td></tr>
+
+</table>
+<table id='tab3' style='font-size:17px;display:none' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>රතු බෝල දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans7u'></td><td id='cccw7' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaans7d'></td></tr>
+
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>පළමුව රතු බෝලයක්  ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans8u'></td><td id='cccw8' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaans8d'></td></tr>
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>වෙනස් පාට බෝල   දෙකක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans9u'></td><td id='cccw9' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaans9d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>පළමුව රතුලැබී දෙවනුව නිල් බෝලයක් ලැබීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaans10u'></td><td id='cccw10' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaans10d'></td></tr>
+</table>
+  
+<table  style='font-size:16px;display:none' border=0 id='box4' width='380px' >
+
+<tr><td style='vertical-align:top;text-align:justify'>4). &nbsp;  &nbsp; &nbsp;එක්තරා ශිෂ්‍යයෙක්  ගණිත විෂය   සමත්වීමේ සම්භාවිතාව <span id='t1'></span> ද විද්‍යාව විෂය  සමත්වීමේ සම්භාවිතාව <span id='t2'></span> ලෙසද අනුමාන කරයි.   <br>(i). අතුවල සම්භාවිතා යොදන්න.</td><td>&nbsp;</td><td>
+<svg width='220px' height='220px'>
+<g id='g1' style='' transform='translate(0,30)'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>ස </text>
+<text x=103 y=126>අ</text>
+</g>
+<g transform='translate(0,30)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans1u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans1d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw1' fill='red'></text>
+</g>
+
+<g transform='translate(0,120)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans2u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans2d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw2' fill='red'></text>
+</g>
+
+<g transform='translate(120,-10)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans3u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans3d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw3' fill='red'></text>
+</g>
+<g transform='translate(120,38)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans4u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans4d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw4' fill='red'></text>
+</g>
+<g transform='translate(120,88)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans5u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans5d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw5' fill='red'></text>
+</g>
+<g transform='translate(120,138)'>	 
+ <foreignObject x="45" y="25" width="25" height="18">
+      <input type='text' id='aaaans6u' />
+   </foreignObject>
+  <line x1=40 y1=46 x2=70 y2=46 stroke='black' />
+  <foreignObject x="45" y="47" width="25" height="18">
+      <input type='text' id='aaaans6d' />
+  </foreignObject>
+<text x=70 y=55 id='ccccw6' fill='red'></text>
+</g>
+<text x=20 y=10 style='font-size:14px'>ගණිතය</text>
+<text x=110 y=10 style='font-size:14px'>විද්‍යාව</text>
+<g id='g2' style='' transform='translate(0,30)'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=190 y=25>ස </text>
+<text x=190 y=125>ස </text>
+<text x=190 y=73>අ</text>
+<text x=190 y=175>අ</text>
+
+
+</g>
+</svg>
+</td></tr>
+
+</table>
+<script>
+katex.render(algebra.toTex(' \\frac {3}{4} '),t1);
+
+katex.render(algebra.toTex(' \\frac {3}{5} '),t2);
+</script>
+<table id='tab4' style='font-size:17px;display:none' border=0 width='370px'>
+<tr><td width='20px'>(ii).</td><td rowspan=2 style='vertical-align:top'>විෂයන් දෙකෙන්ම සමත්වීමේ  සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaaans7u'></td><td id='ccccw7' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaaans7d'></td></tr>
+
+<tr><td width='20px'>(iii).</td><td rowspan=2 style='vertical-align:top'>විෂයන් දෙකෙන්ම අසමත්වීමේ  සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaaans8u'></td><td id='ccccw8' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaaans8d'></td></tr>
+<tr><td width='20px'>(iv).</td><td rowspan=2 style='vertical-align:top'>ගණිතය සමත්වී විද්‍යාව අසමත් වීමේ  සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaaans9u'></td><td id='ccccw9' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaaans9d'></td></tr>
+<tr><td width='20px'>(v).</td><td rowspan=2 style='vertical-align:top'>එක් විෂයක් වත් සමත්වීමේ සම්භාවිතාව</td><td rowspan=2>=</td><td width='30px' style='border-bottom:solid thin' ><input type='text' id='aaaans10u'></td><td id='ccccw10' rowspan=2 width='20px' style='color:red'></td></tr>
+<tr><td></td><td><input type='text' id='aaaans10d'></td></tr>
+</table>
+
+<div id='box5' style='display:none'>
+<h3>ලකුණු විස්තරය : </h3>
+<p id='marks' ></p>
+<h1 id='mark' style='color:red'></h1>
+</div>
+<button onclick='check()' id='btn1'>හරි වැරදි</button>
+<button onclick='nxt()' id='btn2' disabled=disabled>වෙනත්</button>
+
+
+
+<script>
+var m=0;var n=0; var mm=0;var mmm=0;var mmmm=0;
+function check(){
+btn1.disabled=true;
+btn2.disabled=false;
+
+if(n==0 && ans1u.value==3 && ans1d.value==4){
+cw1.innerHTML='&check;'; m=m+1;
+}else{cw1.innerHTML='&cross;';}
+if(n==0 && ans2u.value==1 && ans2d.value==4){
+cw2.innerHTML='&check;'; m=m+1;
+}else{cw2.innerHTML='&cross;';}
+if(n==0 && ans3u.value==3 && ans3d.value==4){
+cw3.innerHTML='&check;'; m=m+1;
+}else{cw3.innerHTML='&cross;';}
+if(n==0 && ans4u.value==1 && ans4d.value==4){
+cw4.innerHTML='&check;'; m=m+1;
+}else{cw4.innerHTML='&cross;';}
+if(n==0 && ans5u.value==3 && ans5d.value==4){
+cw5.innerHTML='&check;'; m=m+1;
+}else{cw5.innerHTML='&cross;';}
+if(n==0 && ans6u.value==1 && ans6d.value==4){
+cw6.innerHTML='&check;'; m=m+1;
+}else{cw6.innerHTML='&cross;';}
+if(n==0 && ans7u.value==9 && ans7d.value==16){
+cw7.innerHTML='&check;'; m=m+1;
+}else{cw7.innerHTML='&cross;';}
+if(n==0 && ans8u.value==1 && ans8d.value==16){
+cw8.innerHTML='&check;'; m=m+1;
+}else{cw8.innerHTML='&cross;';}
+if((n==0 && ans9u.value==6 && ans9d.value==16) || (n==0 && ans9u.value==3 && ans9d.value==8)){
+cw9.innerHTML='&check;'; m=m+1;
+}else{cw9.innerHTML='&cross;';}
+if(n==0 && ans10u.value==7 && ans10d.value==16){
+cw10.innerHTML='&check;'; m=m+1;
+}else{cw10.innerHTML='&cross;';}
+//-2-------
+
+
+
+
+
+if(n==1 && aans1u.value==3 && aans1d.value==4 ){
+ccw1.innerHTML='&check;'; mm=mm+1;
+}else{ccw1.innerHTML='&cross;';}
+if(n==1 && aans2u.value==1 && aans2d.value==4 ){
+ccw2.innerHTML='&check;'; mm=mm+1;
+}else{ccw2.innerHTML='&cross;';}
+if(n==1 && aans3u.value==2 && aans3d.value==3 ){
+ccw3.innerHTML='&check;'; mm=mm+1;
+}else{ccw3.innerHTML='&cross;';}
+if(n==1 && aans4u.value==1 && aans4d.value==3 ){
+ccw4.innerHTML='&check;'; mm=mm+1;
+}else{ccw4.innerHTML='&cross;';}
+if((n==1 && aans5u.value==3 && aans5d.value==3) || (n==1 && aans5u.value==1 && aans5d.value=='')|| (n==1 && aans5u.value==1 && aans5d.value==1)){
+ccw5.innerHTML='&check;'; mm=mm+1;
+}else{ccw5.innerHTML='&cross;';}
+
+if((n==1 && aans6u.value=='0' && aans6d.value==3) || (n==1 && aans6u.value=='0' && aans6d.value=='')){
+ccw6.innerHTML='&check;'; mm=mm+1;
+}else{ccw6.innerHTML='&cross;';}
+
+
+if((n==1 && aans7u.value==6 && aans7d.value==12) || (n==1 && aans7u.value==3 && aans7d.value==6)|| (n==1 && aans7u.value==1 && aans7d.value==2)){
+ccw7.innerHTML='&check;'; mm=mm+1;
+}else{ccw7.innerHTML='&cross;';}
+
+if((n==1 && aans8u.value==3 && aans8d.value==12) || (n==1 && aans8u.value==1 && aans8d.value==4)){
+ccw8.innerHTML='&check;'; mm=mm+1;
+}else{ccw8.innerHTML='&cross;';}
+
+if((n==1 && aans9u.value==6 && aans9d.value==12) || (n==1 && aans9u.value==3 && aans9d.value==6)|| (n==1 && aans9u.value==1 && aans9d.value==2)){
+ccw9.innerHTML='&check;'; mm=mm+1;
+}else{ccw9.innerHTML='&cross;';}
+
+if((n==1 && aans10u.value==3 && aans10d.value==12) || (n==1 && aans10u.value==1 && aans10d.value==4)){
+ccw10.innerHTML='&check;'; mm=mm+1;
+}else{ccw10.innerHTML='&cross;';}
+
+
+//-------3
+if(n==2 && aaans1u.value==3 && aaans1d.value==4){
+cccw1.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw1.innerHTML='&cross;';}
+if(n==2 && aaans2u.value==1 && aaans2d.value==4){
+cccw2.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw2.innerHTML='&cross;';}
+if(n==2 && aaans3u.value==2 && aaans3d.value==5){
+cccw3.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw3.innerHTML='&cross;';}
+if(n==2 && aaans4u.value==3 && aaans4d.value==5){
+cccw4.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw4.innerHTML='&cross;';}
+if(n==2 && aaans5u.value==1 && aaans5d.value==5){
+cccw5.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw5.innerHTML='&cross;';}
+if(n==2 && aaans6u.value==4 && aaans6d.value==5){
+cccw6.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw6.innerHTML='&cross;';}
+
+if((n==2 && aaans7u.value==6 && aaans7d.value==20) || (n==2 && aaans7u.value==3 && aaans7d.value==10)){
+cccw7.innerHTML='&check;'; mmm=mmm+1;
+
+ }else{cccw7.innerHTML='&cross;';}
+ 
+ if((n==2 && aaans8u.value==15 && aaans8d.value==20) || (n==2 && aaans8u.value==3 && aaans8d.value==4)){
+cccw8.innerHTML='&check;'; mmm=mmm+1;
+
+ }else{cccw8.innerHTML='&cross;';}
+ 
+ if((n==2 && aaans9u.value==10 && aaans9d.value==20) || (n==2 && aaans9u.value==2 && aaans9d.value==4) || (n==2 && aaans9u.value==1 && aaans9d.value==2)){
+cccw9.innerHTML='&check;'; mmm=mmm+1;
+
+ }else{cccw9.innerHTML='&cross;';}
+if(n==2 && aaans10u.value==9 && aaans10d.value==20){
+cccw10.innerHTML='&check;'; mmm=mmm+1;
+}else{cccw10.innerHTML='&cross;';}
+//-------4
+if(n==3 && aaaans1u.value==3 && aaaans1d.value==4){
+ccccw1.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw1.innerHTML='&cross;';}
+if(n==3 && aaaans2u.value==1 && aaaans2d.value==4){
+ccccw2.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw2.innerHTML='&cross;';}
+if(n==3 && aaaans3u.value==3 && aaaans3d.value==5){
+ccccw3.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw3.innerHTML='&cross;';}
+if(n==3 && aaaans4u.value==2 && aaaans4d.value==5){
+ccccw4.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw4.innerHTML='&cross;';}
+
+if(n==3 && aaaans5u.value==3 && aaaans5d.value==5){
+ccccw5.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw5.innerHTML='&cross;';}
+if(n==3 && aaaans6u.value==2 && aaaans6d.value==5){
+ccccw6.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw6.innerHTML='&cross;';}
+
+if(n==3 && aaaans7u.value==9 && aaaans7d.value==20){
+ccccw7.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw7.innerHTML='&cross;';}
+
+if((n==3 && aaaans8u.value==2 && aaaans8d.value==20) || (n==3 && aaaans8u.value==1 && aaaans8d.value==10))  {
+ccccw8.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw8.innerHTML='&cross;';}
+
+if((n==3 && aaaans9u.value==6 && aaaans9d.value==20) || (n==3 && aaaans9u.value==3 && aaaans9d.value==10))  {
+ccccw9.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw9.innerHTML='&cross;';}
+
+if((n==3 && aaaans10u.value==18 && aaaans10d.value==20) || (n==3 && aaaans8u.value==9 && aaaans10d.value==10))  {
+ccccw10.innerHTML='&check;'; mmmm=mmmm+1;
+}else{ccccw10.innerHTML='&cross;';}
+
+marks.innerHTML="&#10112;.... <span id='m1'></span><br><br>&#10113;.... <span id='m2'></span><br><br>&#10114;.... <span id='m3'></span><br><br>&#10115;.... <span id='m4'></span>" ; 
+katex.render(algebra.toTex(' \\color{#ff0000} \\frac {'+m+'}{10} '),m1);
+katex.render(algebra.toTex(' \\color{#ff0000}\\frac {'+mm+'}{10} '),m2);
+katex.render(algebra.toTex(' \\color{#ff0000}\\frac {'+mmm+'}{10} '),m3);
+katex.render(algebra.toTex(' \\color{#ff0000}\\frac {'+mmmm+'}{10} '),m4);
+
+mark.innerHTML=(m+mm+mmm+mmmm)*2.5+"%";
+}
+
+
+
+function nxt(){
+n++;
+ccw1.innerHTML="";
+ccw2.innerHTML="";
+ccw3.innerHTML="";
+ccw4.innerHTML="";
+ccw5.innerHTML="";
+ccw6.innerHTML="";
+ccw7.innerHTML="";
+ccw8.innerHTML="";
+ccw9.innerHTML="";
+ccw10.innerHTML="";
+cccw1.innerHTML="";
+cccw2.innerHTML="";
+cccw3.innerHTML="";
+cccw4.innerHTML="";
+cccw5.innerHTML="";
+cccw6.innerHTML="";
+cccw7.innerHTML="";
+cccw8.innerHTML="";
+cccw9.innerHTML="";
+cccw10.innerHTML="";
+ccccw1.innerHTML="";
+ccccw2.innerHTML="";
+ccccw3.innerHTML="";
+ccccw4.innerHTML="";
+ccccw5.innerHTML="";
+ccccw6.innerHTML="";
+ccccw7.innerHTML="";
+ccccw8.innerHTML="";
+ccccw9.innerHTML="";
+ccccw10.innerHTML="";
+if(n==1){
+box1.style.display='none';
+tab1.style.display='none';
+box2.style.display='block';
+tab2.style.display='block';
+btn2.disabled=true;
+btn1.disabled=false;
+}
+
+if(n==2){
+box2.style.display='none';
+tab2.style.display='none';
+box3.style.display='block';
+tab3.style.display='block';
+btn2.disabled=true;
+btn1.disabled=false;
+
+}
+if(n==3){
+box3.style.display='none';
+tab3.style.display='none';
+tab4.style.display='block';
+box4.style.display='block';
+btn2.disabled=true;
+btn1.disabled=false;
+btn2.innerHTML='ලකුණු';
+}
+if(n==4){
+box4.style.display='none';
+tab4.style.display='none';
+box5.style.display='block';
+btn2.disabled=false;
+btn1.style.display='none';
+btn2.innerHTML='නැවතත්';
+}
+if(n==5){ window.location.reload(); }
+}
+ 
+
+
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

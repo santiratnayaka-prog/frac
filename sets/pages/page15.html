@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:170px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සර්වත්‍ර කුලකය. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  භාවිතයට ගන්නා කුලක කීපයක් ඇතුළත් කළ හැකි නැතහොත් උපකුලක වන  කුලකය   <b>සර්වත්‍ර  කුලකය</b> ලෙස හැඳින් වේ. <br>
+<i>A</i> = {1,3,5,7,9 } &nbsp; <i>B</i> = {2,3,5,7} &nbsp; <i>C</i> = {1,4,9}</p>
+<p>  A යනු 10ට අඩු ඔත්තේ සංඛ්‍යා  B යනු 10ට අඩු ප්‍රථමක සංඛ්‍යා  C යනු 10ට අඩු වර්ග සංඛ්‍යා බව පෙනේ.</p>
+<p>ඒවාට  සර්වත්‍ර  කුලකය ලෙස 0ත් 10ත් අතර පූර්ණ සංඛ්‍යා කුලකය යෙදිය හැක.</p>
+
+<table border=0 style='font-size:20px' cellpadding=5>
+<tr><td bgcolor='#fdd' width='180px' > <i> &Escr; </i>={1,2,3,4,5,6,7,8,9}</td><td>&nbsp;&nbsp;</td><td style=''>ලෙස  දැක්වේ.</td></tr>
+</table>
+<br>
+
+
+<table style='font-size:18px' cellpadding=5>
+<tr><td><button onclick='set1()'>  කුලක </button></td>
+<td id='t1'></td></tr>
+<tr><td><button onclick='set2()' id='btn' disabled> සුදුසු සර්වත්‍ර කුලකය</button></td>
+<td  id='t2'></td></tr>
+</table>
+
+<script>
+var m=0;
+var ar1=['{2,4} {1,3}','{විදුහලේ සිසුවියන්} {විදුහලේ උසස් පෙළ සිසුන්}','{ප්‍රථමක සංඛ්‍යා} {ත්‍රිකෝණ සංඛ්‍යා } {5 හි ගුණාකාර}','{CAT හි අකුරු} {DOG හි අකුරු}  {GOAT හි අකුරු}'  ,'{-4,-3,-2,-1}{0,1,2,3,4} {-1,0,1}' ];
+var ar2=['{0ත් 5ත් අතර සංඛ්‍යා}','{විදුහලෙහි  සිසුන් }','{පූර්ණ සංඛ්‍යා}','{ඉංග්‍රීස් හෝඩියේ කැපිටල් අකුරු}',' {-5ත් 5ත් අතර නිඛිල}' ];
+
+function set1(){
+m++;if(m>5){m=1;}
+btn.disabled=false;
+t1.innerHTML=ar1[m-1];t2.innerHTML='';
+}
+function set2(){
+
+t2.innerHTML=ar2[m-1];
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

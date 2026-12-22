@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:20px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස. </h2>
+
+<!------------ 1 ----->
+<p id='q1' style=''>&#10112; &nbsp;පන්තියක සිසුන් අතරින් 15දෙනෙක්  කැවුම් කෑමට කැමතිය. 13 දෙනෙක්  අළුවා කෑමට කැමතිය.  වර්ග දෙකටම කැමති 5 දෙනෙකි.  එම වර්ග දෙකටම අකමැති  9 දෙනෙකි. වෙන් රූප සටහනක දක්වන්න.   <br> කැවුම් කෑමට කැමති අය  A ලෙසද අළුවා කෑමට කැමති  අය  B ලෙසද ගනිමු.<br> <span style='color:blue'> හිස් තැන් පුරවන්න.</span></p>
+
+<table id='ven1' style=''><tr><td>
+<svg width='310px' height='180px'   style=''> 
+<g transform='translate(20,0)scale(0.8)' >   
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='s1' />  
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set4()' id='s4' />
+	
+	<ellipse cx=150 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set2()' id='s2' />
+		
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='none' style='stroke-width:2'   />
+	
+	<path d="M 185,67 Q144,83  141,120 Q144,157 185,173 Q226,157  229,120 Q227,84 185,67" stroke="none" fill='#fff'  onclick='set3()' id='s3'  style='cursor:pointer'/>
+	<text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>A</text>
+	<text x=-25 y=140 style=''>කැවුම්	
+	</text>
+	
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>B</text>
+	
+	<text x=325 y=145 style=''>අළුවා</text>
+	
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(370, 1)scale(-1 ,1)'/>
+	
+	
+  <foreignObject  width=50 height=30  x=85 y=100>
+    <input id="aa1"  type="text" value=""/>
+  </foreignObject>
+  
+  <text id='cwaa1' x=100 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=165 y=100>
+    <input id="ab1"  type="text" value=""/>
+  </foreignObject>
+  <text id='cwab1' x=185 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=240 y=100>
+    <input id="bb1"  type="text" value=""/>
+  </foreignObject>
+	<text id='cwbb1' x=260 y=150 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	<foreignObject  width=50 height=30  x=260 y=35>
+    <input id="about1"  type="text" value=""/>
+  </foreignObject>
+	
+	<text id='cwabout1' x=295 y=80 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	</g>
+  </svg>
+  </td><td id='mark' style='color:red;font-size:20px;vertical-align:top'>  </td></tr></table>
+  <table width='370px' border=0 id='qs1' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>කැවුම්  පමණක්  කෑමට කැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans1' style='font-size:16px'/></td><td id='cw1'  style='color:red' ></td></tr>
+  <tr><td>2.</td><td>අළුවා  පමණක් කෑමට කැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans2' style='font-size:16px'/></td><td id='cw2'  style='color:red' ></td></tr>
+  <tr><td>3.</td><td>කෑම දෙකෙන් කුමකට හෝ කැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans3' style='font-size:16px'/></td><td id='cw3'  style='color:red' ></td></tr>
+  <tr><td>4.</td><td>කැවුම්වලට අකැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans4' style='font-size:16px'/></td><td id='cw4'  style='color:red' ></td></tr>
+  <tr><td>5.</td><td>එම පංතියේ   ළමයි  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans5' style='font-size:16px'/></td><td id='cw5'  style='color:red' ></td></tr>
+  
+  
+  
+  </table>
+<table id='but1' style=''><tr>
+<td><button onclick='prob1()'  id='pb1'  style='display:none1'>ගැටළු</button></td><td>
+<button onclick='check1()'  id='cb1' style='display:none'>හරි වැරදි</button></td><td>
+<button onclick='nxt1()' id='nb1' style='display:none'>වෙනත්</button> </td></tr></table>
+
+<!------------ 2 ----->
+
+
+<p id='q2' style='display:none'>&#10113; &nbsp;ගොවියන් 120 දෙනෙක් අතරින්  110 දෙනෙක් වී , බඩඉරිඟු  යන භෝග වගා කරන අතර  60  දෙනෙක් බඩඉරිඟු වගා කරයි.  බඩඉරිඟු පමණක් වගා කරන  20 දෙනෙකි.<br> වී වගා කරන අය  P ලෙසද බඩඉරිඟු වගා කරන  අය  Q ලෙසද ගන්න.<br> <span style='color:blue'> හිස් තැන් පුරවන්න.</span></p>
+
+<table id='ven2' style='display:none'><tr><td>
+<svg width='310px' height='180px'   style=''> 
+<g transform='translate(10,0)scale(0.8)' >   
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='s1' />  
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set4()' id='s4' />
+	
+	<ellipse cx=150 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set2()' id='s2' />
+		
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='none' style='stroke-width:2'   />
+	
+	<path d="M 185,67 Q144,83  141,120 Q144,157 185,173 Q226,157  229,120 Q227,84 185,67" stroke="none" fill='#fff'  onclick='set3()' id='s3'  style='cursor:pointer'/>
+	<text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>P</text>
+	<text x=10 y=140 style=''>වී
+	</text>
+	
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>Q</text>
+	
+	<text x=325 y=145 style=''>බඩඉරිඟු</text>
+	
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(370, 1)scale(-1 ,1)'/>
+	
+	
+  <foreignObject  width=50 height=30  x=85 y=100>
+    <input id="aa2"  type="text" value=""/>
+  </foreignObject>
+  
+  <text id='cwaa2' x=100 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=165 y=100>
+    <input id="ab2"  type="text" value=""/>
+  </foreignObject>
+  <text id='cwab2' x=185 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=240 y=100>
+    <input id="bb2"  type="text" value=""/>
+  </foreignObject>
+	<text id='cwbb2' x=260 y=150 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	<foreignObject  width=50 height=30  x=260 y=35>
+    <input id="about2"  type="text" value=""/>
+  </foreignObject>
+	
+	<text id='cwabout2' x=295 y=80 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	</g>
+  </svg>
+ </td><td id='mark2' style='color:red;font-size:20px;vertical-align:top'>  </td></tr></table>
+ 
+<table width='370px' border=0 id='qs2' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>වී වගා කරන   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans12' style='font-size:16px'/></td><td id='cw12'  style='color:red' ></td></tr>
+  <tr><td>2.</td><td>දෙවර්ගයම වගා කරන   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans22' style='font-size:16px'/></td><td id='cw22'  style='color:red' ></td></tr>
+  <tr><td>3.</td><td>එම කිසිවක්  වගා නොකරන   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans32' style='font-size:16px'/></td><td id='cw32'  style='color:red' ></td></tr>
+  <tr><td>4.</td><td>බඩඉඟුරු වගා නොකරන  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans42' style='font-size:16px'/></td><td id='cw42'  style='color:red' ></td></tr>
+  <tr><td>5.</td><td>එම එක් වර්ගයක්  පමණක් වගා කරන  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans52' style='font-size:16px'/></td><td id='cw52'  style='color:red' ></td></tr>
+  
+  
+  
+  </table>
+
+
+
+<table id='but2' style='display:none'><tr>
+<td><button onclick='prob2()'  id='pb2'  style='display:none1'>ගැටළු</button></td><td>
+<button onclick='check2()'  id='cb2' style='display:none'>හරි වැරදි</button></td><td>
+<button onclick='nxt2()' id='nb2' style='display:none'>වෙනත්</button> </td></tr></table>
+<!-------->
+<!------------ 3 ----->
+
+
+<p id='q3' style='display:none'>&#10114; &nbsp;පංතියක  ගණිතය සමත් 27  දෙනාගෙන් 7 දෙනෙක් විද්‍යාවද සමත් විය. ගණිතය අසමත්ව විද්‍යාව සමත් වූ 8 දෙනෙකි.  එම විෂයන් දෙකම අසමත්  තුන්  දෙනෙකි.<br>ගණිතය සමත් අය M හා විද්‍යාව සමත් අය  S ලෙස ගෙන මෙම තොරතුරු වෙන්රූපයක දක්වන්න.<br> <span style='color:blue'> හිස් තැන් පුරවන්න.</span></p>
+
+<table id='ven3' style='display:none'><tr><td>
+<svg width='310px' height='180px'   style=''> 
+<g transform='translate(10,0)scale(0.8)' >   
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='s1' />  
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set4()' id='s4' />
+	
+	<ellipse cx=150 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set2()' id='s2' />
+		
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='none' style='stroke-width:2'   />
+	
+	<path d="M 185,67 Q144,83  141,120 Q144,157 185,173 Q226,157  229,120 Q227,84 185,67" stroke="none" fill='#fff'  onclick='set3()' id='s3'  style='cursor:pointer'/>
+	<text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>M</text>
+	<text x=-10 y=140 style=''>ගණිතය
+	</text>
+	
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>S</text>
+	
+	<text x=325 y=145 style=''>විද්‍යාව</text>
+	
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(370, 1)scale(-1 ,1)'/>
+	
+	
+  <foreignObject  width=50 height=30  x=85 y=100>
+    <input id="aa3"  type="text" value=""/>
+  </foreignObject>
+  
+  <text id='cwaa3' x=100 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=165 y=100>
+    <input id="ab3"  type="text" value=""/>
+  </foreignObject>
+  <text id='cwab3' x=185 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=240 y=100>
+    <input id="bb3"  type="text" value=""/>
+  </foreignObject>
+	<text id='cwbb3' x=260 y=150 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	<foreignObject  width=50 height=30  x=260 y=35>
+    <input id="about3"  type="text" value=""/>
+  </foreignObject>
+	
+	<text id='cwabout3' x=295 y=80 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	</g>
+  </svg>
+ </td><td id='mark3' style='color:red;font-size:20px;vertical-align:top'>  </td></tr></table>
+ 
+<table width='370px' border=0 id='qs3' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>විෂයන් දෙකම සමත්    කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans13' style='font-size:16px'/></td><td id='cw13'  style='color:red' ></td></tr>
+  <tr><td>2.</td><td>විද්‍යාව සමත්   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans23' style='font-size:16px'/></td><td id='cw23'  style='color:red' ></td></tr>
+  <tr><td>3.</td><td>ගණිතය පමණක් සමත්  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans33' style='font-size:16px'/></td><td id='cw33'  style='color:red' ></td></tr>
+  <tr><td>4.</td><td>විද්‍යාව අසමත්   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans43' style='font-size:16px'/></td><td id='cw43'  style='color:red' ></td></tr>
+  <tr><td>5.</td><td>පංතියේ ළමයි   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans53' style='font-size:16px'/></td><td id='cw53'  style='color:red' ></td></tr>
+  
+  
+  
+  </table>
+
+
+
+<table id='but3' style='display:none'><tr>
+<td><button onclick='prob3()'  id='pb3'  style='display:none1'>ගැටළු</button></td><td>
+<button onclick='check3()'  id='cb3' style='display:none'>හරි වැරදි</button></td><td>
+<button onclick='nxt3()' id='nb3' style='display:none'>වෙනත්</button> </td></tr></table>
+<!-------->
+
+<!------------ 4 ----->
+
+
+<p id='q4' style='display:none'>&#10115; &nbsp;
+<i>n</i>(&Escr;) = 25;<br>
+&nbsp; &nbsp; &nbsp; <i>n</i>(<i>A</i>&prime;) = 9;<br>
+&nbsp; &nbsp; &nbsp; <i>n</i>(<i>B</i>) = 11;<br>
+&nbsp; &nbsp; &nbsp; <i>n</i>(<i>A</i> &cup; <i>B</i>) = 23;<br>
+වෙන් රූප සටහනක දක්වන්න.<br> <span style='color:blue'> හිස් තැන් පුරවන්න.</span></p>
+
+<table id='ven4' style='display:none'><tr><td>
+<svg width='310px' height='180px'   style=''> 
+<g transform='translate(10,0)scale(0.8)' >   
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='s1' />  
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set4()' id='s4' />
+	
+	<ellipse cx=150 cy=120 rx=80 ry=60 stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'  onclick='set2()' id='s2' />
+		
+	<ellipse cx=220 cy=120 rx=80 ry=60 stroke='black' fill='none' style='stroke-width:2'   />
+	
+	<path d="M 185,67 Q144,83  141,120 Q144,157 185,173 Q226,157  229,120 Q227,84 185,67" stroke="none" fill='#fff'  onclick='set3()' id='s3'  style='cursor:pointer'/>
+	<text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>A</text>
+	<text x=-10 y=140 style=''>
+	</text>
+	
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>B</text>
+	
+	<text x=325 y=145 style=''></text>
+	
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(370, 1)scale(-1 ,1)'/>
+	
+	
+  <foreignObject  width=50 height=30  x=85 y=100>
+    <input id="aa4"  type="text" value=""/>
+  </foreignObject>
+  
+  <text id='cwaa4' x=100 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=165 y=100>
+    <input id="ab4"  type="text" value=""/>
+  </foreignObject>
+  <text id='cwab4' x=185 y=150 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=240 y=100>
+    <input id="bb4"  type="text" value=""/>
+  </foreignObject>
+	<text id='cwbb4' x=260 y=150 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	<foreignObject  width=50 height=30  x=260 y=35>
+    <input id="about4"  type="text" value=""/>
+  </foreignObject>
+	
+	<text id='cwabout4' x=295 y=80 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	</g>
+  </svg>
+ </td><td id='mark4' style='color:red;font-size:20px;vertical-align:top'>  </td></tr></table>
+ 
+<table width='370px' border=0 id='qs4' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td><i>n</i>(<i>A</i>)</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans14' style='font-size:16px'/></td><td id='cw14'  style='color:red' ></td></tr>
+  <tr><td>2.</td><td><i>n</i>(<i>A</i> &cap; <i>B</i>)</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans24' style='font-size:16px'/></td><td id='cw24'  style='color:red' ></td></tr>
+  <tr><td>3.</td><td><i>n</i>(<i>A</i> &cap; <i>B</i>)&prime;</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans34' style='font-size:16px'/></td><td id='cw34'  style='color:red' ></td></tr>
+  <tr><td>4.</td><td><i>n</i>(<i>A</i>&prime; &cap; <i>B</i>)</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans44' style='font-size:16px'/></td><td id='cw44'  style='color:red' ></td></tr>
+  <tr><td>5.</td><td><i>n</i>{(<i>A</i>&prime; &cap; <i>B</i>) &cup; (<i>A</i> &cap; <i>B</i>&prime;)}</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans54' style='font-size:16px'/></td><td id='cw54'  style='color:red' ></td></tr>
+  
+  
+  
+  </table>
+
+
+
+<table id='but4' style='display:none'><tr>
+<td><button onclick='prob4()'  id='pb4'  style='display:none1'>ගැටළු</button></td><td>
+<button onclick='check4()'  id='cb4' style='display:none'>හරි වැරදි</button></td><td>
+<button onclick='nxt4()' id='nb4' style='display:none'>වෙනත්</button> </td></tr></table>
+<!-------->
+<!------------ 5 ----->
+
+
+<p id='q5' style='display:none'>&#10116; &nbsp;&nbsp; &nbsp; &nbsp;පන්තියක සිසුන්  ගණන 33 කි.  ක්‍රිකට් ක්‍රීඩාවට කැමති 20 දෙනෙකි. එල්ලේ ක්‍රීඩාවට කැමති සියළු දෙනා ක්‍රිකට් ක්‍රීඩාවටද කැමතිය.  එල්ලේ ක්‍රීඩාවට  අකමැති ගණන 27 කි.  <br> ක්‍රිකට් ක්‍රීඩාවට කැමති අය  X හා එල්ලේ ක්‍රීඩාවට කැමති අය  Y ලෙස ගෙන මෙම තොරතුරු වෙන්රූපයක දක්වන්න.<br> <span style='color:blue'> හිස් තැන් පුරවන්න.</span></p>
+
+<table id='ven5' style='display:none'><tr><td>
+<svg width='300px' height="180px" id='box2' style=''>
+<g transform='translate(0,5)scale(0.8)'>
+<text x=10 y=20 style='font-size:26px;'>&Escr;</text>
+<rect x= 40 y= 20 width='280px' height='180px' stroke='black' fill='none' id='s1' style='stroke-width:2;' />
+<circle cx=155 cy=100 r=70 stroke='black' fill='none' id='s2'  style='stroke-width:2;' />
+
+<circle cx=160 cy=120 r=40 stroke='black' fill='none' id='s3' style='stroke-width:2;' />
+
+
+<text x=10 y=125 style='font-size:26px;font-style:italic'>X</text>
+<text x=330 y=125 style='font-size:26px;font-style:italic'>Y</text>
+	<path d="M30,120 75,120 67,117 67,123 75,120 " stroke='black'  />
+	<path d="M24,120 65,120 57,117 57,123 65,120 " stroke='black'  transform='translate(398, 1)scale(-3 ,1)'/>
+	
+	
+  <foreignObject  width=50 height=50  x=125 y=40>
+    <input id="aa5"  type="text" value=""/>
+  </foreignObject>
+  
+  <text id='cwaa5' x=180 y=70 fill='red' style='font-size:20px' ></text>
+  
+	<foreignObject  width=50 height=30  x=135 y=100>
+    <input id="ab5"  type="text" value=""/>
+  </foreignObject>
+  <text id='cwab5' x=155 y=150 fill='red' style='font-size:20px' ></text>
+  
+	
+	
+	
+	<foreignObject  width=50 height=30  x=260 y=35>
+    <input id="about5"  type="text" value=""/>
+  </foreignObject>
+	
+	<text id='cwabout5' x=295 y=80 fill='red' style='font-size:20px' ></text>
+	
+	
+	
+	</g>
+  </svg>
+ </td><td id='mark5' style='color:red;font-size:20px;vertical-align:top'>  </td></tr></table>
+ 
+<table width='370px' border=0 id='qs5' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>ක්‍රීඩා දෙකටම අකැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans15' style='font-size:16px'/></td><td id='cw15'  style='color:red' ></td></tr>
+  <tr><td>2.</td><td>ක්‍රීඩා දෙකටම කැමති     කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans25' style='font-size:16px'/></td><td id='cw25'  style='color:red' ></td></tr>
+  <tr><td>3.</td><td>ක්‍රිකට්වලට  පමණක් කැමති  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans35' style='font-size:16px'/></td><td id='cw35'  style='color:red' ></td></tr>
+  <tr><td>4.</td><td>එල්ලේවලට  පමණක් කැමති   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans45' style='font-size:16px'/></td><td id='cw45'  style='color:red' ></td></tr>
+  <tr><td>5.</td><td>ක්‍රිකට්වලට අකමැති    කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td  class='td'>
+  <input type='text' id='ans55' style='font-size:16px'/></td><td id='cw55'  style='color:red' ></td></tr>
+  
+  
+  
+  </table>
+
+<table border=0  height='200px' width='180px' style='border-collapse :collapse ;font-size:24px;color:red;display:none'  id='total' >
+<tr><th colspan = 2> ලකුණු විස්තරය</th></tr>
+<tr><td>1.</td><td id='mk1'></td></tr>
+<tr><td>2.</td><td id='mk2'></td></tr>
+<tr><td>3.</td><td id='mk3'></td></tr>
+<tr><td>4.</td><td id='mk4'></td></tr>
+<tr><td>5.</td><td id='mk5'></td></tr>
+</table>
+
+<table id='but5' style='display:none'><tr>
+<td><button onclick='prob5()'  id='pb5'  style='display:none1'>ගැටළු</button></td><td>
+<button onclick='check5()'  id='cb5' style='display:none'>හරි වැරදි</button></td><td>
+<button onclick='tot5()' id='tb5' style='display:none'>මුළු ලකුණු</button> </td><td>
+<button onclick='reset()' id='rb5' style='display:none'>නැවතත්</button> </td></tr></table>
+<!-------->
+
+
+
+
+<script>
+function prob1(){
+q1.style.display='none';
+qs1.style.display='block';
+cb1.style.display='block';
+pb1.style.display='none';
+}
+var ma=0;
+function check1(){
+nb1.style.display='block';
+cb1.style.display='none';
+if(aa1.value==10){cwaa1.innerHTML='&check;'; ma=ma+13}else{cwaa1.innerHTML='&cross;'}
+if(ab1.value==5){cwab1.innerHTML='&check;'; ma=ma+12}else{cwab1.innerHTML='&cross;'}
+if(bb1.value==8){cwbb1.innerHTML='&check;'; ma=ma+13}else{cwbb1.innerHTML='&cross;'}
+if(about1.value==9){cwabout1.innerHTML='&check;'; ma=ma+12}else{cwabout1.innerHTML='&cross;'}
+
+if(ans1.value==10){cw1.innerHTML='&check;'; ma=ma+10}else{cw1.innerHTML='&cross;'}
+if(ans2.value==8){cw2.innerHTML='&check;'; ma=ma+10}else{cw2.innerHTML='&cross;'}
+if(ans3.value==23){cw3.innerHTML='&check;'; ma=ma+10}else{cw3.innerHTML='&cross;'}
+if(ans4.value==17){cw4.innerHTML='&check;'; ma=ma+10}else{cw4.innerHTML='&cross;'}
+if(ans5.value==32){cw5.innerHTML='&check;'; ma=ma+10}else{cw5.innerHTML='&cross;'}
+mark.innerHTML=ma+'%';
+mk1.innerHTML=ma+'%';
+}
+
+function nxt1(){
+q1.style.display='none';
+q2.style.display='block';
+ven1.style.display='none';
+ven2.style.display='block';
+qs1.style.display='none';
+
+but2.style.display='block';
+but1.style.display='none';
+}
+//----------------------------------------
+function prob2(){
+q2.style.display='none';
+qs2.style.display='block';
+cb2.style.display='block';
+pb2.style.display='none';
+}
+var ma2=0;
+function check2(){
+nb2.style.display='block';
+cb2.style.display='none';
+if(aa2.value==50){cwaa2.innerHTML='&check;'; ma2=ma2+13}else{cwaa2.innerHTML='&cross;'}
+if(ab2.value==40){cwab2.innerHTML='&check;'; ma2=ma2+12}else{cwab2.innerHTML='&cross;'}
+if(bb2.value==20){cwbb2.innerHTML='&check;'; ma2=ma2+13}else{cwbb2.innerHTML='&cross;'}
+if(about2.value==10){cwabout2.innerHTML='&check;'; ma2=ma2+12}else{cwabout2.innerHTML='&cross;'}
+
+if(ans12.value==90){cw12.innerHTML='&check;'; ma2=ma2+10}else{cw12.innerHTML='&cross;'}
+if(ans22.value==40){cw22.innerHTML='&check;'; ma2=ma2+10}else{cw22.innerHTML='&cross;'}
+if(ans32.value==10){cw32.innerHTML='&check;'; ma2=ma2+10}else{cw32.innerHTML='&cross;'}
+if(ans42.value==60){cw42.innerHTML='&check;'; ma2=ma2+10}else{cw42.innerHTML='&cross;'}
+if(ans52.value==70){cw52.innerHTML='&check;'; ma2=ma2+10}else{cw52.innerHTML='&cross;'}
+mark2.innerHTML=ma2+'%';
+mk2.innerHTML=ma2+'%';
+}
+
+function nxt2(){
+q2.style.display='none';
+q3.style.display='block';
+ven2.style.display='none';
+ven3.style.display='block';
+qs2.style.display='none';
+
+but3.style.display='block';
+but2.style.display='none';
+}
+//----------------------------------------
+
+function prob3(){
+q3.style.display='none';
+qs3.style.display='block';
+cb3.style.display='block';
+pb3.style.display='none';
+}
+
+var ma3=0;
+function check3(){
+nb3.style.display='block';
+cb3.style.display='none';
+if(aa3.value==20){cwaa3.innerHTML='&check;'; ma3=ma3+13}else{cwaa3.innerHTML='&cross;'}
+if(ab3.value==7){cwab3.innerHTML='&check;'; ma3=ma3+12}else{cwab3.innerHTML='&cross;'}
+if(bb3.value==8){cwbb3.innerHTML='&check;'; ma3=ma3+13}else{cwbb3.innerHTML='&cross;'}
+if(about3.value==3){cwabout3.innerHTML='&check;'; ma3=ma3+12}else{cwabout3.innerHTML='&cross;'}
+
+if(ans13.value==7){cw13.innerHTML='&check;'; ma3=ma3+10}else{cw13.innerHTML='&cross;'}
+if(ans23.value==15){cw23.innerHTML='&check;'; ma3=ma3+10}else{cw23.innerHTML='&cross;'}
+if(ans33.value==20){cw33.innerHTML='&check;'; ma3=ma3+10}else{cw33.innerHTML='&cross;'}
+if(ans43.value==23){cw43.innerHTML='&check;'; ma3=ma3+10}else{cw43.innerHTML='&cross;'}
+if(ans53.value==38){cw53.innerHTML='&check;'; ma3=ma3+10}else{cw53.innerHTML='&cross;'}
+mark3.innerHTML=ma3+'%';
+mk3.innerHTML=ma3+'%';
+}
+
+function nxt3(){
+q3.style.display='none';
+q4.style.display='block';
+ven3.style.display='none';
+ven4.style.display='block';
+qs3.style.display='none';
+
+but4.style.display='block';
+but3.style.display='none';
+}
+//----------------------------------------
+
+function prob4(){
+q4.style.display='none';
+qs4.style.display='block';
+cb4.style.display='block';
+pb4.style.display='none';
+}
+
+var ma4=0;
+function check4(){
+nb4.style.display='block';
+cb4.style.display='none';
+if(aa4.value==12){cwaa4.innerHTML='&check;'; ma4=ma4+13}else{cwaa4.innerHTML='&cross;'}
+if(ab4.value==4){cwab4.innerHTML='&check;'; ma4=ma4+12}else{cwab4.innerHTML='&cross;'}
+if(bb4.value==7){cwbb4.innerHTML='&check;'; ma4=ma4+13}else{cwbb4.innerHTML='&cross;'}
+if(about4.value==2){cwabout4.innerHTML='&check;'; ma4=ma4+12}else{cwabout4.innerHTML='&cross;'}
+
+if(ans14.value==16){cw14.innerHTML='&check;'; ma4=ma4+10}else{cw14.innerHTML='&cross;'}
+if(ans24.value==4){cw24.innerHTML='&check;'; ma4=ma4+10}else{cw24.innerHTML='&cross;'}
+if(ans34.value==21){cw34.innerHTML='&check;'; ma4=ma4+10}else{cw34.innerHTML='&cross;'}
+if(ans44.value==7){cw44.innerHTML='&check;'; ma4=ma4+10}else{cw44.innerHTML='&cross;'}
+if(ans54.value==19){cw54.innerHTML='&check;'; ma4=ma4+10}else{cw54.innerHTML='&cross;'}
+mark4.innerHTML=ma4+'%';
+mk4.innerHTML=ma4+'%';
+}
+
+function nxt4(){
+q4.style.display='none';
+q5.style.display='block';
+ven4.style.display='none';
+ven5.style.display='block';
+qs4.style.display='none';
+
+but5.style.display='block';
+but4.style.display='none';
+}
+
+//------------------------------
+function prob5(){
+q5.style.display='none';
+qs5.style.display='block';
+cb5.style.display='block';
+pb5.style.display='none';
+}
+var ma5=0;
+function check5(){
+tb5.style.display='block';
+cb5.style.display='none';
+if(aa5.value==14){cwaa5.innerHTML='&check;'; ma5=ma5+13}else{cwaa5.innerHTML='&cross;'}
+if(ab5.value==6){cwab5.innerHTML='&check;'; ma5=ma5+14}else{cwab5.innerHTML='&cross;'}
+
+if(about5.value==13){cwabout5.innerHTML='&check;'; ma5=ma5+13}else{cwabout5.innerHTML='&cross;'}
+
+if(ans15.value==13){cw15.innerHTML='&check;'; ma5=ma5+12}else{cw15.innerHTML='&cross;'}
+if(ans25.value==6){cw25.innerHTML='&check;'; ma5=ma5+12}else{cw25.innerHTML='&cross;'}
+if(ans35.value==14){cw35.innerHTML='&check;'; ma5=ma5+12}else{cw35.innerHTML='&cross;'}
+if(ans45.value=='0'){cw45.innerHTML='&check;'; ma5=ma5+12}else{cw45.innerHTML='&cross;'}
+
+if(ans55.value==13){cw55.innerHTML='&check;'; ma5=ma5+12}else{cw55.innerHTML='&cross;'}
+mark5.innerHTML=ma5+'%';
+mk5.innerHTML=ma5+'%';
+}
+
+
+function tot5(){
+ven5.style.display='none';
+qs5.style.display='none';
+tb5.style.display='none';
+rb5.style.display='block';
+total.style.display='block';
+}
+
+
+
+function reset(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:170px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >මේල කුලක. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  කුලක දෙකක හෝ කීපයක  අවයව  සියල්ල සහිත කුලකය  එහි <b>මේල කුලකය යි. </b><span style='color:blue'> මේලය දැක්වීමට  ' &cup; ' සංකේතය යෙදේ.</span> </p>
+
+<p id='txt'>&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා } <br><i>B</i> = {0ත් 10ත් අතර ප්‍රථමක සංඛ්‍යා } 
+ </p>
+
+
+<table >
+<tr><td>
+<svg width="300px" height="200px"
+viewBox="0 0 1.66666 1.33333" style=''
+ >
+
+  <rect fill="#fff" style='stroke:#000;stroke-width:0.0138858;cursor:pointer'  x="0.208724" y="0.259028" width="1.22949" height="0.752815"  id='set1' onmousemove='st1()' onmouseout='stout()'/>
+  
+  
+  <path fill="#fff"  style='stroke:#000;stroke-width:0.0138858;cursor:pointer'  d="M0.863437 0.792717c0.0545354,-0.0417953 0.0887795,-0.102047 0.0887795,-0.169035 0,-0.0773858 -0.0457047,-0.145799 -0.115598,-0.18713 -0.048378,0.0430866 -0.0782559,0.102291 -0.0782559,0.167622 0,0.0766772 0.0411496,0.144898 0.105075,0.188543z" id='set2' onmousemove='st2()'/>
+  
+  <path fill="#fff"  style='stroke:#000;stroke-width:0.0138858;cursor:pointer' d="M1.03055 0.369949c-0.0754685,0 -0.143732,0.0271457 -0.192898,0.0709291 0.0698937,0.0413307 0.115591,0.109744 0.115591,0.18713 0,0.0669882 -0.0342283,0.12724 -0.0887638,0.169035 0.0458937,0.0313307 0.1035,0.0500079 0.166071,0.0500079 0.149728,0 0.271157,-0.106827 0.271157,-0.238551 0,-0.131724 -0.121429,-0.238551 -0.271157,-0.238551z" id='set3' onmousemove='st3()'  />
+  
+  <path fill="#fff"  style='stroke:#000;stroke-width:0.0138858;cursor:pointer' d="M0.68211 0.397098c-0.149764,0 -0.271213,0.102311 -0.271213,0.228472 0,0.126165 0.121449,0.228476 0.271213,0.228476 0.0702441,0 0.134256,-0.0225197 0.182429,-0.0594409 -0.0639252,-0.0436457 -0.105075,-0.111866 -0.105075,-0.188543 0,-0.0653307 0.029878,-0.124535 0.0782559,-0.167622 -0.0440551,-0.0260551 -0.0977087,-0.0413425 -0.15561,-0.0413425z" id='set4' onmousemove='st4()' />
+ <text x="0.01" y="0.2"  style="font-size:0.15px;">&Escr;</text>
+ <text x="0.00" y="0.65"  style="font-size:0.12px;font-style:italic" id='txt1'>A</text>
+ <g transform='translate(0.04 0.32)scale(0.3 0.8)'>
+   <path fill='black' d="M1.10323 0.394315l-0.905512 0 0 -0.0138898 0.905512 0 0 0.0138898zm-0.00576772 -0.0435394l0.0665276 0.0365945 -0.0665276 0.0365945 0 -0.073189z"/>
+  </g>
+  <text x="1.70" y="0.65"  style="font-size:0.12px;font-style:italic" id='txt2'>B</text>
+  <g transform='translate(1.7 0.32)scale(-0.3 0.8)'>
+   <path fill='black' d="M1.10323 0.394315l-0.905512 0 0 -0.0138898 0.905512 0 0 0.0138898zm-0.00576772 -0.0435394l0.0665276 0.0365945 -0.0665276 0.0365945 0 -0.073189z"/>
+  </g>
+  
+<text x="0.5" y="0.6"  style="font-size:0.10px;" id='t1' >1</text>
+<text x="0.65" y="0.8"  style="font-size:0.10px;" id='t2' >9</text>
+  <text x="0.63" y="0.57"  style="font-size:0.10px;" id='t3' ></text>
+  
+ <text x="0.8" y="0.6"  style="font-size:0.10px;" id='t4' >3</text>
+ <text x="0.82" y="0.73"  style="font-size:0.10px;" id='t5' >5</text>
+ <text x="0.87" y="0.65"  style="font-size:0.10px;" id='t6' >7</text>
+ 
+<text x="1.0" y="0.5"  style="font-size:0.10px;" id='t7' >2</text>
+<text x="1.1" y="0.7"  style="font-size:0.10px;" id='t8' ></text>
+
+
+<text x="0.4" y="0.4"  style="font-size:0.10px;" id='t9' >4</text>
+<text x="1.25" y="0.42"  style="font-size:0.10px;" id='t10' >6</text>
+<text x="1.3" y="0.92"  style="font-size:0.10px;" id='t11' >8</text>
+<text x="0.3" y="0.92"  style="font-size:0.10px;" id='t12' ></text>
+
+
+</svg>
+</td><td><span style='color:red'>මවුස් හිස වෙන් රූපය වෙත ගෙන යන්න.</span></td></tr></table>
+<span style='font-size:18px;padding:10px;border-radius:8px' id='tx1'></span>&nbsp; &nbsp; &nbsp; <span id='tx2' style='font-size:20px;'></span>
+<br><br>
+
+
+
+<button onclick='nxt()'>වෙනත්</button>
+
+<script>
+var note1='&Escr; = {1,2,3,4,5,6,7,8,9}';
+var note2='<i>A</i> = {1,3,5,7,9}';
+var note3='<i>B</i> = {2,3,5,7}';
+var note4='<i>A</i> &cup; <i>B</i> = {1,2,3,5,79}';
+function st1(){
+set1.setAttribute('fill','#fdd');
+set2.setAttribute('fill','#fdd');
+set3.setAttribute('fill','#fdd');
+set4.setAttribute('fill','#fdd');
+tx1.innerHTML=note1;
+tx1.style.background="#fdd";
+tx2.innerHTML='';
+}
+function st2(){
+set2.setAttribute('fill','#fdd');
+set1.setAttribute('fill','#fff');
+set3.setAttribute('fill','#fdd');
+set4.setAttribute('fill','#fdd');
+tx1.innerHTML=note4;
+tx1.style.background="#fdd";
+tx2.innerHTML="මේල කුලකය";
+}
+function st3(){
+set3.setAttribute('fill','#fdd');
+set2.setAttribute('fill','#fdd');
+set1.setAttribute('fill','#fff');
+set4.setAttribute('fill','#fff');
+tx1.innerHTML=note3;
+tx1.style.background="#fdd";
+tx2.innerHTML='';
+}
+function st4(){
+set4.setAttribute('fill','#fdd')
+set2.setAttribute('fill','#fdd')
+set3.setAttribute('fill','#fff')
+set1.setAttribute('fill','#fff')
+tx1.innerHTML=note2;
+tx1.style.background="#fdd";
+tx2.innerHTML='';
+}
+function stout(){
+set4.setAttribute('fill','#fff')
+set2.setAttribute('fill','#fff')
+set3.setAttribute('fill','#fff')
+set1.setAttribute('fill','#fff')
+tx1.innerHTML='';
+tx1.style.background="";
+tx2.innerHTML='';
+}
+var n=0;
+function nxt(){
+n++;if(n>5)n=1;
+if(n==1){
+txt.innerHTML="&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>C</i> = {54858 සංඛ්‍යාවේ ඉලක්කම්  }  <br><i>D</i> = {61481 සංඛ්‍යාවේ ඉලක්කම්  }  ";
+txt1.innerHTML="C";
+txt2.innerHTML="D";
+note1= "&Escr; = {1,2,3,4,5,6,7,8,9}";
+note2= "<i>C</i> = {5,4,8}";
+note3= "<i>D</i> = {1,6,4,8}";
+note4= "<i>C</i> &cup; <i>D</i> = {5,4,8,1,6}";
+t1.innerHTML="5";t2.innerHTML="";
+t3.innerHTML="";
+
+t4.innerHTML="4";t5.innerHTML="";
+t6.innerHTML="8";
+
+t7.innerHTML="1";t8.innerHTML="6";
+
+t9.innerHTML="2";t10.innerHTML="3";
+t11.innerHTML="7";t12.innerHTML="9";
+}
+if(n==2){
+txt.innerHTML="&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>P</i> = {0ත් 10ත් අතර ඉරට්ට සංඛ්‍යා }  <br><i>Q</i> = {0ත් 10ත් අතර වර්ග සංඛ්‍යා }  ";
+txt1.innerHTML="P";
+txt2.innerHTML="Q";
+note1= "&Escr; = {1,2,3,4,5,6,7,8,9}";
+note2= "<i>P</i> = {2,4,6,8}";
+note3= "<i>Q</i> = {1,4,9}";
+note4= "<i>P</i> &cup; <i>Q</i> = {1,2,4,6,8,9}";
+t1.innerHTML="2";t2.innerHTML="6";
+t3.innerHTML="8";
+
+t4.innerHTML="4";t5.innerHTML="";
+t6.innerHTML="";
+
+t7.innerHTML="1";t8.innerHTML="9";
+
+t9.innerHTML="3";t10.innerHTML="5";
+t11.innerHTML="7";t12.innerHTML="";
+}
+if(n==3){
+txt.innerHTML="&Escr; = {මුල් ඉංග්‍රීසි කැපිටල් අකුරු 8 } <br><i>X</i> = {HEAD වචනයේ අකුරු  }  <br><i>Y</i> = {BED වචනයේ අකුරු  }  ";
+txt1.innerHTML="X";
+txt2.innerHTML="Y";
+note1= "&Escr; = {A,B,C,D,E,F,G,H}";
+note2= "<i>X</i> = {H,E,A,D}";
+note3= "<i>Y</i> = {B,E,D}";
+note4= "<i>X</i> &cup; <i>Y</i> = {H,A,B,E,D}";
+t1.innerHTML="H";t2.innerHTML="A";
+t3.innerHTML="";
+
+t4.innerHTML="E";t5.innerHTML="D";
+t6.innerHTML="";
+
+t7.innerHTML="B";t8.innerHTML="";
+
+t9.innerHTML="C";t10.innerHTML="F";
+t11.innerHTML="G";t12.innerHTML="";
+}
+
+if(n==4){
+txt.innerHTML="&Escr; = {0ත් 5ත් අතර පූර්ණ සංඛ්‍යා } <br><i>P</i> = {0ත් 5ත් අතර ඉරට්ට සංඛ්‍යා }  <br><i>Q</i> = {0ත් 5ත් අතර ප්‍රථමක සංඛ්‍යා }  ";
+txt1.innerHTML="P";
+txt2.innerHTML="Q";
+note1= "&Escr; = {1,2,3,4}";
+note2= "<i>P</i> = {2,4}";
+note3= "<i>Q</i> = {2,3}";
+note4= "<i>P</i> &cup; <i>Q</i> = {2,3,4}";
+t1.innerHTML="4";t2.innerHTML="";
+t3.innerHTML="";
+
+t4.innerHTML="2";t5.innerHTML="";
+t6.innerHTML="";
+
+t7.innerHTML="3";t8.innerHTML="";
+
+t9.innerHTML="1";t10.innerHTML="";
+t11.innerHTML="";t12.innerHTML="";
+}
+if(n==5){
+txt.innerHTML="&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා   }  <br><i>B</i> = {0ත් 10ත් අතර ප්‍රථමක සංඛ්‍යා   }  ";
+txt1.innerHTML="A";
+txt2.innerHTML="B";
+note1='&Escr; = {1,2,3,4,5,6,7,8,9}';
+note2='<i>A</i> = {1,3,5,7,9}';
+note3='<i>B</i> = {2,3,5,7}';
+note4='<i>A</i> &cup; <i>B</i> = {1,2,3,5,7,9}';
+t1.innerHTML="1";t2.innerHTML="9";
+t3.innerHTML="";
+
+t4.innerHTML="3";t5.innerHTML="7";
+t6.innerHTML="5";
+
+t7.innerHTML="2";t8.innerHTML="";
+
+t9.innerHTML="4";t10.innerHTML="6";
+t11.innerHTML="8";t12.innerHTML="";
+}
+
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

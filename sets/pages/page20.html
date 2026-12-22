@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:170px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >වියුක්ත කුලක. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  කුලක දෙකක පොදු  අවයව නැත්නම් එම කුලක දෙක <b> වියුක්ත කුලක </b>වේ. </p>
+
+<p id='txt'>&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා } <br><i>B</i> = {0ත් 10ත් අතර ඉරට්ට  සංඛ්‍යා } 
+ </p>
+
+
+<table >
+<tr><td>
+<svg width="300px" height="200px"
+viewBox="0 0 1.66666 1.33333" style=''
+ >
+
+  <rect fill="#fff" style='stroke:#000;stroke-width:0.0138858;cursor:pointer'  x="0.208724" y="0.259028" width="1.22949" height="0.752815"  id='set1' onmousemove='st1()' onmouseout='stout()'/>
+  
+ <circle cx=0.62 cy=0.7 r=0.22 style='stroke:#000;stroke-width:0.0138858;cursor:pointer' fill='white' 
+  onmousemove='st2()' id='set2' />
+  
+  <circle cx=1.14 cy=0.6 r=0.2 style='stroke:#000;stroke-width:0.0138858;cursor:pointer' fill='white' 
+  onmousemove='st3()' id='set3' />
+  
+ <text x="0.01" y="0.2"  style="font-size:0.15px;">&Escr;</text>
+ <text x="0.00" y="0.65"  style="font-size:0.12px;font-style:italic" id='txt1'>A</text>
+ <g transform='translate(0.04 0.32)scale(0.3 0.8)'>
+   <path fill='black' d="M1.10323 0.394315l-0.905512 0 0 -0.0138898 0.905512 0 0 0.0138898zm-0.00576772 -0.0435394l0.0665276 0.0365945 -0.0665276 0.0365945 0 -0.073189z"/>
+  </g>
+  <text x="1.70" y="0.65"  style="font-size:0.12px;font-style:italic" id='txt2'>B</text>
+  <g transform='translate(1.7 0.32)scale(-0.3 0.8)'>
+   <path fill='black' d="M1.10323 0.394315l-0.905512 0 0 -0.0138898 0.905512 0 0 0.0138898zm-0.00576772 -0.0435394l0.0665276 0.0365945 -0.0665276 0.0365945 0 -0.073189z"/>
+  </g>
+  
+<text x="0.5" y="0.6"  style="font-size:0.10px;" id='t1' >1</text>
+<text x="0.45" y="0.8"  style="font-size:0.10px;" id='t2' >9</text>
+  <text x="0.63" y="0.57"  style="font-size:0.10px;" id='t3' ></text>
+  
+ <text x="0.67" y="0.6"  style="font-size:0.10px;" id='t4' >3</text>
+ <text x="0.57" y="0.73"  style="font-size:0.10px;" id='t5' >5</text>
+ <text x="0.68" y="0.77"  style="font-size:0.10px;" id='t6' >7</text>
+ 
+<text x="1.0" y="0.67"  style="font-size:0.10px;" id='t7' >2</text>
+<text x="1.1" y="0.78"  style="font-size:0.10px;" id='t8' ></text>
+
+
+<text x="1.1" y="0.5"  style="font-size:0.10px;" id='t9' >4</text>
+<text x="1.2" y="0.54"  style="font-size:0.10px;" id='t10' >6</text>
+<text x="1.17" y="0.7"  style="font-size:0.10px;" id='t11' >8</text>
+<text x="0.3" y="0.92"  style="font-size:0.10px;" id='t12' ></text>
+<text x="0.5" y="0.42"  style="font-size:0.10px;" id='t13' ></text>
+
+</svg>
+
+</td><td></td></tr></table>
+<span style='color:red'>මවුස් හිස වෙන් රූපය වෙත ගෙන යන්න.</span>
+<br><br>
+<span style='font-size:18px;padding:10px;border-radius:8px' id='tx1'><i>A</i> &cap; <i>B</i> = &empty;</span>&nbsp; &nbsp; &nbsp; <span id='tx2' style='font-size:20px;'> <i>n</i>(<i>A</i> &cap; <i>B</i>) = 0 </span>
+<br><br>
+
+
+
+
+
+<script>
+var note1='&Escr; = {1,2,3,4,5,6,7,8,9}';
+var note2='<i>A</i> = {1,3,5,7,9}';
+var note3='<i>B</i> = {2,4,6,8}';
+var note4='<i>n</i>(&Escr;) = 9';
+var note5='<i>n</i>(<i>A</i>) = 5';
+var note6='<i>n</i>(<i>B</i>) = 4';
+
+var nt1='<i>A</i> &cap; <i>B</i> = &empty;';
+var nt2='<i>n</i>(<i>A</i> &cap; <i>B</i>) = 0';
+function st1(){
+set1.setAttribute('fill','#fdd');
+set2.setAttribute('fill','#fdd');
+set3.setAttribute('fill','#fdd');
+
+tx1.innerHTML=note1;
+tx1.style.background="#fdd";
+tx2.innerHTML=note4;
+}
+function st2(){
+set2.setAttribute('fill','#fdd');
+set1.setAttribute('fill','#fff');
+set3.setAttribute('fill','#fff');
+
+tx1.innerHTML=note2;
+tx1.style.background="#fdd";
+tx2.innerHTML=note5;
+}
+function st3(){
+set3.setAttribute('fill','#fdd');
+set2.setAttribute('fill','#fff');
+set1.setAttribute('fill','#fff');
+
+tx1.innerHTML=note3;
+tx1.style.background="#fdd";
+tx2.innerHTML=note6;
+}
+
+function stout(){
+set1.setAttribute('fill','#fff')
+set2.setAttribute('fill','#fff')
+set3.setAttribute('fill','#fff')
+
+tx1.innerHTML=nt1;
+tx1.style.background="";
+tx2.innerHTML=nt2;
+tx1.style.background="#ddf";
+}
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

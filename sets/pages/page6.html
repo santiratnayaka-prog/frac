@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:200px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >කුලක නිරූපණය. </h2>
+<p>&nbsp; &nbsp; &nbsp;  කුලකයක් නිරූපනය කළ හැකි ආකාර කීපයක් දැන ගන්න.
+<p>0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා කුලකය  දක්වා ඇති ආකාර  බලන්න. එම කුලකය S ලෙස නම් කළ විට...</p>
+<ul style='line-height: 2;'>
+<li><button onclick='s1()' > ප්‍රකාශය සහිතව දැක්වීම.</button></li>
+<li><button onclick='s2()'>අවයව ලියා දැක්වීම</button></li>
+<li><button onclick='s3()'>වෙන් රූපයක දැක්වීම</button></li>
+</ul>
+<script>
+function s1(){
+box.innerHTML="අවයව නිශ්චිතව  හඳුනාගත හැකි ප්‍රකාශය සහිතව දැක්වීම. <br><br>S = {0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා}";
+box.style.background='#fdd';
+box.style.width='300px';
+}
+function s2(){
+box.innerHTML="සඟල වරහන් තුළ අවයව ලියා දැක්වීම. <br><br>S = {1, 3, 5, 7, 9}";
+box.style.background='#ffc';
+box.style.width='300px';
+}
+function s3(){
+box.innerHTML="වෙන් රූප සටහනකින් දැක්වීම. <br><br>S<br>&nbsp; &nbsp;&searr;<div style='border:solid thin; width:130px;height:90px;border-radius:50%;padding:2px '><pre>       3 <br> 1   5  <br>    7   9</pre></div>"
+box.style.background='#ddf';
+box.style.width='300px';
+}
+</script>
+<div id='box' ></div>
+
+
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

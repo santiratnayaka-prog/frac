@@ -1,0 +1,29 @@
+{
+  "name": "කුලක හා සම්භාවිතාව — අන්තර්ක්‍රියාකාරී පොත",
+  "short_name": "කුලක පොත",
+  "description": "6 - 11 ශ්‍රේණිවල ගණිතය සඳහා කුලක හා සම්භාවිතාව අන්තර්ක්‍රියාකාරී ළමා පොත",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8f4ff",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "images/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/book-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

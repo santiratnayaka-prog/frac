@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  
+ 
+  </script>
+<h2>රුක් සටහන්.</h2>
+<p>අංක 1, 2, 3   යෙදූ කාඩ්පතක් මල්ලක ඇත.  අහඹු ලෙස  කාඩ් පතක් ගන්නා අතර කාසියක් ද උඩ දමයි.
+</p>
+
+
+
+<table width='370px'>
+<tr><td style='vertical-align:top'>
+<svg width='200px' height='200px'>
+<g id='g1' style='display:none'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=85 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=50>&#10112;</text>
+<text x=101 y=90>&#10113;</text>
+<text x=103 y=130>&#10114;</text>
+<text x=70 y=57>&frac13;</text>
+<text x=70 y=85>&frac13;</text>
+<text x=70 y=112>&frac13;</text>
+<text x=10 y=10 style='font-size:12px'>කාඩ් පතක්  ගැනීම</text>
+
+</g>
+<g id='g2' style='display:none'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=50 stroke='black' />
+
+<line x1=114 y1=85 x2=175 y2=75 stroke='black' />
+<line x1=114 y1=85 x2=175 y2=100 stroke='black' />
+
+
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=150 stroke='black' /><text x=180 y=25>සි </text>
+<text x=180 y=50>අ </text>
+
+<text x=180 y=75>සි </text>
+<text x=180 y=100>අ </text>
+<text x=180 y=125>සි </text>
+<text x=180 y=150>අ</text>
+<text x=150 y=25>&frac12;</text>
+<text x=150 y=47>&frac12;</text>
+<text x=150 y=75>&frac12;</text>
+<text x=150 y=95>&frac12;</text>
+<text x=150 y=125>&frac12;</text>
+<text x=150 y=145>&frac12;</text>
+<text x=110 y=10 style='font-size:14px'>කාසිය දැමීම</text>
+</g>
+</svg>
+</td>
+<td id='samp' style='vertical-align:top;display:none' bgcolor='#efe'>
+<table border=0 height='' style='font-size:13px'>
+<tr><td >&#10112; , සි </td><td id='sa1'></td><td>=</td><td id='s1'></td></tr>
+<tr><td >&#10112; , අ</td><td id='sa2'></td><td>=</td><td id='s2'></td></tr>
+<tr><td >&#10113; , සි </td><td id='sa3'></td><td>=</td><td id='s3'></td></tr>
+<tr><td >&#10113; , අ</td><td id='sa4'></td><td>=</td><td id='s4'></td></tr>
+<tr><td >&#10114; , සි </td><td id='sa5'></td><td>=</td><td id='s5'></td></tr>
+<tr><td >&#10114; , අ</td><td id='sa6'></td><td>=</td><td id='s6'></td></tr>
+
+<tr><td colspan=2></td><td>=</td><td id='s7'></td></tr>
+
+</table>
+</td></tr></table>
+<script>
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2}'),sa1);
+katex.render(algebra.toTex('\\frac {1}{6} '),s1);
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2} '),sa2);
+
+katex.render(algebra.toTex('\\frac {1}{6} '),s2);
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2}'),sa3);
+
+katex.render(algebra.toTex('\\frac {1}{6} '),s3);
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2}'),sa4);
+katex.render(algebra.toTex('\\frac {1}{6} '),s4);
+
+
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2}'),sa5);
+katex.render(algebra.toTex('\\frac {1}{6} '),s5);
+katex.render(algebra.toTex('\\frac {1}{3}\\times\\frac {1}{2}'),sa6);
+katex.render(algebra.toTex('\\frac {1}{6} '),s6);
+katex.render(algebra.toTex('\\frac {6}{6}'),s7);
+
+</script>
+<table id='tab1' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>1).</td><td colspan=3> අංක 1 ලැබී අගය  හෝ සිරස වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(&#10112;,අ),  (&#10112;,සි)</td><td> = </td><td id='ans11'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans12'></td>
+</tr>
+</table>
+<table id='tab2' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>2).</td><td colspan=3>ඔත්තේ සංඛ්‍යාවක් ලැබීම සමඟ අගය  වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(&#10112;, අ),(&#10114;, අ)</td><td> = </td><td id='ans21'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans22'></td>
+</tr>
+</table>
+
+<table id='tab3' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>3).</td><td colspan=3>යටත් පිරිසෙයින්  සිරසක් හෝ  වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+
+<tr>
+<td></td>
+<td>(&#10112;, සි),(&#10113;, සි), ( &#10114;, සි)</td><td> = </td><td id='ans31'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans32'></td>
+</tr>
+</table>
+<table id='tab4' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>4).</td><td colspan=3>ඉරට්ටේ  සංඛ්‍යාවක් ලැබීම සමඟ අගය  වැටීමේ සම්භාවිතාව සොයන්න.      </td></tr>
+<tr>
+<td></td>
+<td>(&#10113;, අ) </td><td> = </td><td id='ans41'></td>
+</tr>
+
+</table>
+
+<table id='tab5' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>5).</td><td colspan=3>&#10112; හෝ &#10113; ලැබී  අගය  හෝ සිරස වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td style='font-size:14px'>(&#10112;, සි),(&#10112;, අ), (&#10113;, සි) ,(&#10113;, අ) </td><td> = </td><td id='ans51' style='font-size:14px'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans52'></td>
+</tr>
+
+</table>
+
+
+
+<button onclick='sam()' id='btn'>පළමු දැමීම</button>
+<script>
+katex.render(algebra.toTex(' \\frac {1}{6}+\\frac {1}{6} '),ans11);
+katex.render(algebra.toTex('\\frac {2}{6} =\\frac {1}{3} '),ans12)
+
+katex.render(algebra.toTex('  \\frac {1}{6} +\\frac {1}{6}'),ans21);
+katex.render(algebra.toTex(' \\frac {2}{6}=\\frac {1}{3} '),ans22);
+katex.render(algebra.toTex('  \\frac {1}{6} +\\frac {1}{6}+\\frac {1}{6}'),ans31);
+katex.render(algebra.toTex(' \\frac {3}{6}=\\frac {1}{2} '),ans32);
+
+katex.render(algebra.toTex('  \\frac {1}{6} '),ans41);
+
+katex.render(algebra.toTex('\\small  \\frac {1}{6}+\\frac {1}{6}+\\frac {1}{6}+\\frac {1}{6} '),ans51);
+katex.render(algebra.toTex(' \\frac {4}{6}=\\frac {2}{3} '),ans52);
+</script>
+
+
+<script>
+ var n=0;
+ function sam(){
+ n++;
+ if(n==1){
+ g1.style.display='block';
+ btn.innerHTML="දෙවන දැමීම";
+ }
+ if(n==2){
+ g2.style.display='block';
+  btn.innerHTML="නියැදි අවකාශය";
+  }
+ if(n==3){
+  samp.style.display='block';
+  btn.innerHTML="ගැටළු අංක 1";
+  }
+  if(n==4){
+  tab1.style.display='block';
+  btn.innerHTML="ගැටළු අංක 2";
+  }
+  if(n==5){
+ tab1.style.display='none';
+ tab2.style.display='block';
+ btn.innerHTML="ගැටළු අංක 3";
+  }
+   if(n==6){
+ tab2.style.display='none';
+ tab3.style.display='block';
+ btn.innerHTML="ගැටළු අංක 4";
+  }
+   if(n==7){
+ tab3.style.display='none';
+ tab4.style.display='block';
+ btn.innerHTML="ගැටළු අංක 5";
+  }
+ if(n==8){
+ tab4.style.display='none';
+ tab5.style.display='block';
+ btn.innerHTML="නැවතත්";
+  } 
+  if(n==9){window.location.reload(); }
+ }
+
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

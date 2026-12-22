@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >ගැටළු විසඳීම 3.  </h2>
+
+<p id='box1'>&nbsp; &nbsp; &nbsp;පන්තියක සිසුන්ගෙන්  ගණිතය සමත්  33 දෙනෙකි.  ඉංග්‍රීසි සමත් 8 දෙනෙකි. ඉංග්‍රීසි සමත් සියළු දෙනා ගණිතයද සමත්ව ඇත.  මෙම විෂයයන් දෙකම අසමත් ගණන 7 කි.  මෙම තොරතුරු වෙන් රූප සටහනක යොදන්න.</p>
+
+
+<svg width='300px' height="180px" id='box2' style='display:none'>
+<g transform='translate(0,5)scale(0.8)'>
+<text x=10 y=20 style='font-size:26px;'>&Escr;</text>
+<rect x= 40 y= 20 width='280px' height='180px' stroke='black' fill='none' id='s1' style='stroke-width:2;' />
+<circle cx=155 cy=100 r=70 stroke='black' fill='none' id='s2'  style='stroke-width:2;' />
+
+<circle cx=160 cy=120 r=40 stroke='black' fill='none' id='s3' style='stroke-width:2;' />
+
+
+<text x=10 y=105 style='font-size:26px;font-style:italic'>X</text>
+<text x=330 y=115 style='font-size:26px;font-style:italic'>Y</text>
+
+<circle fill='#fff' cx=100 cy=70 r=15 />
+	<text x=87 y=75    id='venp' fill='#aaa'>33</text>
+
+<text x=250 y=60 style='font-size:25px'>7</text>
+
+
+
+<text x=150 y=130 style='font-size:25px'>8</text>
+
+<text x=170 y=70 style='font-size:25px'  id='xx'></text>
+
+
+<g>
+<path d='M 25,100 70,100' stroke='black' />
+<path d='M 80,100 70,97 70,103 80,100' stroke='black' />
+</g>
+
+<g transform='translate(325,10)scale(-1.6,1)'>
+<path d='M 0,100 70,100' stroke='black' />
+<path d='M 75,100 70,97 70,103 75,100' stroke='black' />
+</g>
+</g>
+</svg>
+  
+  <table width='370px' border=0 id='box3' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>ගණිතය පමණක් සමත්    කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans1' class='td'></td><td id='answer1' ></td>
+  <tr><td>2.</td><td>ඉංග්‍රීසි අසමත්  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans2' class='td'></td><td id='answer2'></td>
+  <tr><td>3.</td><td>ගණිතය අසමත්   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans3' class='td'></td><td id='answer3'></td>
+  <tr><td>4.</td><td>ඉංග්‍රීසි පමණක් සමත් කී දෙනාද?</td> <td></td> 
+  </tr>
+    <tr><td>&nbsp;</td><td id='ans4' class='td'></td><td id='answer4'></td>
+  <tr><td>5.</td><td>පංතියේ සිසුන් කී දෙනාද?</td> <td></td> 
+  </tr>
+    <tr><td>&nbsp;</td><td id='ans5' class='td'></td><td id='answer5'></td>
+  
+  
+  </table>
+<button onclick='ven1()' id='btn1'>වෙන් රූපය</button>
+<button onclick='ven2()'  id='btn2'  style='display:none'>හිස් තැන් පුරවන්න</button>
+<button onclick='ven3()'  id='btn3' style='display:none'>ගැටළු විසඳමු</button>
+<button onclick='ven4()' id='btn4' style='display:none'>අංක 1 විසඳමු</button> 
+<button onclick='ven5()'  id='btn5' style='display:none'>අංක 2 විසඳමු</button> 
+<button onclick='ven6()'  id='btn6' style='display:none'>අංක 3 විසඳමු</button>
+<button onclick='ven7()'  id='btn7' style='display:none'>අංක 4 විසඳමු</button> 
+<button onclick='ven8()'  id='btn8' style='display:none'>අංක 5විසඳමු</button> 
+<button onclick='ven9()' id='btn9'  style='display:none'>නැවතත්</button><p id='msg' style='color:blue;font-size:16px;font-style:italic'> n(X)= 33  , n(Y)= 8,  n(X &cap; Y) = 8  , n(X)&prime; = 7</p>
+
+
+
+<script>
+function ven1(){
+box2.style.display='block';
+btn1.style.display='none';
+btn2.style.display='block';
+msg.innerHTML=" n(Y&prime; &cap; X) = 33 - 8 = 25";
+}
+function ven2(){
+btn2.style.display='none';
+btn3.style.display='block';
+xx.innerHTML="25";
+xx.setAttribute('fill','#00f');
+
+
+msg.innerHTML=" n(Y&prime; &cap; X) = 33 - 8 = 25"
+}
+function ven3(){
+box1.style.display='none';
+box2.style.display='block';
+box3.style.display='block';
+btn3.style.display='none';
+btn4.style.display='block';
+msg.innerHTML=" X &cap; Y&prime; "
+}
+function ven4(){
+ans1.innerHTML="n(X &cap; Y&prime;) = 33 - 8";
+answer1.innerHTML=" = 25";
+answer1.style.borderBottom='double';
+ans1.style.color="#00f";
+answer1.style.color="#00f";
+
+s2.setAttribute('fill','#ddd');
+s3.setAttribute('fill','#fff');
+
+btn4.style.display='none';
+btn5.style.display='block';
+msg.innerHTML=" Y&prime; ";
+}
+function ven5(){
+ans2.innerHTML="<i>n</i>(<i>Y&prime;) = 25 + 7 ";
+answer2.innerHTML=" = 32";
+answer2.style.borderBottom='double';
+ans1.style.color="#000";
+answer1.style.color="#000";
+ans2.style.color="#00f";
+answer2.style.color="#00f";
+
+s3.setAttribute('fill','#fff');
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#ddd');
+btn5.style.display='none';
+btn6.style.display='block';
+msg.innerHTML=" X&prime;"
+}
+function ven6(){
+ans3.innerHTML="<i>n</i>(<i>X</i>&prime;)";
+answer3.innerHTML=" = 7";
+answer3.style.borderBottom='double';
+ans2.style.color="#000";
+answer2.style.color="#000";
+ans3.style.color="#00f";
+answer3.style.color="#00f";
+
+
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#fff');
+s3.setAttribute('fill','#fff');
+btn6.style.display='none';
+btn7.style.display='block';
+msg.innerHTML=" X&prime; &cap; Y  "
+}
+function ven7(){
+ans4.innerHTML="<i>n</i>(<i>X</i>&prime; &cap; <i>Y</i>)";
+answer4.innerHTML=" = 0";
+answer4.style.borderBottom='double';
+ans3.style.color="#000";
+answer3.style.color="#000";
+ans4.style.color="#00f";
+answer4.style.color="#00f";
+
+
+s1.setAttribute('fill','#fff');
+s2.setAttribute('fill','#fff');
+s3.setAttribute('fill','#fff');
+btn7.style.display='none';
+btn8.style.display='block';
+msg.innerHTML=" &Escr;  "
+}
+
+function ven8(){
+ans5.innerHTML="<i>n</i>(&Escr;)  = 8 + 25 + 7 ";
+answer5.innerHTML=" = 40";
+answer5.style.borderBottom='double';
+ans4.style.color="#000";
+answer4.style.color="#000";
+ans5.style.color="#00f";
+answer5.style.color="#00f";
+
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#ddd');
+s3.setAttribute('fill','#ddd');
+
+btn8.style.display='none';
+btn9.style.display='block';
+msg.innerHTML="";
+}
+
+function ven9(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

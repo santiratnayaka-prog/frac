@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:20px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >පරිමිත හා අපරිමිත  කුලක. </h2>
+<p>&nbsp; &nbsp; &nbsp;  අවයව අසීමිත ගණනක් ඇති කුලක <b>අපරිමිත කුලක</b>  ලෙස හැඳින් වේ. 
+<br><i> B </i>= {ඉරට්ටේ සංඛ්‍යා  }
+<br><i> B </i>= {2, 4, 6,  ...  }   අවයව කීපයක් ලියා අගට තිත්  යෙදීමෙන් අසීමිත බව පෙන්වයි.</p>
+<p>
+&nbsp; &nbsp; &nbsp;  අවයව සීමිත ගණනක් ඇති කුලක <b> පරිමිත කුලක </b> ලෙස හැඳින් වේ. 
+<br><i> C </i>= {1ත් 10ත් අතර ඇති ඉරට්ටේ සංඛ්‍යා  }
+<br><i> C </i>= {2,4,6,8} &nbsp; &nbsp; &nbsp; <i>n</i>(<i>C</i>) = 4</p>
+
+<button onclick='set1()'> පරිමිත කුලක</button><br><br><span id='t1' style='font-size:18px;'></span><br><br>
+<button onclick='set2()'> අපරිමිත කුලක</button><br><br><span id='t2' style='font-size:18px;'></span>
+
+<script>
+var n=0;var m=0;
+var ar1=['{1ත් 10ත් අතර ප්‍රථමක සංඛ්‍යා}','{අපේ පන්තියේ සිටින සිසුන්}','{අප සෞරග්‍රහමණ්ඩලයේ ග්‍රහ ලෝක}','{හින්දු අරාබි ඉලක්කම්}','{SIGIRIYA වචනයේ අකුරු}' ];
+var ar2=['{ධන නිඛිල}','{බහුඅස්‍ර}','{අහසේ තාරකා}','{10ට අඩු නිඛිල}','{වර්ග සංඛ්‍යා}' ];
+function set1(){
+n++;if(n>5)n=1;
+t1.innerHTML=ar1[n-1];
+with(t1.style){
+	padding='5px';
+	background='#fdd';
+	
+}
+}
+function set2(){
+m++;if(m>5)m=1;
+t2.innerHTML=ar2[m-1];
+with(t2.style){
+	padding='5px';
+	background='#ddf';
+	
+}
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>කුලකයකින් සම්භාවිතාවට</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 16px;
+      color: #172554;
+      font-family: sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    h2 {
+      margin: 0 0 8px;
+      color: #174ea6;
+      font-size: 22px;
+    }
+    p { margin: 7px 0; }
+    .example, .rule, .quiz {
+      margin-top: 10px;
+      padding: 11px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+    }
+    .venn {
+      position: relative;
+      height: 126px;
+      margin: 9px auto 3px;
+      max-width: 290px;
+    }
+    .circle {
+      position: absolute;
+      top: 26px;
+      width: 144px;
+      height: 88px;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 4px;
+      justify-content: center;
+      border: 2px solid #2563eb;
+      border-radius: 50%;
+      background: rgba(96, 165, 250, .24);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tea { left: 18px; }
+    .milk {
+      left: 128px;
+      border-color: #db2777;
+      background: rgba(244, 114, 182, .2);
+    }
+    .region {
+      position: absolute;
+      z-index: 1;
+      top: 62px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tea-only { left: 62px; }
+    .both { left: 138px; }
+    .milk-only { right: 40px; }
+    .neither {
+      position: absolute;
+      right: 2px;
+      bottom: 0;
+      color: #475569;
+      font-size: 12px;
+    }
+    .rule {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      text-align: center;
+      font-weight: 700;
+    }
+    .quiz { background: #fff7ed; border-color: #fed7aa; }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    button {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      background: white;
+      color: #1e3a8a;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible {
+      background: #dbeafe;
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+    }
+    #feedback { min-height: 24px; margin-bottom: 0; font-weight: 700; }
+    .next { margin-top: 8px; color: #475569; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>කුලකයකින් සම්භාවිතාවට</h2>
+    <p>වෙන් රූපයකින් කණ්ඩායම්වල ගණන දැනගත හැකියි. ඒ තොරතුරු යොදාගෙන අහඹුව සිදුවීමක විය හැකියාවත් සොයමු.</p>
+
+    <section class="example" aria-label="තේ සහ කිරිවලට කැමති සිසුන්ගේ උදාහරණය">
+      සිසුන් 20 දෙනෙකුගෙන් 12 දෙනෙක් තේවලටත්, 10 දෙනෙක් කිරිවලටත් කැමතියි. දෙකටම කැමති 7 දෙනෙකි.
+      <div class="venn" role="img" aria-label="තේ පමණක් කැමති 5යි; දෙකටම කැමති 7යි; කිරි පමණක් කැමති 3යි; දෙකටම අකමැති 5යි">
+        <div class="circle tea">තේ</div>
+        <div class="circle milk">කිරි</div>
+        <span class="region tea-only">5</span>
+        <span class="region both">7</span>
+        <span class="region milk-only">3</span>
+        <span class="neither">දෙකටම අකමැති: 5</span>
+      </div>
+    </section>
+
+    <div class="rule">
+      සම්භාවිතාව = කැමති ප්‍රතිඵල ගණන ÷ සියලු ප්‍රතිඵල ගණන
+    </div>
+
+    <section class="quiz">
+      සිසුවෙකු අහඹුව තෝරාගත් විට ඔහු/ඇය තේවලට කැමති වීමේ සම්භාවිතාව කීයද?
+      <div class="choices" role="group" aria-label="පිළිතුර තෝරන්න">
+        <button type="button" onclick="answer('3/5')">3/5</button>
+        <button type="button" onclick="answer('7/20')">7/20</button>
+        <button type="button" onclick="answer('1/4')">1/4</button>
+      </div>
+      <p id="feedback" aria-live="polite"></p>
+    </section>
+
+    <p class="next">ඉඟිය: තේවලට කැමති සිසුන් 12යි; මුළු සිසුන් ගණන 20යි.</p>
+  </main>
+  <script>
+    function answer(choice) {
+      var feedback = document.getElementById('feedback');
+      if (choice === '3/5') {
+        feedback.textContent = 'හරි! 12 ÷ 20 = 3/5.';
+        feedback.style.color = '#15803d';
+      } else {
+        feedback.textContent = 'නැවත බලන්න: තේවලට කැමති 12 දෙනා 20 දෙනාගෙන් කී කොටසක්ද?';
+        feedback.style.color = '#b91c1c';
+      }
+    }
+  </script>
+
+<script src="../js/kid.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සම්භාවිතා සොයමු.  </h2>
+
+
+ 
+ 
+<table style='font-size:18px' border=0>
+<tr><td id='num1' width='20px' style='vertical-align:top'></td><td id='qu' colspan=2></td></tr>
+
+
+<tr><td id='num2'></td><td id='a1' style='text-align:right;'   width='120px'></td><td id='a2'></td></tr>
+<tr><td></td><td id='b1' style='text-align:right;'></td><td id='b2'></td></tr>
+<tr><td></td><td id='c1' style='text-align:right;'></td><td id='c2'></td></tr>
+
+<tr><td id='num3'></td><td id='d1' style='text-align:right;'></td><td id='d2'></td></tr>
+<tr><td></td><td id='e1' style='text-align:right;'></td><td id='e2'></td></tr>
+<tr><td></td><td id='f1' style='text-align:right;'></td><td id='f2'></td></tr>
+
+
+<tr><td id='num4'></td><td id='g1' style='text-align:right;'></td><td id='g2'></td></tr>
+<tr><td></td><td id='h1' style='text-align:right;'></td><td id='h2'></td></tr>
+<tr><td></td><td id='i1' style='text-align:right;'></td><td id='i2'></td></tr>
+
+
+
+<tr><td></td><td colspan=2><button onclick='prob1(this)' >ගැටළු අංක 1 </button> </td></tr>
+</table>
+
+<script>
+var n=0;
+function prob1(me){
+n++;
+if(n==1){
+me.innerHTML="i.<i>p</i>(<i>B</i>&cup;<i>C</i>)";
+num1.innerHTML="&#10112;. ";
+qu.innerHTML=" සසම්භාවී පරීක්ෂණයක <br><i>p</i>(<i>B</i>) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>C</i>) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>B</i> &cap; <i>C</i> ) = <span id='t3' ></span> මේවා සොයන්න.";
+katex.render(algebra.toTex('  \\frac {3}{5} '),t1);
+katex.render(algebra.toTex('  \\frac {2}{5} '),t2);
+katex.render(algebra.toTex('  \\frac {1}{5} '),t3);
+}
+if(n==2){
+me.innerHTML="ii.  &nbsp; <i>p</i>(<i>B</i>&prime;)";
+num2.innerHTML="i.  &nbsp; "; 
+a1.innerHTML= "<i>p</i>(<i>B</i> &cup; <i>C</i>) = "
+a2.innerHTML= "<i>p</i>(<i>B</i>) + <i>p</i>(<i>C</i>) - <i>p</i>(<i>B</i> &cap; <i>C</i>)  "
+b1.innerHTML=" = ";c1.innerHTML=" = ";
+katex.render(algebra.toTex(' \\frac 3 5 + \\frac 2 5 - \\frac 1 5 '),b2);
+katex.render(algebra.toTex(' \\underline{\\underline\\frac {4} {5}}'),c2);}if(n==3){
+me.innerHTML="iii. <i>p</i>{(<i>B</i> &cap; <i>C</i>)&prime;}";
+num3.innerHTML="ii.  &nbsp; "; 
+d1.innerHTML="<i>p</i>(<i>B</i>&prime;) = "; 
+d2.innerHTML="  1 - <i>p</i>(<i>B</i>) ";
+e1.innerHTML=" = "; f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac 3 5 '),e2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {2} {5}}'),f2);
+}
+if(n==4){
+me.innerHTML="ගැටළු අංක 2";
+num4.innerHTML="iii.  &nbsp; "; 
+g1.innerHTML="<i>p</i>{(<i>B</i> &cap; <i>C</i>)&prime;} = "; 
+g2.innerHTML=" 1 - <i>p</i>(<i>B</i> &cap; <i>C</i>) "; 
+h1.innerHTML=" = "; i1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac 1 5 '),h2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {4}{5}}'),i2);
+}
+//-----------------------
+if(n==5){
+me.innerHTML="i.<i>p</i>(<i>M</i>&cap;<i>N</i>)";
+num1.innerHTML="&#10113;. ";
+qu.innerHTML=" සසම්භාවී පරීක්ෂණයක <i>M</i>  හා  <i>N</i> සිද්ධි දෙකකි.<br><i>p</i>(<i>M</i>) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>N</i>) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>M</i> &cup; <i>N</i> ) = <span id='t3' ></span> මේවා සොයන්න.";
+katex.render(algebra.toTex('  \\frac {1}{2} '),t1);
+katex.render(algebra.toTex('  \\frac {3}{8} '),t2);
+katex.render(algebra.toTex('  \\frac {7}{8} '),t3);
+num2.innerHTML="";
+num3.innerHTML="";num4.innerHTML="";
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+
+
+
+
+}
+if(n==6){
+me.innerHTML="ii.  &nbsp; <i>p</i>(<i>M</i>&prime;)";
+num2.innerHTML="i.  &nbsp; "; 
+a1.innerHTML= "<i>p</i>(<i>M</i> &cap; <i>N</i>) = "
+a2.innerHTML= "<i>p</i>(<i>M</i>) + <i>p</i>(<i>N</i>) - <i>p</i>(<i>M</i> &cup; <i>N</i>)  "
+b1.innerHTML=" = ";c1.innerHTML=" = ";
+katex.render(algebra.toTex(' \\frac 1 2 + \\frac 3 8 - \\frac 7 8  = \\frac 7 8 - \\frac 7 8 '),b2);
+c2.innerHTML=" <u>0  (අ. ව. බහිෂ්කාර සිද්ධි වේ). </u>";
+//katex.render(algebra.toTex(' \\underline{\\underline 0}'),c2);
+}
+if(n==7){
+me.innerHTML="iii. <i>p</i>{(<i>M</i> &cup; <i>N</i>)&prime;}";
+num3.innerHTML="ii.  &nbsp; "; 
+d1.innerHTML="<i>p</i>(<i>M</i>&prime;) = "; 
+d2.innerHTML="  1 - <i>p</i>(<i>M</i>) ";
+e1.innerHTML=" = "; f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac 1 2 '),e2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {1} {2}}'),f2);
+}
+if(n==8){
+me.innerHTML="ගැටළු අංක 3";
+num4.innerHTML="iii.  &nbsp; "; 
+g1.innerHTML="<i>p</i>{(<i>M</i> &cup; <i>N</i>)&prime;} = "; 
+g2.innerHTML=" 1 - <i>p</i>(<i>M</i> &cup; <i>N</i>) "; 
+h1.innerHTML=" = "; i1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac {7} {8} '),h2);
+katex.render(algebra.toTex(' \\underline{\\underline \\frac {1} {8}} '),i2);
+}
+//-------------------
+if(n==9){
+me.innerHTML="i.<i>p</i>(<i>B</i>)";
+num1.innerHTML="&#10114;. ";
+qu.innerHTML=" සසම්භාවී පරීක්ෂණයක <i>A</i>  හා  <i>B</i> සිද්ධි දෙකකි.<br><i>p</i>(<i>A</i>) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>A</i> &cup; <i>B</i> ) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>A</i> &cap; <i>B</i> ) = <span id='t3' ></span> මේවා සොයන්න.";
+katex.render(algebra.toTex('  \\frac {5}{6} '),t1);
+katex.render(algebra.toTex('  \\frac {5}{6} '),t2);
+katex.render(algebra.toTex('  \\frac {1}{3} '),t3);
+num2.innerHTML="";
+num3.innerHTML="";num4.innerHTML="";
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+
+
+
+
+}
+if(n==10){
+me.innerHTML="ii.  &nbsp; <i>p</i>(<i>B</i>&prime;)";
+num2.innerHTML="i.  &nbsp; "; 
+a1.innerHTML= "<i>p</i>(<i>B</i>) = "
+a2.innerHTML= "  <i>p</i>(<i>A</i> &cup; <i>B</i>) -  <i>p</i>(<i>A</i>) + <i>p</i>(<i>A</i> &cap; <i>B</i>)"
+b1.innerHTML=" = ";c1.innerHTML=" = ";
+katex.render(algebra.toTex(' \\frac 5 6 - \\frac 5 6 + \\frac 1 3 '),b2);
+
+katex.render(algebra.toTex(' \\underline{\\underline \\frac 1 3}'),c2);
+}
+if(n==11){
+me.innerHTML="iii. <i>p</i>{(<i>A</i> &cap; <i>B</i>)&prime;}";
+num3.innerHTML="ii.  &nbsp; "; 
+d1.innerHTML="<i>p</i>(<i>B</i>&prime;) = "; 
+d2.innerHTML="  1 - <i>p</i>(<i>B</i>) ";
+e1.innerHTML=" = "; f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac 1 3 '),e2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {2} {3}}'),f2);
+}
+if(n==12){
+me.innerHTML="ගැටළු අංක 4";
+num4.innerHTML="iii.  &nbsp; "; 
+g1.innerHTML="<i>p</i>{(<i>A</i> &cap; <i>B</i>)&prime;} = "; 
+g2.innerHTML=" 1 - <i>p</i>(<i>A</i> &cap; <i>B</i>) "; 
+h1.innerHTML=" = "; i1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac {1} {3} '),h2);
+katex.render(algebra.toTex(' \\underline{\\underline \\frac {2} {3}} '),i2);
+}
+//-------------------
+
+if(n==13){
+me.innerHTML="i.<i>p</i>(<i>A</i>)";
+num1.innerHTML="&#10115;. ";
+qu.innerHTML=" සසම්භාවී පරීක්ෂණයක <i>A</i>  හා  <i>B</i> සිද්ධි දෙකකි.<br><i>p</i>(<i>A</i>&prime;) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>B</i>) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>A</i> &cap; <i>B</i> ) = <span id='t3' ></span> මේවා සොයන්න.";
+katex.render(algebra.toTex('  \\frac {5}{9} '),t1);
+katex.render(algebra.toTex('  \\frac {5}{9} '),t2);
+katex.render(algebra.toTex('  \\frac {1}{3} '),t3);
+num2.innerHTML="";
+num3.innerHTML="";num4.innerHTML="";
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+
+
+
+
+}
+if(n==14){
+me.innerHTML="ii.  &nbsp; <i>p</i>(<i>A</i> &cup;  <i>B</i>)";
+num2.innerHTML="i.  &nbsp; "; 
+a1.innerHTML= "<i>p</i>(<i>A</i>) = "
+a2.innerHTML= "  1 - <i>p</i>(<i>A</i>&prime;)"
+b1.innerHTML=" = ";c1.innerHTML=" = ";
+katex.render(algebra.toTex(' 1 - \\frac 5 9 '),b2);
+
+katex.render(algebra.toTex(' \\underline{\\underline \\frac 4 9}'),c2);
+}
+if(n==15){
+me.innerHTML="iii. <i>p</i>(<i>B</i>&prime;)";
+num3.innerHTML="ii.  &nbsp; "; 
+d1.innerHTML="<i>p</i>(<i>A</i> &cup;<i>B</i>) = "; 
+d2.innerHTML="   <i>p</i>(<i>A</i>) + <i>p</i>(<i>B</i>) - <i>p</i>(<i>A</i> &cap; <i>B</i>) ";
+e1.innerHTML=" = "; f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac 4 9 +  \\frac 5 9 -   \\frac 1 3 = 1 - \\frac 1 3'),e2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {2} {3}}'),f2);
+}
+if(n==16){
+me.innerHTML="ගැටළු අංක 5";
+num4.innerHTML="iii.  &nbsp; "; 
+g1.innerHTML="<i>p</i>(<i>B</i>&prime;) = "; 
+g2.innerHTML=" 1 - <i>p</i>(<i>B</i>) "; 
+h1.innerHTML=" = "; i1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac {5} {9} '),h2);
+katex.render(algebra.toTex(' \\underline{\\underline \\frac {4} {9}} '),i2);
+}
+//-------------------
+
+if(n==17){
+me.innerHTML="i.<i>p</i>(<i>X</i>)";
+num1.innerHTML="&#10116;. ";
+qu.innerHTML=" සසම්භාවී පරීක්ෂණයක <i>X</i>  හා  <i>Y</i> සිද්ධි දෙකකි.<br><i>p</i>(<i>X</i> &prime;) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>Y</i> &prime;) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>{(<i>X</i> &cup; <i>Y</i>)&prime;} = <span id='t3' ></span> මේවා සොයන්න.";
+katex.render(algebra.toTex('  \\frac {4}{7} '),t1);
+katex.render(algebra.toTex('  \\frac {3}{7} '),t2);
+katex.render(algebra.toTex('  \\frac {1}{7} '),t3);
+num2.innerHTML="";
+num3.innerHTML="";num4.innerHTML="";
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+
+
+
+
+}
+if(n==18){
+me.innerHTML="ii.  &nbsp; <i>p</i>(<i>Y</i>)";
+num2.innerHTML="i.  &nbsp; "; 
+a1.innerHTML= "<i>p</i>(<i>X</i>) = "
+a2.innerHTML= "  1 - <i>p</i>(<i>X</i> &prime;)"
+b1.innerHTML=" = ";c1.innerHTML=" = ";
+katex.render(algebra.toTex(' 1 - \\frac 4 7 '),b2);
+
+katex.render(algebra.toTex(' \\underline{\\underline \\frac 3 7}'),c2);
+}
+if(n==19){
+me.innerHTML="iii. <i>p</i>(<i>X</i> &cap;<i>Y</i>)";
+num3.innerHTML="ii.  &nbsp; "; 
+d1.innerHTML="<i>p</i>(<i>Y</i>) = "; 
+d2.innerHTML="   1 - <i>p</i>(<i>Y</i> &prime;) ";
+e1.innerHTML=" = "; f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' 1 - \\frac 3 7'),e2);
+katex.render(algebra.toTex('\\underline{\\underline\\frac {4} {7}}'),f2);
+}
+if(n==20){
+me.innerHTML="නැවතත් ";
+num4.innerHTML="iii.  &nbsp; "; 
+g1.innerHTML="<i>p</i>(<i>X</i> &cup; <i>Y</i>) = "; 
+g2.innerHTML=" 1 - <i>p</i>{(<i>X</i> &cup; <i>Y</i>)&prime;} "; 
+h1.innerHTML=" = "; i1.innerHTML=" = "; 
+katex.render(algebra.toTex('  1 - \\frac {1} {7} '),h2);
+katex.render(algebra.toTex(' \\underline{\\underline \\frac {6} {7}} '),i2);
+}
+//-------------------
+
+
+
+if(n==21){window.location.reload();}
+
+}
+
+
+//katex.render(algebra.toTex('\\frac 3 5 '),t1);
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

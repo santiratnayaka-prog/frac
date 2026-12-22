@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+ 
+
+   
+    
+   
+  
+ 
+  </script>
+<h2>පරායත්ත සිද්ධි - සම්භාවිතා සොයමු.</h2>
+<p style='font-size:18px' id='box'>
+&nbsp; &nbsp; මල්ලක රතු බෝල 3ක්ද, නිල් බෝල 2ක්ද ඇත. අහඹු ලෙස බෝලයක් ගෙන පාට බලා  දෙවන වරටද  බෝලයක් ගනී.
+</p>
+
+
+
+<script>
+
+
+//---------------
+
+
+
+</script>
+
+<span id='tt1' style='font-size:14px' >&nbsp;</span>
+<table>
+<tr><td>
+<svg width='200px' height='230px'>
+<text x=0 y=12> දෙවන ගැනීම</text>
+<line x1=20 y1=20 x2=20 y2=180 stroke='black' />
+<line x1=20 y1=180 x2=200 y2=180 stroke='black' />
+<text x=100 y=220>පළමු ගැනීම</text>
+
+<line x1=50 y1=20 x2=50 y2=180 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=180 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=180 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=180 stroke='#bbb' />
+<line x1=170 y1=20 x2=170 y2=180 stroke='#bbb' />
+
+<line x1=20 y1=150 x2=200 y2=150 stroke='#bbb' />
+<line x1=20 y1=120 x2=200 y2=120 stroke='#bbb' />
+<line x1=20 y1=90 x2=200 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=200 y2=60 stroke='#bbb' />
+<line x1=20 y1=30 x2=200 y2=30 stroke='#bbb' />
+<text x=45 y=200>R&#8321;</text>
+<text x=75 y=200>R&#8322;</text>
+<text x=105 y=200>R&#8323;</text>
+<text x=135 y=200>B&#8321;</text>
+<text x=165 y=200>B&#8322;</text>
+
+
+<text x=0 y=150>R&#8321;</text>
+<text x=0 y=120>R&#8322;</text>
+<text x=0 y=90>R&#8323;</text>
+<text x=0 y=60>B&#8321;</text>
+<text x=0 y=30>B&#8322;</text>
+
+
+
+<text x=43 y=127 style='font-size:24px;' id='tx2'>&times;</text>
+<text x=43 y=97 style='font-size:24px;' id='tx3'>&times;</text>
+<text x=43 y=67 style='font-size:24px;' id='tx4'>
+&times;</text>
+<text x=43 y=37 style='font-size:24px;' id='tx5'>
+&times;</text>
+
+<text x=73 y=157 style='font-size:24px;' id='tx6'>&times;</text>
+
+<text x=73 y=97 style='font-size:24px;' id='tx8'>&times;</text>
+<text x=73 y=67 style='font-size:24px;' id='tx9'>
+&times;</text>
+<text x=73 y=37 style='font-size:24px;' id='tx10'>
+&times;</text>
+
+
+<text x=103 y=157 style='font-size:24px;' id='tx11'>&times;</text>
+<text x=103 y=127 style='font-size:24px;' id='tx12'>&times;</text>
+
+<text x=103 y=67 style='font-size:24px;' id='tx14'>
+&times;</text>
+<text x=103 y=37 style='font-size:24px;' id='tx15'>
+&times;</text>
+
+<text x=133 y=157 style='font-size:24px;' id='tx16'>&times;</text>
+<text x=133 y=127 style='font-size:24px;' id='tx17'>&times;</text>
+<text x=133 y=97 style='font-size:24px;' id='tx18'>&times;</text>
+
+<text x=133 y=37 style='font-size:24px;' id='tx20'>
+&times;</text>
+
+<text x=163 y=157 style='font-size:24px;' id='tx21'>&times;</text>
+<text x=163 y=127 style='font-size:24px;' id='tx22'>&times;</text>
+<text x=163 y=97 style='font-size:24px;' id='tx23'>&times;</text>
+<text x=163 y=67 style='font-size:24px;' id='tx24'>
+&times;</text>
+
+
+<path d="M40,80 120,80 120,160 40,160 40,80" fill='none' stroke='red' id='pb1' style='display:none'/>
+<path d="M130,20 180,20 180,70 130,70 130,20" fill='none' stroke='red' id='pb2' style='display:none'/>
+
+<path d="M40,70 120,70 120,20 180,20 180,80 130,80 130,160 40,160 40,70" fill='none' stroke='red' id='pb3' style='display:none'/>
+
+<path d="M170,10 190,30 50,170 30,150 170,10" fill='none' stroke='red' id='pb4' style='display:none'/>
+
+<path d="M40,80 130,80 130,160 180,160 180,70 130,70 130,20 40,20 40,80" fill='none' stroke='red' id='pb5' style='display:none'/>
+<path d="M40,70 120,70   120,20 40,20 40,70" fill='none' stroke='red' id='pb6' style='display:none'/>
+
+<path d="M40,70 130,70 130,160 180,160 180,20   40,20 40,70" fill='none' stroke='red' id='pb7' style='display:none'/>
+
+<script>
+
+</script>
+</svg>
+</td><th>බෝලය යළි නොදමන නිසා  පළමු ගැනීම දෙවන ගැනීමට බලපායි.  එකම බෝලය යළි නොලැබේ. මේ සිද්ධි පරායත්ත සිද්ධි ලෙස හැඳින් වේ.</th></tr></table>
+
+<button onclick='test()' id='btn'>ගැටළු අංක 1</button>
+<table id='box1' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>1).</td><td colspan=3>රතු බෝල දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>A</i>)</td><td> = </td><td>6</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>A</i>)</td><td> = </td><td id='t1'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t2'></td>
+</tr>
+
+</table>
+<table id='box2' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>2).</td><td colspan=3>නිල් බෝල දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>B</i>)</td><td> = </td><td>2</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>B</i>)</td><td> = </td><td id='t3'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t4'></td>
+</tr>
+
+</table>
+<table id='box3' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>3).</td><td colspan=3>එකම පාට  බෝල දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>C</i>)</td><td> = </td><td>8</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>C</i>)</td><td> = </td><td id='t5'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t6'></td>
+</tr>
+
+</table>
+
+<table id='box4' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>4).</td><td colspan=3>එකම එකම බෝලය දෙවරම ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>D</i>)</td><td> = </td><td>0</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>D</i>)</td><td> = </td><td id='t7'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t8'></td>
+</tr>
+
+</table>
+
+
+<table id='box5' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>5).</td><td colspan=3>වෙනස් පාට බෝල දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>E</i>)</td><td> = </td><td>12</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>E</i>)</td><td> = </td><td id='t9'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t10'></td>
+</tr>
+
+</table>
+
+<table id='box6' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>6).</td><td colspan=3>පළමුව රතු හා දෙවනුව නිල් බෝල  ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>F</i>)</td><td> = </td><td>6</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>F</i>)</td><td> = </td><td id='t11'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t12'></td>
+</tr>
+
+</table>
+<table id='box7' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>7).</td><td colspan=3>යටත් පිරිසෙයින් නිල් බෝලයක්වත්  ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>S</i>)</td><td> = </td><td>20</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>G</i>)</td><td> = </td><td>14</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>G</i>)</td><td> = </td><td id='t13'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t14'></td>
+</tr>
+
+</table>
+<script>
+var n=0;
+function test(){
+n++;
+if(n==1){
+btn.innerHTML="ගැටළු අංක 2";
+box.style.display='none';
+box1.style.display='block';
+pb1.style.display='block';
+}
+if(n==2){
+btn.innerHTML="ගැටළු අංක 3";
+box.style.display='none';
+box1.style.display='none';
+box2.style.display='block';
+pb1.style.display='none';
+pb2.style.display='block';
+}
+if(n==3){
+btn.innerHTML="ගැටළු අංක 4";
+box.style.display='none';
+box2.style.display='none';
+box3.style.display='block';
+pb2.style.display='none';
+pb3.style.display='block';
+}
+if(n==4){
+btn.innerHTML="ගැටළු අංක 5";
+box.style.display='none';
+box3.style.display='none';
+box4.style.display='block';
+pb3.style.display='none';
+pb4.style.display='block';
+}
+if(n==5){
+btn.innerHTML="ගැටළු අංක  6";
+box.style.display='none';
+box4.style.display='none';
+box5.style.display='block';
+pb4.style.display='none';
+pb5.style.display='block';
+}
+if(n==6){
+btn.innerHTML="ගැටළු අංක 7";
+box.style.display='none';
+box5.style.display='none';
+box6.style.display='block';
+pb5.style.display='none';
+pb6.style.display='block';
+}
+if(n==7){
+btn.innerHTML="නැවතත්";
+box.style.display='none';
+box6.style.display='none';
+box7.style.display='block';
+pb6.style.display='none';
+pb7.style.display='block';
+}
+
+
+if(n==8){ window.location.reload(); }
+}
+
+
+
+
+katex.render(algebra.toTex('  \\frac {n(A)}{n(S)} '),t1);
+katex.render(algebra.toTex('  \\frac {6}{20} = \\underline \\frac {3}{10}'),t2);
+katex.render(algebra.toTex('  \\frac {n(B)}{n(S)} '),t3);
+katex.render(algebra.toTex('  \\frac {2}{20}= \\underline \\frac {1}{10}'),t4);
+
+katex.render(algebra.toTex('  \\frac {n(C)}{n(S)} '),t5);
+katex.render(algebra.toTex('  \\frac {8}{20}= \\underline \\frac {2}{5}='),t6);
+
+katex.render(algebra.toTex('  \\frac {n(D)}{n(S)} '),t7);
+katex.render(algebra.toTex('  \\frac {0}{20} = \\underline 0 '),t8);
+
+katex.render(algebra.toTex('  \\frac {n(E)}{n(S)} '),t9);
+katex.render(algebra.toTex('  \\frac {12}{20}= \\underline \\frac {3}{5}'),t10);
+katex.render(algebra.toTex('  \\frac {n(F)}{n(S)} '),t11);
+katex.render(algebra.toTex('  \\frac {6}{20} =\\underline \\frac {3}{10}'),t12);
+
+katex.render(algebra.toTex('  \\frac {n(G)}{n(S)} '),t13);
+katex.render(algebra.toTex('  \\frac {14}{20}=\\underline \\frac {7}{10} '),t14);
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+  
+var num=1;
+
+
+var p=0.1; var q=0.1;
+var r=0.1; var s=0.1; 
+var v=0.1; var u=0.1;
+ function tim1(){
+ var t=setTimeout('tim1()',100);
+ p=p+0.1;
+ img1.style.transform="scale("+p+")";
+ if(p>0.9){
+  p=0.1;clearTimeout(t);
+ txt.innerHTML=" අගය  -  " + num +" :  විය හැකියාව = ";
+katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ } 
+ function tim2(){
+ var t=setTimeout('tim2()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num+" :  විය හැකියාව = ";
+  katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim3(){
+ var t=setTimeout('tim3()',100);
+ r=r+0.1;
+ img3.style.transform="scale("+r+")";
+ if(r>0.9){r=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num+" :  විය හැකියාව = ";
+  katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ 
+ function tim4(){
+ var t=setTimeout('tim4()',100);
+ s=s+0.1;
+ img4.style.transform="scale("+s+")";
+ if(s>0.9){s=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num+" :  විය හැකියාව = ";
+  katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim5(){
+ var t=setTimeout('tim5()',100);
+ u=u+0.1;
+ img5.style.transform="scale("+u+")";
+ if(u>0.9){u=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num+" :  විය හැකියාව = ";
+  katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim6(){
+ var t=setTimeout('tim6()',100);
+ v=v+0.1;
+ img6.style.transform="scale("+v+")";
+ if(v>0.9){v=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num+" :  විය හැකියාව = ";
+  katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ //---------------------
+ 
+   function daduwa(){
+   txt.innerHTML='';t1.innerHTML='';
+   num= 1+ Math.floor(Math.random()*6) 
+
+if(num==1){
+img1.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim1();
+ 
+  }
+if(num==2){
+img2.style.display='block';
+img1.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim2();
+ 
+  }
+ if(num==3){
+img3.style.display='block';
+img2.style.display='none';
+img1.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim3();
+ 
+  } 
+ if(num==4){
+img4.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img1.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim4();
+ 
+  } 
+ if(num==5){
+img5.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img1.style.display='none';
+img6.style.display='none';
+
+tim5();
+ 
+  } 
+ if(num==6){
+img6.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img1.style.display='none';
+
+tim6();
+ 
+  } 
+  }
+  </script>
+<h2>පරීක්ෂණ හා ප්‍රතිඵල.</h2>
+
+<table height='200px' width='250x'>
+<tr><th><center>
+<img id="img1" src="../images/dadu1.png" width="100px"  />
+<img id="img2" src="../images/dadu2.png" width="100px"  style='display:none' />
+<img id="img3" src="../images/dadu3.png" width="100px"  style='display:none' />
+<img id="img4" src="../images/dadu4.png" width="100px"  style='display:none' />
+<img id="img5" src="../images/dadu5.png" width="100px"  style='display:none' />
+<img id="img6" src="../images/dadu6.png" width="100px"  style='display:none' /></center>
+</th></tr>
+<tr><th><span id='txt'></span><span id='t1' style=></span></th></tr>
+<tr><th><button onclick='daduwa()'>උඩ දමන්න</button>
+</th></tr></table>
+<div>
+ගලක්  උඩ දැමූ විට බිම වැටේ......  මෙම පරීක්ෂණයේ ප්‍රතිඵලය ස්ථිරය. සිදු වන්නකි. පරීක්ෂණයට පෙර කිව හැක.<br><br>
+බස්නාහිරින් ඉර පායයි........ මෙම පරීක්ෂණයේ  ද ප්‍රතිඵලය ස්ථිරය.  සිදු නොවන්නකි. පරීක්ෂණයට පෙර කිව හැක.<br><br>
+දාදු කැටය උඩ දැමීමේදී අගය 4 වැටීම......... මෙම පරීක්ෂණයේ ප්‍රතිඵලය  පරීක්ෂණයට  පෙර  ස්ථිරව කිව නොහැක. එය අහඹු සිදුවීමකි.  එම  සිදුවීමේ විය හැකියාව   <span id='t2'></span>  වේ.
+</div>
+<script>
+katex.render(algebra.toTex('\\frac 1 6 '),t2);
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

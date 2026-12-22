@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:20px;font-size:16px;border:solid thin gray;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:5px;border-radius:10px;text-align:justify}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස.  </h2>
+
+<p >හිස්තැන් පුරවන්න.</p>
+<span style='color:red' id='mar'></span>
+<span style='color:red' id='mark'></span>
+<div id='box1' >
+1).  සසම්භාවී පරීක්ෂණයක <i>A</i>  හා  <i>B</i> සිද්ධි දෙකකි.<br>&nbsp; &nbsp; &nbsp;<i>p</i>(<i>A</i>) =  <span id='t1' ></span> &nbsp; &nbsp; <i>p</i>(<i>B</i>) = <span id='t2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>A</i> &cap; <i>B</i> ) = <span id='t3' ></span> මේවා සොයන්න.
+<table style='font-size:18px' border=0 width='360px'>
+<tr>
+<td rowspan=2>i. </td>
+<td rowspan=2><i>p</i>(<i>A</i> &cup; <i>B</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='au1' /></td>
+<td rowspan=2 id='acw1' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='ad1' /></td></tr>
+
+<tr>
+<td rowspan=2>ii. </td>
+<td rowspan=2><i>p</i>(<i>A</i>&prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='au2' /></td>
+<td rowspan=2 id='acw2' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='ad2' /></td></tr>
+
+<tr>
+<td rowspan=2>iii. </td>
+<td rowspan=2><i>p</i>(<i>B</i>&prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='au3' /></td>
+<td rowspan=2 id='acw3' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='ad3' /></td></tr>
+
+<tr>
+<td rowspan=2>iv. </td>
+<td rowspan=2><i>p</i>[(<i>A</i> &cap; <i>B</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='au4' /></td>
+<td rowspan=2 id='acw4' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='ad4' /></td></tr>
+
+<tr>
+<td rowspan=2>v. </td>
+<td rowspan=2><i>p</i>[(<i>A</i> &cup; <i>B</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='au5' /></td>
+<td rowspan=2 id='acw5' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='ad5' /></td></tr>
+</table>
+
+<button onclick='check1()' id='btcheck1'>හරි වැරදි</button>
+</div>
+ <div id='box2'  style='display:none'>
+2).  1 සිට 5 තෙක් අංක යෙදූ එක සමාන කාඩ් පත් 5ක් මල්ලක ඇත. අහඹු ලෙස කාඩ් පතක් ගනී .  ඉරට්ට සංඛ්‍යාවක් ලැබීමේ සිද්ධිය  <i>C</i> ලෙසද   {2,3,5} අංකයක් ලැබීමේ  සිද්ධිය <i>D</i> ලෙසද දැක් වූ විට මේවා සොයන්න.
+<table style='font-size:18px' border=0 width='360px'>
+<tr>
+<td rowspan=2>i. </td>
+<td rowspan=2><i>p</i>(<i>C</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='bu1' /></td>
+<td rowspan=2 id='bcw1' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='bd1' /></td></tr>
+
+<tr>
+<td rowspan=2>ii. </td>
+<td rowspan=2><i>p</i>(<i>C</i> &cap; <i>D</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='bu2' /></td>
+<td rowspan=2 id='bcw2' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='bd2' /></td></tr>
+
+<tr>
+<td rowspan=2>iii. </td>
+<td rowspan=2><i>p</i>(<i>C</i> &cup; <i>D</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='bu3' /></td>
+<td rowspan=2 id='bcw3' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='bd3' /></td></tr>
+
+<tr>
+<td rowspan=2>iv. </td>
+<td rowspan=2><i>p</i>(<i>C</i> &prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='bu4' /></td>
+<td rowspan=2 id='bcw4' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='bd4' /></td></tr>
+
+<tr>
+<td rowspan=2>v. </td>
+<td rowspan=2><i>p</i>[(<i>C</i> &cup; <i>D</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='bu5' /></td>
+<td rowspan=2 id='bcw5' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='bd5' /></td></tr>
+</table>
+
+<button onclick='check2()' id='btcheck2'>හරි වැරදි</button>
+</div>
+ <div id='box3'  style='display:none'>
+3) .  සසම්භාවී පරීක්ෂණයක <i>A</i>  හා  <i>B</i> සිද්ධි දෙකකි.<br>&nbsp; &nbsp; &nbsp;<i>p</i>(<i>A</i>) =  <span id='tt1' ></span> &nbsp; &nbsp; <i>p</i>(<i>B</i>) = <span id='tt2' ></span> &nbsp; &nbsp;  <i>p</i>(<i>A</i> &cup; <i>B</i> ) = <span id='tt3' ></span> මේවා සොයන්න.
+<table style='font-size:18px' border=0 width='360px'>
+<tr>
+<td rowspan=2>i. </td>
+<td rowspan=2><i>p</i>(<i>A</i> &cap; <i>B</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='cu1' /></td>
+<td rowspan=2 id='ccw1' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='cd1' /></td></tr>
+
+<tr>
+<td rowspan=2>ii. </td>
+<td rowspan=2><i>p</i>[(<i>A</i> &cap; <i>B</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='cu2' /></td>
+<td rowspan=2 id='ccw2' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='cd2' /></td></tr>
+
+<tr>
+<td rowspan=2>iii. </td>
+<td rowspan=2><i>p</i>[(<i>A</i> &cup; <i>B</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='cu3' /></td>
+<td rowspan=2 id='ccw3' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='cd3' /></td></tr>
+
+<tr>
+<td rowspan=2>iv. </td>
+<td rowspan=2><i>p</i>(<i>A</i>&prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='cu4' /></td>
+<td rowspan=2 id='ccw4' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='cd4' /></td></tr>
+
+<tr>
+<td rowspan=2>v. </td>
+<td rowspan=2><i>p</i>(<i>B</i>&prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='cu5' /></td>
+<td rowspan=2 id='ccw5' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='cd5' /></td></tr>
+</table>
+
+<button onclick='check3()' id='btcheck3'>හරි වැරදි</button>
+</div>
+
+<div id='box4'  style='display:none'>
+4) .  සසම්භාවී පරීක්ෂණයක <i>A</i>  හා  <i>B</i> සිද්ධි දෙකකි.<br>&nbsp; &nbsp; &nbsp;<i>p</i>(<i>A</i>&prime;) =  <span id='ttt1' ></span> &nbsp; &nbsp; <i>p</i>(<i>B</i>) = <span id='ttt2' ></span> &nbsp; &nbsp;  <i>p</i>[(<i>A</i> &cup; <i>B</i>)&prime;] = <span id='ttt3' ></span> මේවා සොයන්න.
+<table style='font-size:18px' border=0 width='360px'>
+<tr>
+<td rowspan=2>i. </td>
+<td rowspan=2><i>p</i>(<i>A</i> &cup; <i>B</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='du1' /></td>
+<td rowspan=2 id='dcw1' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='dd1' /></td></tr>
+
+<tr>
+<td rowspan=2>ii. </td>
+<td rowspan=2><i>p</i>(<i>A</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='du2' /></td>
+<td rowspan=2 id='dcw2' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='dd2' /></td></tr>
+
+<tr>
+<td rowspan=2>iii. </td>
+<td rowspan=2><i>p</i>(<i>A</i> &cap; <i>B</i>)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='du3' /></td>
+<td rowspan=2 id='dcw3' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='dd3' /></td></tr>
+
+<tr>
+<td rowspan=2>iv. </td>
+<td rowspan=2><i>p</i>(<i>B</i>&prime;)</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='du4' /></td>
+<td rowspan=2 id='dcw4' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='dd4' /></td></tr>
+
+<tr>
+<td rowspan=2>v. </td>
+<td rowspan=2><i>p</i>[(<i>A</i> &cap; <i>B</i>)&prime;]</td>
+<td rowspan=2> = </td>
+<td width='25px'><input type='text' id='du5' /></td>
+<td rowspan=2 id='dcw5' style='color:red' >  </td>
+</tr>
+<tr><td style='border-top:solid thin' ><input type='text' id='dd5' /></td></tr>
+</table>
+
+<button onclick='check4()' id='btcheck4'>හරි වැරදි</button>
+</div>
+
+
+
+ <button onclick='nxt()' id='btnxt' style='display:none'>වෙනත්</button>
+ 
+<script>
+katex.render(algebra.toTex('  \\frac {5}{7} '),t1);
+katex.render(algebra.toTex('  \\frac {3}{7} '),t2);
+katex.render(algebra.toTex('  \\frac {2}{7} '),t3);
+
+katex.render(algebra.toTex('  \\frac {3}{5} '),tt1);
+katex.render(algebra.toTex('  \\frac {1}{5} '),tt2);
+katex.render(algebra.toTex('  \\frac {4}{5} '),tt3);
+
+katex.render(algebra.toTex('  \\frac {1}{2} '),ttt1);
+katex.render(algebra.toTex('  \\frac {2}{3} '),ttt2);
+katex.render(algebra.toTex('  \\frac {1}{6} '),ttt3);
+
+
+
+var mm1=0;var mm2=0;var mm3=0;var mm4=0;
+var m=0;
+function check1(){
+btcheck1.style.display='none';
+btnxt.style.display='block';
+if(au1.value==6 && ad1.value==7){acw1.innerHTML='&check;'; m=m+5;}else{acw1.innerHTML='&cross;'}
+if(au2.value==2 && ad2.value==7){acw2.innerHTML='&check;'; m=m+5;}else{acw2.innerHTML='&cross;'}
+if(au3.value==4 && ad3.value==7){acw3.innerHTML='&check;'; m=m+5;}else{acw3.innerHTML='&cross;'}
+if(au4.value==5 && ad4.value==7){acw4.innerHTML='&check;'; m=m+5;}else{acw4.innerHTML='&cross;'}
+if(au5.value==1 && ad5.value==7){acw5.innerHTML='&check;'; m=m+5;}else{acw5.innerHTML='&cross;'}
+mm1=m;
+//mark.innerHTML=(m+"%").fontsize(6);
+}
+
+function check2(){
+btcheck2.style.display='none';
+btnxt.style.display='block';
+if(bu1.value==2 && bd1.value==5){bcw1.innerHTML='&check;'; m=m+5;}else{bcw1.innerHTML='&cross;'}
+if(bu2.value==1 && bd2.value==5){bcw2.innerHTML='&check;'; m=m+5;}else{bcw2.innerHTML='&cross;'}
+if(bu3.value==4 && bd3.value==5){bcw3.innerHTML='&check;'; m=m+5;}else{bcw3.innerHTML='&cross;'}
+if(bu4.value==3 && bd4.value==5){bcw4.innerHTML='&check;'; m=m+5;}else{bcw4.innerHTML='&cross;'}
+if(bu5.value==1 && bd5.value==5){bcw5.innerHTML='&check;'; m=m+5;}else{bcw5.innerHTML='&cross;'}
+mm2=m-mm1;
+//mark.innerHTML=(m+"%").fontsize(6);
+}
+
+function check3(){
+btcheck3.style.display='none';
+btnxt.style.display='block';
+if((cu1.value=='0' && cd1.value==5) || (cu1.value=='0' && cd1.value=='')){ccw1.innerHTML='&check;'; m=m+5;}else{ccw1.innerHTML='&cross;'}
+
+if((cu2.value==5 && cd2.value==5) || (cu2.value==1 && cd2.value==1) || (cu2.value==1 && cd2.value=='')){ccw2.innerHTML='&check;'; m=m+5;}else{ccw2.innerHTML='&cross;'}
+
+
+if(cu3.value==1 && cd3.value==5){ccw3.innerHTML='&check;'; m=m+5;}else{ccw3.innerHTML='&cross;'}
+if(cu4.value==2 && cd4.value==5){ccw4.innerHTML='&check;'; m=m+5;}else{ccw4.innerHTML='&cross;'}
+if(cu5.value==4 && cd5.value==5){ccw5.innerHTML='&check;'; m=m+5;}else{ccw5.innerHTML='&cross;'}
+mm3=m-(mm1+mm2);
+//mark.innerHTML=(m+"%").fontsize(6);
+}
+
+
+function check4(){
+btcheck4.style.display='none';
+btnxt.style.display='block';
+if(du1.value==5 && dd1.value==6){dcw1.innerHTML='&check;'; m=m+5;}else{dcw1.innerHTML='&cross;'}
+if(du2.value==1 && dd2.value==2){dcw2.innerHTML='&check;'; m=m+5;}else{dcw2.innerHTML='&cross;'}
+if((du3.value==2 && dd3.value==6) || (du3.value==1 && dd3.value==3)){dcw3.innerHTML='&check;'; m=m+5;}else{dcw3.innerHTML='&cross;'}
+
+if((du4.value==1 && dd4.value==3) || (du4.value==2 && dd4.value==6)){dcw4.innerHTML='&check;'; m=m+5;}else{dcw4.innerHTML='&cross;'}
+
+if((du5.value==2 && dd5.value==3) || (du5.value==4 && dd5.value==6)){dcw5.innerHTML='&check;'; m=m+5;}else{dcw5.innerHTML='&cross;'}
+mm4=m-(mm1+mm2+mm3);
+mar.innerHTML=mm1+' + '+mm2+' + '+mm3+' + '+mm4 +' = ' ;
+mark.innerHTML=(m+"%").fontsize(6);
+}
+
+var n=0;
+
+function nxt(){
+n++;
+if(n==1){box1.style.display='none'; box2.style.display='block';
+btnxt.style.display='none'; 
+}
+if(n==2){box2.style.display='none'; box3.style.display='block';
+btnxt.style.display='none'; 
+}
+if(n==3){box3.style.display='none'; box4.style.display='block';
+btnxt.style.display='none'; 
+btnxt.innerHTML="නැවතත්";
+}
+if(n==4){ window.location.reload();
+}
+}
+
+
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

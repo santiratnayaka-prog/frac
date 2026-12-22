@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+	text{font-size:18px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  
+ 
+  </script>
+<h2>රුක් සටහන්.</h2>
+<p style='font-size:18px'>
+එක්තරා සිසුවෙක් ගණිතයෙන්  සමත්වීමේ හැකියාව  80% ද විද්‍යාවෙන් සමත්වීමේ හැකියාව  60% ද  ලෙස අනුමාණ කර ඇත. 80%= <span id='t1'></span>, 60% = <span id='t2'></span> ලෙස ගනිමු. 
+</p>
+
+
+
+<table width='370px'>
+<tr><td style='vertical-align:top'>
+<svg width='200px' height='200px'>
+<g id='g1' style='display:none'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>ස </text>
+<text x=103 y=126>අ</text>
+<text x=57 y=57>&frac45;</text>
+<text x=57 y=122>&frac15;</text>
+<text x=20 y=10 style='font-size:14px'>ගණිතය</text>
+
+</g>
+<g id='g2' style='display:none'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=178 y=25>ස </text>
+<text x=180 y=125>ස </text>
+<text x=180 y=73>අ </text>
+<text x=180 y=175>අ</text>
+<text x=130 y=30>&frac35;</text>
+<text x=130 y=75>&frac25;</text>
+<text x=130 y=125>&frac35;</text>
+<text x=130 y=170>&frac25;</text>
+<text x=120 y=10 style='font-size:14px'>විද්‍යාව</text>
+</g>
+</svg>
+</td>
+<td id='samp' style='vertical-align:top;display:none' bgcolor='#efe'>
+<table border=0 height=''>
+<tr><td >ස , ස </td><td id='sa1'></td><td>=</td><td id='s1'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >ස , අ </td><td id='sa2'></td><td>=</td><td id='s2'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >අ , ස </td><td id='sa3'></td><td>=</td><td id='s3'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >අ , අ </td><td id='sa4'></td><td>=</td><td id='s4'></td></tr>
+
+</table>
+</td></tr></table>
+<script>
+katex.render(algebra.toTex(' \\frac {4}{5} '),t1);
+katex.render(algebra.toTex(' \\frac {3}{5} '),t2);
+katex.render(algebra.toTex('\\frac {4}{5}\\times\\frac {3}{5}'),sa1);
+katex.render(algebra.toTex('\\frac {12}{25} '),s1);
+katex.render(algebra.toTex('\\frac {4}{5}\\times\\frac {2}{5} '),sa2);
+
+katex.render(algebra.toTex('\\frac {8}{25} '),s2);
+katex.render(algebra.toTex('\\frac {1}{5}\\times\\frac {3}{5}'),sa3);
+
+katex.render(algebra.toTex('\\frac {3}{25} '),s3);
+katex.render(algebra.toTex('\\frac {1}{5}\\times\\frac {2}{5}'),sa4);
+katex.render(algebra.toTex('\\frac {2}{25} '),s4);
+
+
+
+
+</script>
+<table id='tab1' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>1).</td><td colspan=3> විෂයන් දෙකෙන්ම සමත්වීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ස,  ස) </td><td> = </td><td id='ans1'></td>
+</tr>
+
+</table>
+<table id='tab2' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>2).</td><td colspan=3>දෙකෙන්ම අසමත්වීමේ  සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(අ, අ)</td><td> = </td><td id='ans21'></td>
+</tr>
+
+</table>
+
+<table id='tab3' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>3).</td><td colspan=3>ගණිතය සමත් වී විද්‍යාව අසමත්වීමේ  සම්භාවිතාව සොයන්න.   </td></tr>
+
+<tr>
+<td></td>
+<td>(ස, අ)</td><td> = </td><td id='ans31'></td>
+</tr>
+
+</table>
+<table id='tab4' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>4).</td><td colspan=3>එක් විෂයක් පමණක් සමත්වීමේ   සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ස, අ), (අ, ස) </td><td> = </td><td id='ans41'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans42'></td>
+</tr>
+</table>
+
+<table id='tab5' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>5).</td><td colspan=3>යටත්පිරිසෙයින් එක් විෂයක් හෝ සමත්වීමේ   සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ස, ස),(ස, අ),(අ, ස) </td><td> = </td><td id='ans51'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans52'></td>
+</tr>
+
+</table>
+
+
+
+<button onclick='sam()' id='btn'>පළමු දැමීම</button>
+<script>
+katex.render(algebra.toTex(' \\frac {12}{25} '),ans1);
+katex.render(algebra.toTex('  \\frac {2}{25} '),ans21);
+
+katex.render(algebra.toTex('  \\frac {8}{25} '),ans31);
+
+
+katex.render(algebra.toTex('  \\frac {8}{25} +\\frac {3}{25}'),ans41);
+katex.render(algebra.toTex(' \\frac {11}{25} '),ans42);
+katex.render(algebra.toTex('  \\frac {12}{25} +\\frac {8}{25}+\\frac {3}{25}'),ans51);
+katex.render(algebra.toTex(' \\frac {23}{25} '),ans52);
+</script>
+
+
+<script>
+ var n=0;
+ function sam(){
+ n++;
+ if(n==1){
+ g1.style.display='block';
+ btn.innerHTML="දෙවන දැමීම";
+ }
+ if(n==2){
+ g2.style.display='block';
+  btn.innerHTML="නියැදි අවකාශය";
+  }
+ if(n==3){
+  samp.style.display='block';
+  btn.innerHTML="ගැටළු අංක 1";
+  }
+  if(n==4){
+  tab1.style.display='block';
+  btn.innerHTML="ගැටළු අංක 2";
+  }
+  if(n==5){
+ tab1.style.display='none';
+ tab2.style.display='block';
+ btn.innerHTML="ගැටළු අංක 3";
+  }
+   if(n==6){
+ tab2.style.display='none';
+ tab3.style.display='block';
+ btn.innerHTML="ගැටළු අංක 4";
+  }
+   if(n==7){
+ tab3.style.display='none';
+ tab4.style.display='block';
+ btn.innerHTML="ගැටළු අංක 5";
+  }
+ if(n==8){
+ tab4.style.display='none';
+ tab5.style.display='block';
+ btn.innerHTML="නැවතත්";
+  } 
+  if(n==9){window.location.reload(); }
+ }
+
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

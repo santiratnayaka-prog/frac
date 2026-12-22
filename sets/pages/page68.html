@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+  
+var num=1;
+
+
+var p=0.1; var q=0.1;
+
+ function tim1(){
+ var t=setTimeout('tim1()',100);
+ p=p+0.1;
+ img1.style.transform="scale("+p+")";
+ imgg1.style.transform="scale("+p+")";
+ if(p>0.9){
+  p=0.1;clearTimeout(t);
+ txt1.innerHTML=" අගය - T<sub>1</sub> " ;
+ txt2.innerHTML=" අගය  - T<sub>2</sub>" ;
+t1.innerHTML="{(T<sub>1</sub>,T<sub>2</sub>),    ";
+tx1.style.display='block';
+ }
+ } 
+ function tim2(){
+ var t=setTimeout('tim2()',100);
+ q=q+0.1;
+ img1.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" අගය - T<sub>1</sub>";
+   txt2.innerHTML=" සිරස - H<sub>2</sub>";
+  t1.innerHTML+="(T<sub>1</sub>,H<sub>2</sub>),    "; 
+   tx2.style.display='block';
+ }
+ }  
+ function tim3(){
+ var t=setTimeout('tim3()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" සිරස - H<sub>1</sub>";
+   txt2.innerHTML=" අගය - T<sub>2</sub>";
+  t1.innerHTML+="(H<sub>1</sub>,T<sub>2</sub>),    "; 
+  tx3.style.display='block';
+ }
+ }  
+ 
+ function tim4(){
+ var t=setTimeout('tim4()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" සිරස - H<sub>1</sub>";
+   txt2.innerHTML=" සිරස - H<sub>2</sub>";
+ t1.innerHTML+="(H<sub>1</sub>,H<sub>2</sub>)}    "; 
+ tx4.style.display='block';
+   btn.innerHTML="නැවතත්";
+ }
+ }  
+ //---------------------
+ var num=0;
+   function kasiya(){
+   txt1.innerHTML='';txt2.innerHTML='';
+   //num= Math.floor(Math.random()*2) 
+num++;
+if(num==1){
+img1.style.display='block';
+imgg1.style.display='block';
+img2.style.display='none';
+imgg2.style.display='none';
+tim1();
+  }
+if(num==2){
+img1.style.display='block';
+imgg2.style.display='block';
+img2.style.display='none';
+imgg1.style.display='none';
+tim2();
+   }
+ if(num==3){
+img2.style.display='block';
+imgg1.style.display='block';
+img1.style.display='none';
+imgg2.style.display='none';
+tim3();
+   }
+   if(num==4){
+img2.style.display='block';
+imgg2.style.display='block';
+img1.style.display='none';
+imgg1.style.display='none';
+tim4();
+
+   }
+     if(num==5){ window.location.reload(); }
+   
+  }
+ 
+  </script>
+<h2>නියැදි අවකාශය කොටු දැලක.... </h2>
+<p>
+කාසි දෙකක් එකවර උඩ දැමීම
+</p>
+<table height='140px' width='350px' border=0>
+<tr><th>පළමු කාසිය </th><th>දෙවන කාසිය</th></tr>
+<tr><th><center>
+<img id="img1" src="../images/rupee1.png" width="50px"  />
+<img id="img2" src="../images/rupee2.png" width="50px"  style='display:none' />
+</center>
+</th><th><center>
+<img id="imgg1" src="../images/rupee1.png" width="50px"  />
+<img id="imgg2" src="../images/rupee2.png" width="50px"  style='display:none' />
+</center>
+</th></tr>
+<tr><th>&nbsp;<span id='txt1'>&nbsp;</span></th><th><span id='txt2'>&nbsp;</span></th></tr>
+<tr><th colspan=2><button onclick='kasiya()' id='btn'>උඩ දමන්න</button>
+</th></tr></table>
+<p>විය හැකියා සියල්ල ලියමු. (නියැදි අවකාශය)</p>
+<p id='t1' style='font-size:16px' >&nbsp;</p>
+<p>නියැදි අවකාශය කාටිසීය තලයක දක්වමු.</p>
+<svg width='230px' height='140px'>
+<text x=8 y=12>දෙවන කාසිය</text>
+<line x1=20 y1=20 x2=20 y2=120 stroke='black' />
+<line x1=20 y1=120 x2=120 y2=120 stroke='black' />
+<text x=130 y=120>පළමු කාසිය</text>
+
+<line x1=50 y1=20 x2=50 y2=120 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=120 stroke='#bbb' />
+<line x1=20 y1=90 x2=120 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=120 y2=60 stroke='#bbb' />
+
+<text x=40 y=140>T&#8321;</text>
+<text x=70 y=140>H&#8321;</text>
+<text x=0 y=95>T&#8322;</text>
+<text x=0 y=60>H&#8322;</text>
+<text x=43 y=97 style='font-size:24px;display:none' id='tx1'>&times;</text>
+<text x=43 y=67 style='font-size:24px;display:none' id='tx2'>&times;</text>
+<text x=73 y=97 style='font-size:24px;display:none' id='tx3'>&times;</text>
+<text x=73 y=67 style='font-size:24px;display:none' id='tx4'>&times;</text>
+
+<script>
+
+</script>
+</svg>
+<script>
+ 
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

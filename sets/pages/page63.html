@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:250px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >අන්‍යෝන්‍ය‍ වශයෙන් බහිෂ්කාර සිද්ධි.  </h2>
+<p>1 - 6 දක්වා අංක යෙදූ  දාදු කැටයක් උඩ දැමීම.</p>
+<table style='font-size:18px' cellspacing=0 cellpadding=3> 
+<tr id='row1'><td id='t1' width='80px'></td><td id='t2'></td></tr>
+<tr id='row2'><td id='tx1'></td><td id='tx2' ></td></tr>
+<tr id='row3'><td id='t3'></td><td id='t4'></td></tr>
+<tr id='row4'><td id='tx3'></td><td id='tx4' ></td></tr>
+
+<tr id='row5'><td id='t5'></td><td id='t6'></td></tr>
+
+<tr id='row6'><td id='t7'></td><td id='t8'></td></tr>
+
+
+
+<tr id='row7'><td id='t9'></td><td id='t10'></td></tr>
+<tr id='row8'><td id='t11' style='color:blue'></td><td id='t12' style='color:blue'></td></tr>
+<tr id='row9'><td id='tx5'></td><td id='tx6' ></td></tr>
+<tr id='row10'><td id='t13'></td><td id='t14'></td></tr>
+<tr id='row11'><td id='t15'></td><td id='t16'></td></tr>
+<tr id='row12'><td id='t17'></td><td id='t18'></td></tr>
+<tr><td id='t20' style='color:blue' colspan=2></td></tr>
+
+</table>
+<button onclick='prob1(this)' >නියැදි අවකාශය</button> 
+
+<script>
+
+
+
+
+var nn=0;
+function prob1(me){
+nn++;
+if(nn==1){
+
+ 
+me.innerHTML="ඉරට්ටේ සංඛ්‍යාවක් ලැබීම";
+t1.innerHTML="<i>S</i>";
+t2.innerHTML=" = {1, 2, 3, 4, 5, 6} &nbsp; &nbsp; <i>n</i>(<i>S</i>)  = 6";
+row1.bgColor='#ddd';
+}
+if(nn==2){
+me.innerHTML="ඔත්තේ සංඛ්‍යාවක් ලැබීම";
+tx1.innerHTML="<i>A</i> ";
+tx2.innerHTML=" = {ඉරට්ටේ සංඛ්‍යාවක් ලැබීම}";
+t3.innerHTML="<i>A</i>  ";
+t4.innerHTML="= {2, 4, 6}&nbsp; &nbsp; <i>n</i>(<i>A</i>) = 3";
+row1.bgColor='#fff';
+row2.bgColor='#ddd';
+row3.bgColor='#ddd';
+}
+
+if(nn==3){
+me.innerHTML="කුලක ඡේදනය";
+tx3.innerHTML="<i>B</i> ";
+tx4.innerHTML=" = {ඔත්තේ සංඛ්‍යාවක් ලැබීම}";
+t5.innerHTML="<i>B</i>";
+t6.innerHTML=" = {1, 3, 5} &nbsp; &nbsp; <i>n</i>(<i>B</i>) = 3";
+row2.bgColor='#fff';
+row3.bgColor='#fff';
+row4.bgColor='#ddd';
+row5.bgColor='#ddd';
+}
+if(nn==4){
+me.innerHTML="කුලක මේලය";
+
+t7.innerHTML="<i>A</i> &cap; <i>B</i>";
+t8.innerHTML=" = &Oslash; &nbsp; &nbsp; <i>n</i>(<i>A</i>  &cap; <i>B</i>) = 0";
+row4.bgColor='#fff';
+row5.bgColor='#fff';
+row6.bgColor='#ddd';
+}
+if(nn==5){
+me.innerHTML="ඡේදනය හා මේලය අතර සම්බන්ධය";
+
+t9.innerHTML="<i>A</i> &cup; <i>B</i>";
+t10.innerHTML=" = {1, 2, 3, 4, 5, 6}&nbsp; &nbsp;<i>n</i>(<i>A</i> &cup; <i>B</i>) = 6 ";
+row6.bgColor='#fff';
+row7.bgColor='#ddd';
+}
+if(nn==6){
+me.innerHTML="සම්භාවිතාව";
+
+t11.innerHTML="<i>n</i>(<i>A</i> &cup; <i>B</i>)";
+t12.innerHTML=" = <i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>) - <i>n</i>(<i>A</i> &cap; <i>B</i>)";
+row7.bgColor='#fff';
+row8.bgColor='#ddd';
+}
+if(nn==7){
+me.innerHTML="සත්‍යාපනය";
+
+tx6.innerHTML="සියළු පද <i>n</i>(<i>S</i>)වලින් බෙදීම ";
+katex.render(algebra.toTex('\\frac {n(A\\cup B)} {n(S)} '),t13);
+katex.render(algebra.toTex('= \\frac {n(A)} {n(S)} + \\frac {n(B)} {n(S)} - \\frac {n(A\\cap B)} {n(S)} '),t14);
+row8.bgColor='#fff';
+row10.bgColor='#ddd';
+
+}
+if(nn==8){
+me.innerHTML="බහිෂ්කාර සිද්ධි 2ක ඡේදනය හා මේලය අතර සම්බන්ධය ";
+
+tx6.innerHTML="සියළු පද <i>n</i>(<i>S</i>)වලින් බෙදීම ";
+katex.render(algebra.toTex('\\frac {n(A\\cup B)} {n(S)} '),t13);
+katex.render(algebra.toTex('= \\frac {n(A)} {n(S)} + \\frac {n(B)} {n(S)} - \\frac {n(A\\cap B)} {n(S)} '),t14);
+katex.render(algebra.toTex('\\frac {6} {6} '),t15);
+katex.render(algebra.toTex('= \\frac {3} {6} + \\frac {3} {6} - 0 '),t16);
+row10.bgColor='#fff';
+row11.bgColor='#ddd';
+}
+if(nn==9){
+me.innerHTML="නැවතත්";
+katex.render(algebra.toTex('\\small p(A\\cup B) '),t17);
+katex.render(algebra.toTex('\\small = p(A) + p(B)'),t18);
+
+with(t17.style){
+	border='solid thin';
+	background='#ffa';
+	borderRight='';
+}
+with(t18.style){
+	border='solid thin';
+	background='#ffa';
+	borderLeft='';
+}
+t20.innerHTML="<i>A</i> හා <i>B</i> අන්‍යෝන්‍ය‍ වශයෙන් බහිෂ්කාර සිද්ධි නිසා  <i>p</i>(<i>A</i>&cap;<i>B</i>) = 0 වේ.";
+row11.bgColor='#fff';
+}
+if(nn==10){window.location.reload();}
+}
+
+
+//katex.render(algebra.toTex('p(A) = \\frac {n(A)} {n(S)} \\newline'),box6);
+
+
+</script>
+</body></html>
+  
+<script src="../js/kid.js"></script>
+</body></html>

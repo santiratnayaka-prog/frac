@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සසම්භාවී  පරීක්ෂණ.  </h2>
+
+<p >&nbsp; &nbsp; &nbsp;සසම්භාවී  සහ සසම්භාවී නොවන පරීක්ෂණ ගැන සොයා බලමු.</p>
+
+ <button onclick='prob()' >අහඹු නොවන </button>&nbsp;
+&nbsp; &nbsp;<button onclick='prob2()' >සසම්භාවී</button>
+<div id='box' style='display:none'>
+<u>ස්ථිරවම සිදුවන සිදුවීම් </u><br>
+හෙට ඉර පෑයීම <br>
+මෙම පරීක්ෂණය  කළ වාර ගණන - <i>n</i> නම්
+<br>
+ලැබෙන ප්‍රතිඵල (ඉර පෑයීම)  ගණන ද -  <i>n</i> වේ .
+<br>
+සම්භාවිතාව = <span id='t'></span>
+<br><br>
+<u>ස්ථිරවම සිදුනොවීම්</u><br>
+ගල මිරිකා තෙල් ගැනීම <br>
+මෙම පරීක්ෂණය  කළ වාර ගණන - <i>n</i> නම්
+<br>
+ලැබෙන ප්‍රතිඵල (තෙල් ගැනීම )  ගණන  -  0 වේ .
+<br>
+සම්භාවිතාව = <span id='tt'></span><br>
+උදා :-<br>
+එකම වර්ගයේ රතු පෑන් 5 ක් ඇති මල්ලකින්  රතු පෑනක් ගැනීම.<br>
+ඉරට්ට සංඛ්‍යා 2ක එකතුවෙන් ඔත්තේ සංඛ්‍යාවක් ලබා ගැනීම.
+</div>
+
+
+<div id='box2' style='display:none'>
+<u>කාසියක් උඩ  දැමීම </u><br> <br>
+සියළු ප්‍රතිඵල (2 යි) - අගය,  සිරස.<br>
+අපේක්ෂිත ප්‍රතිඵලය (අගය) <br>ප්‍රතිඵල (1 යි) - අගය.<br>
+එම නිසා අගය ලැබීමේ සම්භාවිතාව = <span id='t3'></span>
+<br><br>
+අපේක්ෂිත ප්‍රතිඵලය (සිරස) <br>ප්‍රතිඵල (1 යි) - සිරස.<br>
+සිරසලැබීමේ සම්භාවිතාව = <span id='t4'></span>
+
+<br><br>
+අපේක්ෂිත ප්‍රතිඵලය (අගය හෝ  සිරස) <br>ප්‍රතිඵල (2 යි) - අගය, සිරස.<br>
+අගය හෝ සිරස ලැබීමේ සම්භාවිතාව = <span id='t5'></span>
+
+
+
+</div>
+
+<script>
+function prob(){
+box.style.display='block';
+
+box2.style.display='none';
+}
+
+function prob2(){
+box2.style.display='block';
+
+box.style.display='none';
+}
+katex.render(algebra.toTex('\\frac 0 n  = 0'),tt);
+katex.render(algebra.toTex('\\frac n n  = 1'),t);
+
+katex.render(algebra.toTex('\\frac 1 2 '),t3);
+katex.render(algebra.toTex('\\frac 1 2 '),t4);
+katex.render(algebra.toTex('\\frac 2 2 = 1'),t5);
+//katex.render(algebra.toTex('\\frac 2 2 = 1 '),t6);
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

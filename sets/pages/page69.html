@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+  
+var num=1;
+
+
+var p=0.1; var q=0.1;
+
+ function tim1(){
+ var t=setTimeout('tim1()',100);
+ p=p+0.1;
+ img1.style.transform="scale("+p+")";
+ imgg1.style.transform="scale("+p+")";
+ if(p>0.9){
+  p=0.1;clearTimeout(t);
+ txt1.innerHTML=" 1  " ;
+ txt2.innerHTML=" අගය  -  T" ;
+t1.innerHTML="{(1,T),    ";
+tx1.style.display='block';
+ }
+ } 
+ function tim2(){
+ var t=setTimeout('tim2()',100);
+ q=q+0.1;
+ img1.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 1";
+   txt2.innerHTML=" සිරස - H";
+  t1.innerHTML+="(1,H),    "; 
+   tx2.style.display='block';
+ }
+ }  
+ function tim3(){
+ var t=setTimeout('tim3()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 2";
+   txt2.innerHTML=" අගය - T";
+  t1.innerHTML+="(2,T),    "; 
+  tx3.style.display='block';
+ }
+ }  
+ 
+ function tim4(){
+ var t=setTimeout('tim4()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 2";
+   txt2.innerHTML=" සිරස - H";
+ t1.innerHTML+="(2,H),    "; 
+ tx4.style.display='block';
+   
+ }
+ }  
+ 
+ function tim5(){
+ var t=setTimeout('tim5()',100);
+ q=q+0.1;
+ img3.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 3";
+   txt2.innerHTML=" අගය - T";
+  t1.innerHTML+="(3,T),    "; 
+  tx5.style.display='block';
+ }
+ }  
+ 
+ function tim6(){
+ var t=setTimeout('tim6()',100);
+ q=q+0.1;
+ img3.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 3";
+   txt2.innerHTML=" සිරස - H";
+ t1.innerHTML+="(3,H),    "; 
+ tx6.style.display='block';
+   
+ }
+ }  
+ 
+ function tim7(){
+ var t=setTimeout('tim7()',100);
+ q=q+0.1;
+ img4.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 4";
+   txt2.innerHTML=" අගය - T";
+  t1.innerHTML+="(4,T),    "; 
+  tx7.style.display='block';
+ }
+ }  
+ 
+ function tim8(){
+ var t=setTimeout('tim8()',100);
+ q=q+0.1;
+ img4.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 4";
+   txt2.innerHTML=" සිරස - H";
+ t1.innerHTML+="(4,H),    "; 
+ tx8.style.display='block';
+   
+ }
+ }  
+ 
+ function tim9(){
+ var t=setTimeout('tim9()',100);
+ q=q+0.1;
+ img5.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 5";
+   txt2.innerHTML=" අගය - T";
+  t1.innerHTML+="(5,T),    "; 
+  tx9.style.display='block';
+ }
+ }  
+ 
+ function tim10(){
+ var t=setTimeout('tim10()',100);
+ q=q+0.1;
+ img5.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 5";
+   txt2.innerHTML=" සිරස - H";
+ t1.innerHTML+="(5,H),    "; 
+ tx10.style.display='block';
+   
+ }
+ }  
+ function tim11(){
+ var t=setTimeout('tim11()',100);
+ q=q+0.1;
+ img6.style.transform="scale("+q+")";
+ imgg1.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 6";
+   txt2.innerHTML=" අගය - T";
+  t1.innerHTML+="(6,T),  "; 
+  tx11.style.display='block';
+ }
+ }  
+ 
+ function tim12(){
+ var t=setTimeout('tim12()',100);
+ q=q+0.1;
+ img6.style.transform="scale("+q+")";
+ imgg2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt1.innerHTML=" 6";
+   txt2.innerHTML=" සිරස - H";
+ t1.innerHTML+="(6,H)}    "; 
+ tx12.style.display='block';
+   btn.innerHTML="නැවතත්";
+ }
+ }  
+ 
+ //---------------------
+ var num=0;
+   function kasiya(){
+   txt1.innerHTML='';txt2.innerHTML='';
+   //num= Math.floor(Math.random()*2) 
+num++;
+if(num==1){
+img1.style.display='block';
+imgg1.style.display='block';
+
+tim1();
+  }
+if(num==2){
+img1.style.display='block';
+imgg2.style.display='block';
+imgg1.style.display='none';
+tim2();
+   }
+ if(num==3){
+img2.style.display='block';
+imgg1.style.display='block';
+img1.style.display='none';
+imgg2.style.display='none';
+tim3();
+   }
+   if(num==4){
+img2.style.display='block';
+imgg2.style.display='block';
+img1.style.display='none';
+imgg1.style.display='none';
+tim4();
+
+   }
+   
+ if(num==5){
+img3.style.display='block';
+imgg1.style.display='block';
+img2.style.display='none';
+imgg2.style.display='none';
+tim5();
+   }
+   if(num==6){
+img3.style.display='block';
+imgg2.style.display='block';
+img2.style.display='none';
+imgg1.style.display='none';
+tim6();
+
+   }  
+ if(num==7){
+img4.style.display='block';
+imgg1.style.display='block';
+img3.style.display='none';
+imgg2.style.display='none';
+tim7();
+   }
+   if(num==8){
+img4.style.display='block';
+imgg2.style.display='block';
+img3.style.display='none';
+imgg1.style.display='none';
+tim8();
+
+   } 
+if(num==9){
+img5.style.display='block';
+imgg1.style.display='block';
+img4.style.display='none';
+imgg2.style.display='none';
+tim9();
+   }
+   if(num==10){
+img5.style.display='block';
+imgg2.style.display='block';
+img4.style.display='none';
+imgg1.style.display='none';
+tim10();
+
+   } 
+if(num==11){
+img6.style.display='block';
+imgg1.style.display='block';
+img5.style.display='none';
+imgg2.style.display='none';
+tim11();
+   }
+   if(num==12){
+img6.style.display='block';
+imgg2.style.display='block';
+img5.style.display='none';
+imgg1.style.display='none';
+tim12();
+
+   } 
+
+   
+     if(num==13){ window.location.reload(); }
+   
+  }
+ 
+  </script>
+<h2>නියැදි අවකාශය කොටු දැලක.... </h2>
+<p>
+දාදු කැටයක් හා කාසියක් එකවර උඩ දැමීම
+</p>
+<table height='140px' width='350px' border=0>
+<tr><th>දාදු කැටය </th><th> කාසිය</th></tr>
+<tr><th><center>
+<img id="img1" src="../images/dadu1.png" width="50px"  />
+<img id="img2" src="../images/dadu2.png" width="50px"  style='display:none' />
+<img id="img3" src="../images/dadu3.png" width="50px"  style='display:none' />
+<img id="img4" src="../images/dadu4.png" width="50px"  style='display:none' />
+<img id="img5" src="../images/dadu5.png" width="50px"  style='display:none' />
+<img id="img6" src="../images/dadu6.png" width="50px"  style='display:none' />
+</center>
+</th><th><center>
+<img id="imgg1" src="../images/rupee1.png" width="50px"  />
+<img id="imgg2" src="../images/rupee2.png" width="50px"  style='display:none' />
+</center>
+</th></tr>
+<tr><th>&nbsp;<span id='txt1'>&nbsp;</span></th><th><span id='txt2'>&nbsp;</span></th></tr>
+<tr><th colspan=2><button onclick='kasiya()' id='btn'>උඩ දමන්න</button>
+</th></tr></table>
+<p>විය හැකියා සියල්ල ලියමු. (නියැදි අවකාශය)</p>
+<p id='t1' style='font-size:16px' >&nbsp;</p>
+
+<svg width='350px' height='140px'>
+<text x=8 y=12> කාසිය</text>
+<line x1=20 y1=20 x2=20 y2=120 stroke='black' />
+<line x1=20 y1=120 x2=230 y2=120 stroke='black' />
+<text x=250 y=120>දාදුව</text>
+
+<line x1=50 y1=20 x2=50 y2=120 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=120 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=120 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=120 stroke='#bbb' />
+<line x1=170 y1=20 x2=170 y2=120 stroke='#bbb' />
+<line x1=200 y1=20 x2=200 y2=120 stroke='#bbb' />
+
+<line x1=20 y1=90 x2=230 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=230 y2=60 stroke='#bbb' />
+
+<text x=45 y=140>1</text>
+<text x=75 y=140>2</text>
+<text x=105 y=140>3</text>
+<text x=135 y=140>4</text>
+<text x=165 y=140>5</text>
+<text x=195 y=140>6</text>
+
+
+
+<text x=0 y=95>T</text>
+<text x=0 y=60>H</text>
+<text x=43 y=97 style='font-size:24px;display:none' id='tx1'>&times;</text>
+<text x=43 y=67 style='font-size:24px;display:none' id='tx2'>&times;</text>
+<text x=73 y=97 style='font-size:24px;display:none' id='tx3'>&times;</text>
+<text x=73 y=67 style='font-size:24px;display:none' id='tx4'>&times;</text>
+
+<text x=103 y=97 style='font-size:24px;display:none' id='tx5'>&times;</text>
+<text x=103 y=67 style='font-size:24px;display:none' id='tx6'>&times;</text>
+<text x=133 y=97 style='font-size:24px;display:none' id='tx7'>&times;</text>
+<text x=133 y=67 style='font-size:24px;display:none' id='tx8'>&times;
+</text>
+
+<text x=163 y=97 style='font-size:24px;display:none' id='tx9'>&times;</text>
+<text x=163 y=67 style='font-size:24px;display:none' id='tx10'>&times;
+</text>
+
+<text x=193 y=97 style='font-size:24px;display:none' id='tx11'>&times;</text>
+<text x=193 y=67 style='font-size:24px;display:none' id='tx12'>&times;
+</text>
+
+ 
+<script>
+
+</script>
+</svg>
+
+<script>
+ 
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ol{font-size:20px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස</h2>
+<ol>
+<li><i>A</i> = {8ත් 10ත් අතර ප්‍රථමක සංඛ්‍යා}</li>
+<li><i>A</i>  = {ගණිතයට දක්ෂ සිසුන්}</li>
+<li><i>A</i> = {2,4,6,8}</li>
+<li><i>A</i> = {1,3,5,7,9}</li>
+<li><i>A</i>  = {නිමල්, සුනිල්}</li>
+</ol>
+<p>ඉහත  කුලක සඳහා ගැළපෙන ප්‍රකාශය තෝරා  එය ඉදිරියේ  නිවැරදි  අනු අංකය දක්වන්න.</p>
+
+
+<table border=1 style='border-collapse:collapse;font-size:18px' width='300px'>
+<tr><th>ප්‍රකාශනය</th><th>නිවැරදි අංකය</th><td width='30px'></td></tr>
+<tr><td id='t1'></td><td>
+<select id='num1'>
+<option>?</option><option>1</option>
+<option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select>
+</td><td id='cw1' style='color:red'></td></tr>
+
+<tr><td id='t2'></td><td><select id='num2'>
+<option>?</option><option>1</option>
+<option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select></td><td id='cw2' style='color:red'></td></tr>
+
+<tr><td id='t3'>කුලකයක් නොවේ.</td><td><select id='num3'>
+<option>?</option><option>1</option>
+<option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select></td><td id='cw3' style='color:red'></td></tr>
+
+<tr><td id='t4'></td><td><select id='num4'>
+<option>?</option><option>1</option>
+<option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select></td><td id='cw4' style='color:red'></td></tr>
+
+<tr><td id='t5'></td><td><select id='num5'>
+<option>?</option><option>1</option>
+<option>2</option><option>3</option>
+<option>4</option><option>5</option>
+</select></td><td id='cw5' style='color:red'></td></tr>
+<tr><th colspan=3><button onclick='check()'>හරි වැරදි</button>&nbsp; &nbsp; <button onclick='reset()'>නැවතත්</th></tr>
+</table>
+<script>
+katex.render(algebra.toTex('6\\in A'),t1);
+katex.render(algebra.toTex('A = \\text{\\O}'),t2);
+katex.render(algebra.toTex('n(A) = 2'),t4);
+katex.render(algebra.toTex('6\\notin A'),t5);
+function reset(){window.location.reload();}
+function check(){
+if(num1.value==3){cw1.innerHTML='&check;'}else{cw1.innerHTML='&cross;'}
+if(num2.value==1){cw2.innerHTML='&check;'}else{cw2.innerHTML='&cross;'}
+if(num3.value==2){cw3.innerHTML='&check;'}else{cw3.innerHTML='&cross;'}
+if(num4.value==5){cw4.innerHTML='&check;'}else{cw4.innerHTML='&cross;'}
+if(num5.value==4){cw5.innerHTML='&check;'}else{cw5.innerHTML='&cross;'}
+
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

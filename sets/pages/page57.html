@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස.  </h2>
+
+<p >&nbsp; &nbsp; &nbsp; සුදුසු පිළිතුර තෝරන්න.</p><span style='font-size:32px;color:red' id='mark'>&nbsp;</span>
+ <table style='font-size:18px' width='370px'>
+ <tr><td>1.</td><td width='280px'>සිටවූ බීජයක්  පැළවීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel1'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw1' style='color:red'></td></tr>
+ <tr><td>2.</td><td width=''>හවසට ඉර බැසීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel2'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw2' style='color:red'></td></tr>
+ <tr><td>3.</td><td width=''>උඩ දැමූ කලු ගලක් පාවීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel3'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw3' style='color:red'></td></tr>
+ <tr><td>4.</td><td width=''>ඉලක්කයකට වෙඩි තැබීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel4'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw4' style='color:red'></td></tr>
+ <tr><td>5.</td><td width=''>බස් රථය පමා වීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel5'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw5' style='color:red'></td></tr>
+ <tr><td>6.</td><td width=''>ලී කොටයක් දිරා යාම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel6'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw6' style='color:red'></td></tr>
+ <tr><td>7.</td><td width=''>තෝරාගත් අඹය ඉදී තිබීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel7'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw7' style='color:red'></td></tr>
+ <tr><td>8.</td><td width=''>පෙබරවාරි 30  උපන් දිනය වීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel8'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw8' style='color:red'></td></tr>
+ <tr><td>9.</td><td width=''>දිනුම් ඇදීමක  තෑග්ගක්  ලැබීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel9'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw9' style='color:red'></td></tr>
+ <tr><td>10.</td><td width=''>ඉබ්බන්ගෙන් පිහාටු ගැනීම.</td> 
+ <td>
+ <select style='font-size:14px' id='sel10'>
+ <option>?</option>
+ <option>ස්ථිර සිදුවීමක්</option>
+ <option>සිදු නොවීමක් </option>
+ <option>අහඹු සිදුවීමක් </option></select>
+ </td>
+ <td id='cw10' style='color:red'></td></tr>
+ </table><br>
+ <button onclick='check()' id='btn1'>හරි වැරදි</button>
+ <button onclick='again()' id='btn2'>නැවතත්</button>
+<script>
+var m=0;
+function check(){
+btn1.disabled=true;
+if(sel1.selectedIndex==3){cw1.innerHTML='&check;'; m=m+10;}else{cw1.innerHTML='&cross;'}
+if(sel2.selectedIndex==1){cw2.innerHTML='&check;'; m=m+10;}else{cw2.innerHTML='&cross;'}
+if(sel3.selectedIndex==2){cw3.innerHTML='&check;'; m=m+10;}else{cw3.innerHTML='&cross;'}
+if(sel4.selectedIndex==3){cw4.innerHTML='&check;'; m=m+10;}else{cw4.innerHTML='&cross;'}
+if(sel5.selectedIndex==3){cw5.innerHTML='&check;'; m=m+10;}else{cw5.innerHTML='&cross;'}
+if(sel6.selectedIndex==1){cw6.innerHTML='&check;'; m=m+10;}else{cw6.innerHTML='&cross;'}
+if(sel7.selectedIndex==3){cw7.innerHTML='&check;'; m=m+10;}else{cw7.innerHTML='&cross;'}
+if(sel8.selectedIndex==2){cw8.innerHTML='&check;'; m=m+10;}else{cw8.innerHTML='&cross;'}
+if(sel9.selectedIndex==3){cw9.innerHTML='&check;'; m=m+10;}else{cw9.innerHTML='&cross;'}
+if(sel10.selectedIndex==2){cw10.innerHTML='&check;'; m=m+10;}else{cw10.innerHTML='&cross;'}
+mark.innerHTML=m+"%";
+}
+function again(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:30px;font-size:18px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:100px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස </h2>
+<p>&nbsp; &nbsp; &nbsp; පහතින් දැක්වෙන  කුලක අංකනය වෙන් රූපයේ  පාට කර දක්වන්න.  එහි අවයව ගණනද දක්වන්න.</p>
+<span style='color:red'>වෙන් රූපයේ ප්‍රදේශයක් මත ක්ලික්  කර පාට කළ හැක. තව වරක් ක්ලික් කර පාට ඉවත්කළ හැක.</span>
+<br><div id='box'>
+<svg width='350px' height='200px' style=''>     
+ <g transform='scale(0.9)'> 
+  <rect x=40 y=30 width='280px' height='180px'
+    stroke='black' fill='#fff' style='stroke-width:2;cursor:pointer'
+    onclick='set1()' id='a' />   
+        <circle cx="150" cy="120" r="80"  stroke='black' fill='#fff' style='stroke-width:2px'  onclick='set2()' id='b'/>
+		
+		
+		
+		<circle cx="160" cy="110" r="50"  stroke='black' fill='#fff' style='stroke-width:2px' onclick='set3()' id='c'/>
+		
+		
+		<circle cx="0" cy="0" r="0"  stroke='black' fill='#fff' style='stroke-width:2px' onclick='set4()' id='d'/>
+		
+		
+		
+	<path d="M30,120 65,120 57,117 57,123 65,120 " stroke='black'  />
+	<path d="M30,120 60,120 57,117 57,123 60,120 " stroke='black'  transform='translate(460, 1)scale(-4 ,1)'/>   
+  
+  
+  <text x=20 y=30 style='font-size:26px'>&Escr;</text>
+	<text x=10 y=120 style='font-size:26px;font-style:italic'>A</text>
+	<text x=340 y=125 style='font-size:26px;font-style:italic'>B</text>
+	
+	<text x=240 y=180    id='tt1' >1</text>
+	<text x=80 y=50   id='tt2' >5</text>
+	<text x=280 y=60   id='tt3' >3</text>
+	<text x=280 y=170   id='tt4' ></text>
+	
+	<text x=90 y=120   id='att1' >6</text>
+	<text x=120 y=100   id='att2' ></text>
+	<text x=130 y=150  id='att3' ></text>
+	
+	<text x=170 y=100   id='btt1' >4</text>
+	<text x=150 y=120  id='btt2' >2</text>
+	</g>
+</svg></div>
+  
+<table  border=0 width='350px' style='font-size:20px' id='tab'>
+
+<tr>
+<td  id='nm1'>&#10112;.</td> 
+<td  >i</td> 
+<td id='t1' colspan=2><i>A</i>&prime; ප්‍රදේශය පාට කරන්න.  </td>
+<td  id='cw1' style='color:red'></td> 
+</tr> 
+<tr>
+<td  >&nbsp;</td> 
+<td >ii</td> 
+<td id='t2' s><i>n</i>(<i>A</i>&prime;) &nbsp; &nbsp; =</td>
+<td  ><input type='text'  id='ans1'/> </td> 
+<td  id='cw2' style='color:red'></td> 
+</tr> 
+</table>
+<br>
+<button onclick='nxt()' id='btn1' style='display:none'>වෙනත්</button>
+<button onclick='check()' id='btn2' style='' >හරි වැරදි</button>
+<button onclick='again()' id='btn3' style='display:none' >නැවතත්</button>
+<script>
+var a1=0;var b1=0;var c1=0;var d1=0;
+var n1=0; var num=3;
+function set1(){
+n1++;if(n1>1)n1=0;
+if(n1==1){  
+a.setAttribute('fill','#ccc'); 
+a1=1;
+}else{a.setAttribute('fill','#fff');
+a1=0;
+}
+}
+var n2=0; 
+function set2(){
+n2++;if(n2>1)n2=0;
+if(n2==1){  
+b.setAttribute('fill','#ccc');
+ b1=1;
+}else{b.setAttribute('fill','#fff');
+b1=0;
+}
+}
+var n3=0; 
+function set3(){
+n3++;if(n3>1)n3=0;
+if(n3==1){  
+c.setAttribute('fill','#ccc');
+ c1=1;
+}else{c.setAttribute('fill','#fff');
+c1=0;
+}
+}
+var n4=0; 
+function set4(){
+n4++;if(n4>1)n4=0;
+if(n4==1){  
+d.setAttribute('fill','#ccc'); 
+d1=1;
+}else{d.setAttribute('fill','#fff');
+d1=0;
+}
+}
+
+
+
+var qn=0;
+function nxt(){
+btn1.style.display='none';
+btn2.style.display='block';
+qn++;if(qn>5){qn=1;}
+
+if(qn==1){
+num=4;
+t1.innerHTML="<i>B</i>&prime;  ප්‍රදේශය පාට කරන්න.";
+t2.innerHTML="<i>n</i>(<i>B</i>&prime;) &nbsp; &nbsp; =";
+nm1.innerHTML="&#10113;.";
+cw1.innerHTML="&nbsp;";
+cw2.innerHTML="&nbsp;";
+ans1.value='';
+a.setAttribute('fill','#fff');
+b.setAttribute('fill','#fff');
+c.setAttribute('fill','#fff');
+d.setAttribute('fill','#fff');
+a1=0;b1=0;c1=0;d1=0;n1=0;n2=0;n3=0;n4=0;
+
+}
+
+if(qn==2){
+num=3;
+t1.innerHTML="(<i>A</i> &cup; <i>B</i>)&prime;  ප්‍රදේශය පාට කරන්න.";
+t2.innerHTML="<i>n</i>((<i>A</i> &cup; <i>B</i>)&prime;) &nbsp; &nbsp; =";
+nm1.innerHTML="&#10114;.";
+cw1.innerHTML="&nbsp;";
+cw2.innerHTML="&nbsp;";
+ans1.value='';
+a.setAttribute('fill','#fff');
+b.setAttribute('fill','#fff');
+c.setAttribute('fill','#fff');
+d.setAttribute('fill','#fff');
+a1=0;b1=0;c1=0;d1=0;n1=0;n2=0;n3=0;n4=0;
+
+}
+if(qn==3){
+num=4;
+t1.innerHTML="(<i>A</i> &cap; <i>B</i>)&prime;  ප්‍රදේශය පාට කරන්න.";
+t2.innerHTML="<i>n</i>((<i>A</i> &cap; <i>B</i>)&prime;) &nbsp; &nbsp; =";
+nm1.innerHTML="&#10115;.";
+cw1.innerHTML="&nbsp;";
+cw2.innerHTML="&nbsp;";
+ans1.value='';
+a.setAttribute('fill','#fff');
+b.setAttribute('fill','#fff');
+c.setAttribute('fill','#fff');
+d.setAttribute('fill','#fff');
+a1=0;b1=0;c1=0;d1=0;n1=0;n2=0;n3=0;n4=0;
+}
+
+if(qn==4){
+num=1;
+t1.innerHTML="<i>B</i>&prime; &cap; <i>A</i>  ප්‍රදේශය පාට කරන්න.";
+t2.innerHTML="<i>n</i>(<i>B</i>&prime; &cap; <i>A</i>) &nbsp; &nbsp; =";
+nm1.innerHTML="&#10116;.";
+cw1.innerHTML="&nbsp;";
+cw2.innerHTML="&nbsp;";
+ans1.value='';
+a.setAttribute('fill','#fff');
+b.setAttribute('fill','#fff');
+c.setAttribute('fill','#fff');
+d.setAttribute('fill','#fff');
+a1=0;b1=0;c1=0;d1=0;n1=0;n2=0;n3=0;n4=0;
+
+}
+if(qn==5){
+box.innerHTML=mark+"%";
+box.style.color='red';
+box.style.fontSize='40px';
+btn3.style.display='block';
+btn1.style.display='none';
+btn2.style.display='none';
+tab.style.display='none';
+}
+
+
+}
+var mark=0;
+function check(){
+btn1.style.display='block';
+btn2.style.display='none';
+
+if(qn==0 && c1==0 && a1==1 && b1==0 && d1==0){cw1.innerHTML='&check;';mark=mark+10;}
+else if(qn==1 && a1==1 && b1==1 && c1==0 && d1==0){cw1.innerHTML='&check;';mark=mark+10;}
+else if(qn==2 && a1==1 && b1==0 && c1==0 && d1==0){cw1.innerHTML='&check;';mark=mark+10;}
+else if(qn==3 && a1==1 && b1==1 && c1==0 && d1==0){cw1.innerHTML='&check;';mark=mark+10;}
+else if(qn==4 && a1==0 && b1==1 && c1==0 && d1==0){cw1.innerHTML='&check;';mark=mark+10;
+
+}
+
+else{
+cw1.innerHTML='&cross;'
+
+}
+
+if(ans1.value==num){cw2.innerHTML='&check;';mark=mark+10;}
+
+else{
+cw2.innerHTML='&cross;'
+
+}
+if(qn==4){btn1.innerHTML='ලකුණු';}
+}
+
+function again(){
+window.location.reload();
+
+}
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

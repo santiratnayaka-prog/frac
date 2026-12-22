@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:170px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >කුලකයක අනුපූරකය. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  සර්වත්‍ර කුලකයක් තුළ යම්  කුලකයකට අයත් නොවන අවයව එම කුලකයේ  <b>අනුපූරක   කුලකය </b>වේ. </p>
+
+<p id='txt'>&Escr; = {0ත් 10ත් අතර පූර්ණ සංඛ්‍යා } <br><i>A</i> = {0ත් 10ත් අතර ඔත්තේ සංඛ්‍යා } <br><i>A</i> හි අනුපූරක කුලකය වන්නේ  0ත් 10ත් අතර ඉරට්ට  සංඛ්‍යා කුලකයයි.  එය දක්වන ආකාරය බලන්න. <br><i>A'</i> = {2,4,6,8} 
+ </p>
+
+
+<table >
+<tr><td>
+<svg width="270px" height="170px"
+viewBox="0 0 1.66666 1.33333" style=''
+ >
+
+  <rect fill="#fff" style='stroke:#000;stroke-width:0.0138858;cursor:pointer'  x="0.208724" y="0.259028" width="1.22949" height="0.752815"  id='set1' onmousemove='st1()' onmouseout='stout()'/>
+  
+ <circle cx=0.62 cy=0.7 r=0.22 style='stroke:#000;stroke-width:0.0138858;cursor:pointer' fill='white' 
+  onmousemove='st2()' id='set2' />
+  
+ 
+  
+ <text x="0.01" y="0.2"  style="font-size:0.15px;">&Escr;</text>
+ <text x="0.00" y="0.65"  style="font-size:0.12px;font-style:italic" id='txt1'>A</text>
+ <g transform='translate(0.04 0.32)scale(0.3 0.8)'>
+   <path fill='black' d="M1.10323 0.394315l-0.905512 0 0 -0.0138898 0.905512 0 0 0.0138898zm-0.00576772 -0.0435394l0.0665276 0.0365945 -0.0665276 0.0365945 0 -0.073189z"/>
+  </g>
+  
+  
+  
+<text x="0.5" y="0.6"  style="font-size:0.10px;" id='t1' >1</text>
+<text x="0.45" y="0.8"  style="font-size:0.10px;" id='t2' >9</text>
+  <text x="0.63" y="0.57"  style="font-size:0.10px;" id='t3' ></text>
+  
+ <text x="0.67" y="0.6"  style="font-size:0.10px;" id='t4' >3</text>
+ <text x="0.57" y="0.73"  style="font-size:0.10px;" id='t5' >5</text>
+ <text x="0.68" y="0.77"  style="font-size:0.10px;" id='t6' >7</text>
+ 
+<text x="0.4" y="0.37"  style="font-size:0.10px;" id='t7' >2</text>
+<text x="1.1" y="0.78"  style="font-size:0.10px;" id='t8' ></text>
+
+
+<text x="0.9" y="0.5"  style="font-size:0.10px;" id='t9' >4</text>
+<text x="1.2" y="0.64"  style="font-size:0.10px;" id='t10' >6</text>
+<text x="1.0" y="0.8"  style="font-size:0.10px;" id='t11' >8</text>
+<text x="0.3" y="0.92"  style="font-size:0.10px;" id='t12' ></text>
+<text x="0.5" y="0.42"  style="font-size:0.10px;" id='t13' ></text>
+
+</svg>
+
+</td><td><span style='color:red'>මවුස් හිස වෙන් රූපය වෙත ගෙන යන්න.</span></td></tr></table>
+
+<br>
+<span style='font-size:18px;padding:10px;border-radius:8px' id='tx1'></span>&nbsp; &nbsp; &nbsp; <span id='tx2' style='font-size:20px;'> </span>
+
+
+
+
+
+
+<script>
+
+var note1='<i>A</i> = {1,3,5,7,9}';
+var note2='<i>A</i>&prime; = {2,4,6,8}';
+var note3='<i>n</i>(<i>A</i>) = 5';
+var note4='<i>n</i>(<i>A</i>)&prime; = 4';
+
+
+function st1(){
+set1.setAttribute('fill','#fdd');
+set2.setAttribute('fill','#fff');
+
+
+tx1.innerHTML=note2;
+tx1.style.background="#fdd";
+tx2.innerHTML=note4;
+}
+function st2(){
+set2.setAttribute('fill','#fdd');
+set1.setAttribute('fill','#fff');
+
+
+tx1.innerHTML=note1;
+tx1.style.background="#fdd";
+tx2.innerHTML=note3;
+}
+
+function stout(){
+set1.setAttribute('fill','#fff')
+set2.setAttribute('fill','#fff')
+
+
+tx1.innerHTML='';
+tx1.style.background="";
+tx2.innerHTML='';
+tx1.style.background="#fff";
+}
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

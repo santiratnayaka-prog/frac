@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+	text{font-size:18px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  
+ 
+  </script>
+<h2>රුක් සටහන්.  පරායත්ත සිද්ධි.</h2>
+<p style='font-size:18px' >
+එක් මල්ලක  සමාන කලු පෑන් 3කි. නිල් පෑන් 2කි. තවත් මල්ලක සමාන කලු පෑන් 2කි. නිල් පෑන් 3කි. පළමු මල්ලෙන් අහඹු ලෙස පෑනක් ගෙන පාට බලා දෙවන මල්ලට දමා   කලවම් කර දෙවන මල්ලෙන්ද පෑනක් ගනීී.
+</p>
+
+
+
+<table width='370px'>
+<tr><td style='vertical-align:top'>
+<svg width='200px' height='200px'>
+<g id='g1' style='display:none'>
+<line x1=25 y1=85 x2=100 y2=50 stroke='black' />
+<line x1=25 y1=85 x2=100 y2=125 stroke='black' />
+<text x=101 y=47>ක </text>
+<text x=103 y=126>නි</text>
+<text x=57 y=57>&frac35;</text>
+<text x=57 y=122>&frac25;</text>
+<text x=20 y=10 style='font-size:14px'>පළමු ගැනීම</text>
+
+</g>
+<g id='g2' style='display:none'>
+<line x1=114 y1=45 x2=175 y2=25 stroke='black' />
+<line x1=114 y1=45 x2=175 y2=75 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=125 stroke='black' />
+<line x1=112 y1=130 x2=175 y2=175 stroke='black' />
+<text x=178 y=25>ක </text>
+<text x=180 y=125>ක </text>
+<text x=180 y=73>නි </text>
+<text x=180 y=175>නි</text>
+<text x=140 y=20 style='font-size:10px'>3</text>
+
+<text x=145 y=25 style='font-size:11px'>/6</text>
+<text x=140 y=70 style='font-size:10px'>3</text>
+
+<text x=145 y=75 style='font-size:11px'>/6</text>
+
+<text x=140 y=120 style='font-size:10px'>2</text>
+
+<text x=145 y=125 style='font-size:11px'>/6</text>
+<text x=140 y=170 style='font-size:10px'>4</text>
+
+<text x=145 y=175 style='font-size:11px'>/6</text>
+<text x=110 y=10 style='font-size:14px'>දෙවන ගැනීම</text>
+</g>
+</svg>
+</td><th id='msg' style='display:none'>
+පළමු මල්ලෙන් ගත් පෑන දෙවන මල්ලට දමන නිසා  දැන් එහි පෑන් 6ක් වේ.  එය කලු පෑනක් නම්  එහි කලු පෑනක් වැඩිවේ.
+</th>
+<td id='samp' style='vertical-align:top;display:none' bgcolor='#efe'>
+<table border=0 height=''>
+<tr><td >ක , ක </td><td id='sa1'></td><td>=</td><td id='s1'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >ක , නි </td><td id='sa2'></td><td>=</td><td id='s2'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >නි , ක </td><td id='sa3'></td><td>=</td><td id='s3'></td></tr>
+<tr><td colspan=4>&nbsp;</td></tr>
+<tr><td >නි , නි </td><td id='sa4'></td><td>=</td><td id='s4'></td></tr>
+
+</table>
+</td></tr></table>
+<script>
+katex.render(algebra.toTex('\\frac {3}{5}\\times\\frac {3}{6}'),sa1);
+katex.render(algebra.toTex('\\frac {9}{30} '),s1);
+katex.render(algebra.toTex('\\frac {3}{5}\\times\\frac {3}{6} '),sa2);
+
+katex.render(algebra.toTex('\\frac {9}{30} '),s2);
+katex.render(algebra.toTex('\\frac {2}{5}\\times\\frac {2}{6}'),sa3);
+
+katex.render(algebra.toTex('\\frac {4}{30} '),s3);
+katex.render(algebra.toTex('\\frac {2}{5}\\times\\frac {4}{6}'),sa4);
+katex.render(algebra.toTex('\\frac {8}{30} '),s4);
+
+
+
+</script>
+<table id='tab1' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>1).</td><td colspan=3> කලු පෑන්  දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ක,  ක) </td><td> = </td><td id='ans1'></td>
+</tr>
+
+</table>
+<table id='tab2' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>2).</td><td colspan=3>එකම පාට පෑන්  දෙකක් ලැබීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ක, ක),(නි, නි )</td><td> = </td><td id='ans21'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans22'></td>
+</tr>
+</table>
+
+<table id='tab3' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>3).</td><td colspan=3>නිල් පෑනක් හෝ ලැබීමේ  සම්භාවිතාව සොයන්න.   </td></tr>
+
+<tr>
+<td></td>
+<td>(ක, නි),(නි, ක), ( නි, නි)</td><td> = </td><td id='ans31'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans32'></td>
+</tr>
+</table>
+<table id='tab4' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>4).</td><td colspan=3>වෙනස් පාට පෑන් දෙකක් ලැබීමේ  සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ක, නි), (නි, ක) </td><td> = </td><td id='ans41'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans42'></td>
+</tr>
+</table>
+
+<table id='tab5' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>5).</td><td colspan=3>දෙවනුව  කලු පෑනක් ලැබීමේ  සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td>(ක, ක),(නි, ක)  </td><td> = </td><td id='ans51'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='ans52'></td>
+</tr>
+
+</table>
+
+
+
+<button onclick='sam()' id='btn'>පළමු ගැනීම</button>
+<script>
+katex.render(algebra.toTex(' \\frac {9}{30}=\\frac {3}{10} '),ans1);
+katex.render(algebra.toTex('  \\frac {9}{30} +\\frac {8}{30}'),ans21);
+katex.render(algebra.toTex(' \\frac {17}{30}'),ans22);
+katex.render(algebra.toTex('  \\frac {9}{30} +\\frac {4}{30}+\\frac {8}{30}'),ans31);
+katex.render(algebra.toTex(' \\frac {21}{30}=\\frac {7}{10}'),ans32);
+
+katex.render(algebra.toTex('  \\frac {9}{30} +\\frac {4}{30}'),ans41);
+katex.render(algebra.toTex(' \\frac {13}{30} '),ans42);
+katex.render(algebra.toTex('  \\frac {9}{30} +\\frac {4}{30}'),ans51);
+katex.render(algebra.toTex(' \\frac {13}{30}'),ans52);
+</script>
+
+
+<script>
+ var n=0;
+ function sam(){
+ n++;
+ if(n==1){
+ g1.style.display='block';
+ btn.innerHTML="දෙවන ගැනීම";
+ }
+ if(n==2){
+ g2.style.display='block';
+ msg.style.display='block';
+  btn.innerHTML="නියැදි අවකාශය";
+  }
+ if(n==3){
+ msg.style.display='none';
+  samp.style.display='block';
+  btn.innerHTML="ගැටළු අංක 1";
+  }
+  if(n==4){
+  tab1.style.display='block';
+  btn.innerHTML="ගැටළු අංක 2";
+  }
+  if(n==5){
+ tab1.style.display='none';
+ tab2.style.display='block';
+ btn.innerHTML="ගැටළු අංක 3";
+  }
+   if(n==6){
+ tab2.style.display='none';
+ tab3.style.display='block';
+ btn.innerHTML="ගැටළු අංක 4";
+  }
+   if(n==7){
+ tab3.style.display='none';
+ tab4.style.display='block';
+ btn.innerHTML="ගැටළු අංක 5";
+  }
+ if(n==8){
+ tab4.style.display='none';
+ tab5.style.display='block';
+ btn.innerHTML="නැවතත්";
+  } 
+  if(n==9){window.location.reload(); }
+ }
+
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

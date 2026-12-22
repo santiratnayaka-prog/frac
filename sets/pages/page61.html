@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:200px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සම්භාවිතා සොයමු.  </h2>
+
+<p id='bx'>ඊතලය අසළ නතරවෙන අංකය කුමක්ද?</p>
+ 
+    
+    <svg width='270px' height='175px' style=''> 
+<g transform='translate(110,110)scale(0.6)' id='round'>
+<circle cx=0 cy=0 r=100 fill='none' stroke='black' stroke-width=5 />
+ <path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#f00' />
+  <path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#0f0'  transform='rotate(45)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#0ff'  transform='rotate(90)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#ff0'  transform='rotate(135)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#f00'  transform='rotate(180)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#0f0'  transform='rotate(225)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#0ff'  transform='rotate(270)'/>
+<path d=" M 0 0 100 0 A 100 100 0 0 1 71 71" stroke='black' fill='#ff0'  transform='rotate(315)'/>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(23)'>1</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(68)'>2</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(113)'>3</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(158)'>4</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(205)'>5</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(250)'>6</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(295)'>7</text>
+<text style='font-size:28px;font-family:arial' fill='black' x=-10 y=-50 transform='rotate(340)'>8</text>
+
+
+</g>
+<path d="M 280,115 260,115  260,110 250,120 260,130 260,125 280,125 280,115"  fill='black' transform='translate(7,120)rotate(-40)scale(0.6)'/>
+
+</svg>
+
+<script>
+var n=0;var t;var num=0; var a=0;var s=0;var m=0;var p=0;var q=0;
+function rot(){
+t=setTimeout('rot()',1);
+n++;
+round.setAttribute('transform','translate(110,110)rotate('+n+' 0 0)scale(0.6)')
+if(n==(num*45) && a==1){clearTimeout(t);n=-90;
+
+//------------
+
+//-------------
+tx1.innerHTML="අංක 4 ලැබීම(<i>A</i>)";
+tx2.innerHTML= " = {4} "; 
+tx3.innerHTML="<i>n</i>(<i>A</i>)";
+tx4.innerHTML="= 1";
+tx5.innerHTML="<i>p</i>(<i>A</i>)";
+katex.render(algebra.toTex('=\\frac {n(A)} {n(S)} '),tx6);
+katex.render(algebra.toTex('= \\frac 1 8 '),tx8);
+a=0;
+btn2.style.display='none';
+btn3.style.display='block';
+bx.innerHTML="ඉරට්ට සංඛ්‍යාවක්  ලැබීමේ සම්භාවිතාව සොයමු.";
+}
+
+
+if(n==(num*45) && s==1){
+t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML = "= {1";
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==2){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 2';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==3){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 3';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+
+if(n==(num*45) && s==4){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 4';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==5){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 5';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==6){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 6';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==7){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 7';
+clearTimeout(t);n=-90;btn1.disabled=false;
+}
+if(n==(num*45) && s==8){
+
+//t1.innerHTML="නියැදි අවකාශය (<i>S</i>)";
+t2.innerHTML+=', 8}';
+t3.innerHTML='<i>n</i>(<i>S</i>)';t4.innerHTML= '= 8';
+clearTimeout(t);n=-90;btn1.style.display='none';
+btn2.style.display='block';
+s=0;
+bx.innerHTML="අංක 4 ලැබීමේ සම්භාවිතාව සොයමු.";
+}
+
+
+//---
+if(n==(num*45) && m==1){
+
+tx1.innerHTML="ඉරට්ට සංඛ්‍යාවක් ලැබීම (<i>B</i>)";
+tx2.innerHTML='= {2';
+clearTimeout(t);n=-90;btn3.disabled=false;
+}
+
+if(n==(num*45) && m==2){
+
+//tx1.innerHTML="ඉරට්ට සංඛ්‍යාවක් ලැබීම (<i>B</i>)";
+tx2.innerHTML+=', 4';
+clearTimeout(t);n=-90;btn3.disabled=false;
+}
+if(n==(num*45) && m==3){
+
+//tx1.innerHTML="ඉරට්ට සංඛ්‍යාවක් ලැබීම (<i>B</i>)";
+tx2.innerHTML+=', 6';
+clearTimeout(t);n=-90;btn3.disabled=false;
+}
+if(n==(num*45) && m==4){
+
+//tx1.innerHTML="ඉරට්ට සංඛ්‍යාවක් ලැබීම (<i>B</i>)";
+tx2.innerHTML+=', 8}';
+tx3.innerHTML="<i>n</i>(<i>B</i>)";
+tx4.innerHTML="= 4";
+tx5.innerHTML="<i>p</i>(<i>B</i>)";
+katex.render(algebra.toTex('=\\frac {n(B)} {n(S)} '),tx6);
+katex.render(algebra.toTex('= \\frac 4 8 = \\frac 1 2'),tx8);
+clearTimeout(t);n=-90;btn3.style.display='none';
+btn4.style.display='block';
+m=0;
+bx.innerHTML="නිල් ඔත්තේ  සංඛ්‍යාවක්  ලැබීමේ සම්භාවිතාව.";
+}
+//-----------
+if(n==(num*45) && p==1){
+
+tx1.innerHTML="නිල් ඔත්තේ  සංඛ්‍යාවක් ලැබීම (<i>C</i>)";
+tx2.innerHTML='={1';
+clearTimeout(t);n=-90;btn4.disabled=false;
+}
+if(n==(num*45) && p==2){
+
+//tx1.innerHTML="ඉරට්ට සංඛ්‍යාවක් ලැබීම (<i>B</i>)";
+tx2.innerHTML+=', 5}';
+tx3.innerHTML="<i>n</i>(<i>C</i>)";
+tx4.innerHTML="= 2";
+tx5.innerHTML="<i>p</i>(<i>C</i>)";
+katex.render(algebra.toTex('=\\frac {n(C)} {n(S)}'),tx6);
+katex.render(algebra.toTex('= \\frac 2 8 = \\frac 1 4'),tx8);
+
+clearTimeout(t);n=-90;btn4.style.display='none';
+btn5.style.display='block';
+p=0;
+bx.innerHTML="5ට වැඩි   සංඛ්‍යාවක්  ලැබීමේ සම්භාවිතාව.";
+}
+
+//-----------
+if(n==(num*45) && q==1){
+
+tx1.innerHTML="5ට වැඩි  සංඛ්‍යාවක් ලැබීම (<i>D</i>)";
+tx2.innerHTML='={6';
+clearTimeout(t);n=-90;btn5.disabled=false;
+}
+
+if(n==(num*45) && q==2){
+
+
+tx2.innerHTML+=', 7';
+clearTimeout(t);n=-90;btn5.disabled=false;
+}
+if(n==(num*45) && q==3){
+
+
+tx2.innerHTML+=', 8}';
+tx3.innerHTML="<i>n</i>(<i>D</i>)";
+tx4.innerHTML="= 3";
+tx5.innerHTML="<i>p</i>(<i>D</i>)";
+katex.render(algebra.toTex('=\\frac {n(D)} {n(S)}'),tx6);
+katex.render(algebra.toTex('= \\frac 3 8 '),tx8);
+clearTimeout(t);n=-90;btn5.style.display='none';
+btn6.style.display='block';
+q=0;
+bx.innerHTML=" අවබෝධවන තෙක් නැවතත් කරන්න.";
+}
+
+
+}
+
+
+
+//--------------
+
+function step1(){
+ //num=1+ Math.floor(Math.random()*8); 
+s++;
+btn1.disabled=true;
+
+if(s==1){num=1}
+if(s==2){num=8}
+if(s==3){num=7}
+if(s==4){num=6}
+if(s==5){num=5}
+if(s==6){num=4}
+if(s==7){num=3}
+if(s==8){num=2
+
+}
+rot();	
+
+
+
+}
+
+function step2(){
+a=1;
+num=6;
+rot();
+
+
+}
+
+function step3(){
+  m++;
+  btn3.disabled=true;
+
+  if(m==1){num=8;tx1.innerHTML="";
+   tx2.innerHTML="";
+  tx3.innerHTML="";  tx4.innerHTML=""; 
+  tx5.innerHTML="";  tx6.innerHTML=""; 
+  tx8.innerHTML=""; 
+  }
+  if(m==2){num=6;}
+  if(m==3){num=4;}
+  if(m==4){num=2;}
+rot();
+
+
+}
+function step4(){
+  p++;
+  btn4.disabled=true;
+
+  if(p==1){num=1;tx1.innerHTML="";
+   tx2.innerHTML="";
+  tx3.innerHTML="";  tx4.innerHTML=""; 
+  tx5.innerHTML="";  tx6.innerHTML=""; 
+  tx8.innerHTML=""; 
+  }
+  if(p==2){num=5;}
+  
+rot();
+
+
+}
+
+function step5(){
+  q++;
+  btn5.disabled=true;
+
+  if(q==1){num=4;tx1.innerHTML="";
+   tx2.innerHTML="";
+  tx3.innerHTML="";  tx4.innerHTML=""; 
+  tx5.innerHTML="";  tx6.innerHTML=""; 
+  tx8.innerHTML=""; 
+  }
+  if(q==2){num=3;}
+  if(q==3){num=2;}
+rot();
+
+
+}
+function step6(){
+window.location.reload();
+}
+//katex.render(algebra.toTex('\\frac 3 5 '),t1);
+</script>
+
+
+<div id='box1'>
+<table border=0>
+<tr><td id='t1' colspan=2></td><td id='t2'></td></tr>
+<tr><td > &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; </td><td id='t3'></td><td id='t4'></td></tr>
+</table>
+</div> 
+
+<div id='box2'>
+<table >
+<tr><td id='tx1'colspan=2></td><td id='tx2'></td></tr>
+<tr><td > &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; </td><td id='tx3'></td><td id='tx4'></td></tr>
+<tr><td > &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; </td><td id='tx5'></td><td id='tx6'></td></tr>
+<tr><td > &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; </td><td id='tx7'></td><td id='tx8'></td></tr>
+</table>
+</div> 
+ <button onclick='step1()' id='btn1' >නියැදි අවකාශය</button>
+ <button onclick='step2()' id='btn2' style='display:none' >අංක 4 ලැබීම</button>
+ <button onclick='step3()' id='btn3' style='display:none'>ඉරට්ටේ සංඛයාවක් ලැබීම</button>
+<button onclick='step4()' id='btn4' style='display:none'>නිල් ඔත්තේ සංඛයාවක්  ලැබීම</button>
+<button onclick='step5()' id='btn5' style='display:none'>5ට වැඩි සංඛයාවක්  ලැබීම</button>
+
+<button onclick='step6()' id='btn6' style='display:none'>නැවතත්</button>
+
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

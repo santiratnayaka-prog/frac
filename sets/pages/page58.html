@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:20px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස.  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span 
+style='font-size:30px;color:red' id='mark'>&nbsp;</span></h2>
+
+<p >&nbsp; &nbsp; &nbsp; සම්භාවිතාව සොයන්න.  </p>
+
+
+
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px' >1). උදේට ඉර පෑයීම </td><th><input type='text' id='tu1' /></th><td rowspan=2 style='color:red' id='cw1'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td1' /></th></tr>
+</table>
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px'>2). කළු ගලක් දියේ පාවීම </td><th><input type='text' id='tu2' /></th><td rowspan=2 style='color:red' id='cw2'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td2' /></th></tr>
+</table>
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px'>3). කාසියක් උඩ දමා සිරස ලැබීම </td><th><input type='text' id='tu3' /></th><td rowspan=2 style='color:red' id='cw3'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td3' /></th></tr>
+</table>
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px'> 4). පැති  6 ට 1 - 6 අංක යෙදූ දාදු කැටය උඩ දමා  5 ලැබීම</td><th><input type='text' id='tu4' /></th><td rowspan=2 style='color:red' id='cw4'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td4' /></th></tr>
+</table>
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px'>5).  එම දාදු කැටය උඩ දමා  ඔත්ත සංඛ්‍යාවක් ලැබීම</td><th><input type='text' id='tu5' /></th><td rowspan=2 style='color:red' id='cw5'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td5' /></th></tr>
+</table>
+
+<table  style='font-size:18px;'>
+<tr><td rowspan=2 width='250px'>6).  මල්ලක  රතු පෑන් 2 කි.  නිල් පෑන් 3කි. නොබලා ගන්නා පෑන රතු වීම</td><th><input type='text' id='tu6' /></th><td rowspan=2 style='color:red' id='cw6'>&nbsp;</td></tr>
+<tr><th style='border-top:solid thin'><input type='text' id='td6' /></th></tr>
+</table>
+
+<br>
+ <button onclick='check()' id='btn1'>හරි වැරදි</button>
+ <button onclick='again()' id='btn2'>නැවතත්</button>
+<script>
+var m=0;
+function check(){
+btn1.disabled=true;
+if(tu1.value==1 && td1.value==1){cw1.innerHTML='&check;'; m=m+10;}else{cw1.innerHTML='&cross;'}
+if(tu2.value=='0' && td2.value==1){cw2.innerHTML='&check;'; m=m+10;}else{cw2.innerHTML='&cross;'}
+if(tu3.value==1 && td3.value==2){cw3.innerHTML='&check;'; m=m+20;}else{cw3.innerHTML='&cross;'}
+if(tu4.value==1 && td4.value==6){cw4.innerHTML='&check;'; m=m+20;}else{cw4.innerHTML='&cross;'}
+if((tu5.value==1 && td5.value==2) || (tu5.value==3 && td5.value==6)){cw5.innerHTML='&check;'; m=m+20;}else{cw5.innerHTML='&cross;'}
+if(tu6.value==2 && td6.value==5){cw6.innerHTML='&check;'; m=m+20;}else{cw6.innerHTML='&cross;'}
+mark.innerHTML=m+"%";
+}
+function again(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

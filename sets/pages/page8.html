@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:20px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:200px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >අභිශූන්‍ය කුලක. </h2>
+<p>&nbsp; &nbsp; &nbsp;  අවයව කිසිවක් නැති කුලක අභිශූන්‍ය කුලක ලෙස හැඳින් වේ. එය පහත ආකාරයට සංකේතවලින් දැක්විය හැක. </p>
+<p><i> B </i>= {1ත් 2ත් අතර පූර්ණ සංඛ්‍යා }</p>
+<p>
+<span id='txt2'></span> හෝ  <span id='txt3'></span>ලෙස දැක්වේ.<br> <br><span id='txt4'></span></p>
+<button onclick='set()'>අභිශූන්‍ය කුලක</button>
+<ul id='box'></ul>
+<script>
+katex.render(algebra.toTex('B = \\lbrace \\rbrace'),txt2);
+katex.render(algebra.toTex('B = \\text{\\O}'),txt3);
+katex.render(algebra.toTex('n(B) = 0'),txt4);
+var ar=['{1ත් 10ත් අතර 10 ගුණාකාර}','{0ට වැඩි ඍණ නිඛිල}','{6 ශ්‍රෙණියේ ඉගෙනුම ලබන සාමාන්‍ය පෙළ සමත් සිසුන්}','{100ට වැඩි ඉලක්කම් 2කේ සංඛ්‍යා}','{සඳට පා තැබූ ශ්‍රී ලාංකිකයින්}'];
+var n=0;
+function set(){
+n++;
+box.innerHTML+="<li>"+ar[n-1]+"</li>";
+if(n>5){box.innerHTML="";n=1}
+
+}
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

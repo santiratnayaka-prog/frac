@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස.  </h2>
+
+<p >නියමිත ප්‍රදේශය අඳුරු කරන්න.</p>
+<span style='color:red'>&nbsp; &nbsp; &nbsp;වෙන් රූපයේ ප්‍රදේශයක් මත වරක් ක්ලික් කිරීමෙන් අඳුරු වේ. තව වරක් ක්ලික් කිරීමෙන් අඳුර ඉවත් වේ.</span>
+<table>
+<tr><td>
+<svg width="250px" height="250px" 
+viewBox="0 0 250 250"  style='cursor:pointer'>
+  <g transform='scale(0.8)'> 
+  <path fill='#fff' id='out'  d="M280.178 22.5639l-257.144 0 0 257.144 257.144 0 0 -257.144zm-96.429 42.528l0 0c16.4177,0 30.3622,5.73613 42.0329,17.3076 11.5715,11.6707 17.3076,25.6152 17.3076,42.0329 0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -4.45041,4.45143 -9.19745,8.01095 -14.3403,10.7808 0,0.692467 0,1.48313 0,2.1756 0,16.4177 -5.73613,30.3632 -17.3076,41.9347 -11.6707,11.5715 -25.6162,17.4068 -42.0339,17.4068 -16.3185,0 -30.3622,-5.83535 -41.9337,-17.4068 -11.5715,-11.4733 -17.4068,-25.3186 -17.4068,-41.6381 0,0 0,0 -0.0982007,0 -7.12107,-2.96728 -13.7481,-7.31848 -19.5834,-13.253 -11.5715,-11.5715 -17.4058,-25.516 -17.4058,-41.9337 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329 11.5715,-11.5715 25.6162,-17.3076 41.9347,-17.3076 12.9564,0 24.4287,3.56053 34.4178,10.879 9.88992,-7.31848 21.3622,-10.879 34.3186,-10.879z"  onclick='venout()' />
+  
+  
+  
+  
+  <path fill='#fff' id='cc' d="M211.441 179.323c0,-0.692467 0,-1.48313 0,-2.1756 -8.30757,4.3512 -17.506,6.62601 -27.6926,6.62601 -12.9564,0 -24.4287,-3.65873 -34.3186,-10.879 -9.98913,7.22028 -21.4614,10.879 -34.4178,10.879 -7.91275,0 -15.3294,-1.38392 -22.2531,-4.15379 0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347z" onclick='vencc()'/>
+  
+  <path fill='#fff' id='ac' d="M92.7591 179.323c0,0.099213 0,0.198426 0,0.296627 6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879 -2.67065,-1.87897 -5.24209,-4.05457 -7.61612,-6.52781 -11.0764,-11.0764 -16.8126,-24.3295 -17.3076,-39.7571 -5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329z" onclick='venac()' />
+  
+  <path fill='#fff' id='bb' d="M225.782 82.3995c-11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879 2.57144,1.87897 5.14288,4.05457 7.61511,6.4286 11.4723,11.5715 17.3076,25.4178 17.3076,41.7363 0.099213,0 0.099213,0 0.197414,0 7.12107,2.86807 13.6489,7.31848 19.5834,13.1538 10.9772,11.0774 16.8126,24.3295 17.3076,39.8573 5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329z" onclick='venbb()' />
+  
+  <path fill='#fff' id='ab' d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661 8.30859,-4.45143 17.506,-6.62703 27.5934,-6.62703 8.01095,0 15.4286,1.38493 22.2531,4.15379 0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286z" onclick='venab()' />
+  
+  <path fill='#fff' id='bc' d="M174.55 124.136l-0.197414 0.296627c0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -2.47223,2.47324 -5.04367,4.64884 -7.61511,6.52781 9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601 -0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538z" onclick='venbc()' />
+  
+  <path fill='#fff' id='abc' d="M174.353 124.432c0,-0.0982007 0,-0.197414 0,-0.296627 -6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703 0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781 2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337z" onclick='venabc()' />
+  
+  <path fill='#fff' id='aa' d="M141.814 82.3995c2.37403,-2.37403 4.94547,-4.54963 7.61612,-6.4286 -9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253l0.0982007 -0.296627c0,-16.4177 5.83535,-30.3622 17.4068,-42.0329 4.35221,-4.3512 9.19745,-7.91173 14.3403,-10.6806 -0.0982007,-0.692467 -0.0982007,-1.38493 -0.0982007,-2.17661 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329z"  onclick='venaa()' />
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329 -11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c-0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538 -0.0982007,0 -0.0982007,0 -0.197414,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-0.0982007 0,-0.197414 0,-0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347 0,-0.692467 0,-1.48313 0,-2.1756"/>
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253 0.0982007,0 0.0982007,0 0.0982007,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c-6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c-5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329 0,0.099213 0,0.198426 0,0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781"/>
+  
+  <polygon stroke='black' stroke-width=2  fill='none' points="23.0336,22.5639 23.0336,279.708 280.178,279.708 280.178,22.5639 "/>
+ <text x=10 y=20 style='font-size:24px'> &Escr; </text>
+<text x=0 y=155 style='font-size:24px;font-style:italic'> A </text>
+<text x=295 y=155 style='font-size:24px;font-style:italic'> B </text>
+<text x=295 y=215 style='font-size:24px;font-style:italic'> C </text>
+<path d="M15,150 50,150 50,145 60,150 50,155 50,150  " stroke="black" />
+
+<path d="M290,150 250,150 250,145 240,150 250,155 250,150   " stroke="black" />
+<path d="M290,210 220,210 220,205 210,210 220,215 220,210   " stroke="black" />
+</g>
+</svg>
+ &nbsp; &nbsp; </td> <th style='font-size:30px;color:red' id='cw'></th></tr></table>
+<table width='' height=''>
+<tr><th
+id='txt' style='font-size:26px' ></th></tr>
+
+<tr><th><button onclick='ven()' id='btn1'  style=''>අරඹන්න</button><button onclick='check()' id='btn2'  style='display:none'>හරිවැරදි </button></th>  </tr>
+<tr><th id='mark'></th></tr>
+</table>
+
+
+<script>
+var out1=0; var msg='';
+function venout(){
+out1++; if(out1>1){out1=0}
+if(out1==1){
+out.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+
+}else{
+out.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+var aa1=0;
+function venaa(){
+aa1++; if(aa1>1){aa1=0}
+if(aa1==1){
+aa.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+aa.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var ab1=0;
+function venab(){
+ab1++; if(ab1>1){ab1=0}
+if(ab1==1){
+ab.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+ab.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var ac1=0;
+function venac(){
+ac1++; if(ac1>1){ac1=0}
+if(ac1==1){
+ac.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+ac.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var abc1=0;
+function venabc(){
+abc1++; if(abc1>1){abc1=0}
+if(abc1==1){
+abc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+abc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var bc1=0;
+function venbc(){
+bc1++; if(bc1>1){bc1=0}
+if(bc1==1){
+bc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+bc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var bb1=0;
+function venbb(){
+bb1++; if(bb1>1){bb1=0}
+if(bb1==1){
+bb.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+bb.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var cc1=0;
+function vencc(){
+cc1++; if(cc1>1){cc1=0}
+if(cc1==1){
+cc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+cc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+//--------
+var ar1=["&Escr;", "<i>A</i>", "<i>B</i>", "<i>C</i>", " <i>A</i> &cap; <i>B</i>"," <i>A</i> &cap; <i>C</i>"," <i>B</i> &cap; <i>C</i>"," <i>A</i> &cap; <i>B</i> &cap; <i>C</i>"," <i>A</i> &cup; <i>B</i> &cup; <i>C</i>"," (<i>A</i> &cup; <i>B</i> &cup; <i>C</i>)&prime;"," (<i>A</i> &cap; <i>B</i> &cap; <i>C</i>)&prime;"," (<i>A</i> &cap; <i>B</i>) &cap; <i>C</i> &prime;"," (<i>A</i> &cap; <i>C</i>) &cap; <i>B</i>&prime;"," (<i>B</i> &cap; <i>C</i>) &cap; <i>A</i>&prime;"," <i>B</i> &cap; (<i>A</i> &cup; <i>C</i>)&prime;"," <i>C</i> &cap; (<i>A</i> &cup; <i>B</i>)&prime;"," (<i>A</i> &cup; <i>B</i>) &cap; <i>C</i> &prime;"," (<i>B</i> &cup; <i>C</i>) &cap; <i>A</i>&prime;"," (<i>A</i> &cup; <i>C</i>) &cap; <i>B</i>&prime;"," <i>A</i>&prime;"," <i>B</i>&prime;"," <i>C</i> &prime;"," (<i>A</i> &cap; <i>B</i>) &cup;  (<i>B</i> &cap; <i>C</i>) &cup;  (<i>A</i> &cap; <i>C</i>)"];
+var ar2=["11111111","01001101","00101011","00010111","00001001","00000101","00000011","00000001","01111111","10000000","11111110","00001000","00000100","00000010","00100000","00010000","01101000","00110010","01010100","10110010","11010100","11101000","00001111"];
+
+var n=0;
+function ven(){
+n=Math.floor(Math.random()*23);
+
+btn1.style.display='none';
+btn2.style.display='block';
+btn1.innerHTML="වෙනත්";
+txt.innerHTML=ar1[n];
+cw.innerHTML="";
+
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+out1=0;aa1=0;ab1=0;ac1=0;bc1=0;bb1=0;cc1=0;abc1=0;
+}
+var c=0; var w=0;
+function check(){
+btn2.style.display='none';
+btn1.style.display='block';
+if(msg==ar2[n]){
+cw.innerHTML='&check;' ;c++;
+
+}else{
+cw.innerHTML='&cross;'; w++;
+
+}
+mark.innerHTML="නිවැරදි ගණන = " + c +" &nbsp; &nbsp; &nbsp; වැරදි ගණන = " + w;
+
+}
+function again(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

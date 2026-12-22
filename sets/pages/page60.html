@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සම්භාවිතා සොයමු.  </h2>
+
+<p id='bx'>&nbsp; &nbsp; &nbsp;පියවර  එකින් එක හොඳින් අවබෝධ කර ගන්න.</p>
+ 
+ 
+<table style='font-size:18px'>
+<tr><td id='qu' colspan=2></td></tr>
+
+
+<tr><td id='a1' style='text-align:right;'   width='50px'></td><td id='a2'></td></tr>
+<tr><td id='b1' style='text-align:right;'></td><td id='b2'></td></tr>
+
+
+<tr><td id='c1' style='text-align:right;' style='text-align:right;'></td><td id='c2'></td></tr>
+<tr><td id='d1' style='text-align:right;'></td><td id='d2'></td></tr>
+
+
+<tr><td id='e1' style='text-align:right;'></td><td id='e2'></td></tr>
+<tr><td id='f1' style='text-align:right;'></td><td id='f2'></td></tr>
+<tr><td colspan=2></td></tr>
+
+<tr><td id='g1' style='text-align:right;'></td><td id='g2'></td></tr>
+<tr><td id='h1' style='text-align:right;'></td><td id='h2'></td></tr>
+
+<tr><td id='i1' style='text-align:right;'></td><td id='i2'></td></tr>
+<tr><td id='j1' style='text-align:right;'></td><td id='j2'></td></tr>
+<tr><td colspan=2><button onclick='prob1(this)' >පරීක්ෂණ 1 </button> </td></tr>
+</table>
+
+<script>
+var n=0;
+function prob1(me){
+n++;
+if(n==1){
+me.innerHTML="නියැදි අවකාශය";
+qu.innerHTML="1). සාධාරණ කාසියක්  උඩ දමා වැටෙන පැත්ත විමසීම.";
+}
+if(n==2){
+me.innerHTML="සිද්ධි 1";
+a1.innerHTML="<i>S</i> = "; 
+a2.innerHTML="  {සිරස , අගය} ";
+b1.innerHTML="<i>n</i>(<i>S</i>) = "; 
+b2.innerHTML="  2 ";
+}
+if(n==3){
+me.innerHTML="සම්භාවිතාව";
+c1.innerHTML="<i>A</i> = "; 
+c2.innerHTML="    {සිරස ලැබීම} ";
+d1.innerHTML="<i>n</i>(<i>A</i>) = "; 
+d2.innerHTML="  1 ";
+}
+if(n==4){
+me.innerHTML="සිද්ධි 2";
+e1.innerHTML="<i>p</i>(<i>A</i>) = "; 
+f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(A)}{n(S)} '),e2);
+katex.render(algebra.toTex(' \\frac {1}{2} '),f2);
+}
+
+if(n==5){
+me.innerHTML="සම්භාවිතාව";
+g1.innerHTML="<i>B</i> = "; 
+g2.innerHTML="    {අගය ලැබීම} ";
+h1.innerHTML="<i>n</i>(<i>B</i>) = "; 
+h2.innerHTML="  1 ";
+}
+if(n==6){
+me.innerHTML="පරීක්ෂණ 2";
+i1.innerHTML="<i>p</i>(<i>B</i>) = "; 
+j1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(B)}{n(S)} '),i2);
+katex.render(algebra.toTex(' \\frac {1}{2} '),j2);
+}
+//-------------------
+
+if(n==7){
+me.innerHTML="නියැදි අවකාශය";
+qu.innerHTML="2). 1 - 6 අංක ඇති දාදු කැටයක් උඩ දැමීම.";
+bx.innerHTML="";
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+j1.innerHTML="";j2.innerHTML="";
+
+
+}
+if(n==8){
+me.innerHTML="සිද්ධි 1";
+a1.innerHTML="<i>S</i> = "; 
+a2.innerHTML="  {1, 2, 3, 4, 5, 6} ";
+b1.innerHTML="<i>n</i>(<i>S</i>) = "; 
+b2.innerHTML="  6 ";
+}
+if(n==9){
+me.innerHTML="සම්භාවිතාව";
+c1.innerHTML="<i>C</i> = "; 
+c2.innerHTML=" {3 වැටීම } = {3} ";
+d1.innerHTML="<i>n</i>(<i>C</i>) = "; 
+d2.innerHTML="  1 ";
+}
+if(n==10){
+me.innerHTML="සිද්ධි 2";
+e1.innerHTML="<i>p</i>(<i>C</i>) = "; 
+f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(C)}{n(S)} '),e2);
+katex.render(algebra.toTex(' \\frac {1}{6} '),f2);
+}
+
+if(n==11){
+me.innerHTML="සම්භාවිතාව";
+g1.innerHTML="<i>D</i> = "; 
+g2.innerHTML="{2ට වැඩි සංඛ්‍යාවක් වැටීම} ={3,4,5,6}";
+h1.innerHTML="<i>n</i>(<i>D</i>) = "; 
+h2.innerHTML="  4 ";
+}
+if(n==12){
+me.innerHTML="පරීක්ෂණ 3";
+i1.innerHTML="<i>p</i>(<i>D</i>) = "; 
+j1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(D)}{n(S)} '),i2);
+katex.render(algebra.toTex(' \\frac {4}{6} = \\frac {2}{3}'),j2);
+}
+
+//-------------------
+
+if(n==13){
+me.innerHTML="නියැදි අවකාශය";
+qu.innerHTML="3).   එකම වර්ගයේ රතු පාට පෑන්  3ක් හා නිල් පෑන් 2ක් ඇතුළ නොපෙනෙන මල්ලක දමා ඇත.  අත දමා මල්ලෙන්  පෑනක් එළියට ගැනීම. ";
+
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+j1.innerHTML="";j2.innerHTML="";
+
+
+}
+if(n==14){
+me.innerHTML="සිද්ධි 1";
+a1.innerHTML="<i>S</i> = "; 
+a2.innerHTML="  {ර, ර, ර, නි, නි} ";
+b1.innerHTML="<i>n</i>(<i>S</i>) = "; 
+b2.innerHTML="  5 ";
+}
+if(n==15){
+me.innerHTML="සම්භාවිතාව";
+c1.innerHTML="<i>R</i> = "; 
+c2.innerHTML=" {රතු පෑනක් ලැබීම } = {ර, ර, ර} ";
+d1.innerHTML="<i>n</i>(<i>R</i>) = "; 
+d2.innerHTML="  3 ";
+}
+if(n==16){
+me.innerHTML="සිද්ධි 2";
+e1.innerHTML="<i>p</i>(<i>R</i>) = "; 
+f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(R)}{n(S)} '),e2);
+katex.render(algebra.toTex(' \\frac {3}{5} '),f2);
+}
+
+if(n==17){
+me.innerHTML="සම්භාවිතාව";
+g1.innerHTML="<i>B</i> = "; 
+g2.innerHTML="{නිල් පෑනක් ලැබීම} ={නි, නි}";
+h1.innerHTML="<i>n</i>(<i>B</i>) = "; 
+h2.innerHTML="  2 ";
+}
+if(n==18){
+me.innerHTML="පරීක්ෂණ 3";
+i1.innerHTML="<i>p</i>(<i>B</i>) = "; 
+j1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(B)}{n(S)} '),i2);
+katex.render(algebra.toTex(' \\frac {2}{5} '),j2);
+}
+
+//-------------------
+
+if(n==19){
+me.innerHTML="නියැදි අවකාශය";
+qu.innerHTML="4).   එකම වර්ගයේ රතු පාට පෑන්  3ක් හා නිල් පෑන් 1ක් ඇතුළ නොපෙනෙන මල්ලක දමා ඇත.  අත දමා මල්ලෙන්  පෑන් දෙකක්  එළියට ගැනීම.  ";
+
+a1.innerHTML="";a2.innerHTML="";
+b1.innerHTML="";b2.innerHTML="";
+
+c1.innerHTML="";c2.innerHTML="";
+d1.innerHTML="";d2.innerHTML="";
+e1.innerHTML="";e2.innerHTML="";
+f1.innerHTML="";f2.innerHTML="";
+g1.innerHTML="";g2.innerHTML="";
+h1.innerHTML="";h2.innerHTML="";
+i1.innerHTML="";i2.innerHTML="";
+j1.innerHTML="";j2.innerHTML="";
+
+
+}
+if(n==20){
+me.innerHTML="සිද්ධි 1";
+a1.innerHTML="<i>S</i> = "; 
+a2.innerHTML="  {ර<sub>1</sub>ර<sub>2</sub>, ර<sub>1</sub>ර<sub>3</sub>, ර<sub>2</sub>ර<sub>3</sub>,ර<sub>1</sub>නි, ර<sub>2</sub>නි, ර<sub>3</sub>නි} ";
+b1.innerHTML="<i>n</i>(<i>S</i>) = "; 
+b2.innerHTML="  6 ";
+}
+if(n==21){
+me.innerHTML="සම්භාවිතාව";
+c1.innerHTML="<i>A</i> = "; 
+c2.innerHTML=" {එකම පාට පෑන්  දෙකක්  ලැබීම  } <br> {ර<sub>1</sub>ර<sub>2</sub>, ර<sub>1</sub>ර<sub>3</sub>, ර<sub>2</sub>ර<sub>3</sub>} ";
+d1.innerHTML="<i>n</i>(<i>A</i>) = "; 
+d2.innerHTML="  3 ";
+}
+if(n==22){
+me.innerHTML="සිද්ධි 2";
+e1.innerHTML="<i>p</i>(<i>A</i>) = "; 
+f1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(A)}{n(S)} '),e2);
+katex.render(algebra.toTex(' \\frac {3}{6} = \\frac 1 2 '),f2);
+}
+
+if(n==23){
+me.innerHTML="සම්භාවිතාව";
+g1.innerHTML="<i>B</i> = "; 
+g2.innerHTML="{පාට දෙකෙන් පෑන්  දෙකක් ලැබීම}<br> {ර<sub>1</sub>නි, ර<sub>2</sub>නි, ර<sub>3</sub>නි}";
+h1.innerHTML="<i>n</i>(<i>B</i>) = "; 
+h2.innerHTML="  3 ";
+}
+if(n==24){
+me.innerHTML="නැවතත්";
+i1.innerHTML="<i>p</i>(<i>B</i>) = "; 
+j1.innerHTML=" = "; 
+katex.render(algebra.toTex(' \\frac {n(B)}{n(S)} '),i2);
+katex.render(algebra.toTex(' \\frac {3}{6} = \\frac 1 2'),j2);
+}
+
+if(n==25){window.location.reload();}
+
+}
+
+
+//katex.render(algebra.toTex('\\frac 3 5 '),t1);
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

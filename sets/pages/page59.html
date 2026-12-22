@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >නියැදි අවකාශය හා සිද්ධි.  </h2>
+
+<p >&nbsp; &nbsp; &nbsp;සසම්භාවී පරීක්ෂණයක  සියළු සිදුවීම් කුලකය එහි <b>නියැදි අවකාශයයි. </b>එම කුලකය  <i>S</i> ලෙස හඳුන්වයි. එහි  සියළු උප කුලක සිද්ධි වශයෙන් සැලකේ.</p>
+<center> 
+<table height='80px' width='70x' style='display:none' id='dadu' border=0>
+<tr><th>
+<img id="img1" src="../images/dadu1.png" width="60px"  />
+<img id="img2" src="../images/dadu2.png" width="60px"  style='display:none' />
+<img id="img3" src="../images/dadu3.png" width="60px"  style='display:none' />
+<img id="img4" src="../images/dadu4.png" width="60px"  style='display:none' />
+<img id="img5" src="../images/dadu5.png" width="60px"  style='display:none' />
+<img id="img6" src="../images/dadu6.png" width="60px"  style='display:none' />
+</th></tr>
+<tr><th><span id='txt'></span></th></tr>
+</table>
+</center>
+
+
+<center>
+<div id='box1' style='font-size:24px'></div>
+<div id='box2' style='font-size:20px'></div>
+<div id='box3' style='font-size:20px'></div>
+<div id='box4' style='font-size:20px'></div>
+<div id='box5' style='font-size:20px'></div>
+
+<table style='border:solid thin;display:none' id='tab'>
+<tr><th rowspan=2>සිද්ධියක සම්භාවිතාව =</th> <th>සිද්ධියේ අවයව ගණන</th>  </tr>
+<tr><th style='border-top:solid thin'>නියැදි අවකාශයේ අවයව ගණන</th>  </tr></table>
+<span id='br1' style='font-size:18px;color:blue'></span>
+
+<div id='box6' style='width:160px;height:40px;border:solid thin;padding:10px; border-radius:5px;background:#ffd;font-size:20px;text-align:center; display:none'>
+
+</div><span id='br2'></span>
+<button onclick='prob1(this)' >පරීක්ෂණය </button> 
+</center>
+<script>
+var num=1;
+
+
+var p=0.1; var q=0.1;
+var r=0.1; var s=0.1; 
+var v=0.1; var u=0.1;
+ function tim1(){
+ var t=setTimeout('tim1()',100);
+ p=p+0.1;
+ img1.style.transform="scale("+p+")";
+ if(p>0.9){
+  p=0.1;clearTimeout(t);
+ txt.innerHTML=" අගය  -  " + num ;
+//katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ } 
+ function tim2(){
+ var t=setTimeout('tim2()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim3(){
+ var t=setTimeout('tim3()',100);
+ r=r+0.1;
+ img3.style.transform="scale("+r+")";
+ if(r>0.9){r=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ 
+ function tim4(){
+ var t=setTimeout('tim4()',100);
+ s=s+0.1;
+ img4.style.transform="scale("+s+")";
+ if(s>0.9){s=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+ // katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim5(){
+ var t=setTimeout('tim5()',100);
+ u=u+0.1;
+ img5.style.transform="scale("+u+")";
+ if(u>0.9){u=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+ // katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim6(){
+ var t=setTimeout('tim6()',100);
+ v=v+0.1;
+ img6.style.transform="scale("+v+")";
+ if(v>0.9){v=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ //---------------------
+ var tm;
+ var n=0; var s1=0;var s2=0;var s3=0;var s4=0;var s5=0;var s6=0;
+   function daduwa(){
+   tm=setTimeout('daduwa()',3000);
+   n++;
+   txt.innerHTML='';
+   num= 1+ Math.floor(Math.random()*6) 
+if(n>100){clearTimeout(tm);}
+if(num==1){s1++;
+img1.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim1();
+ 
+  }
+if(num==2){s2++;
+img2.style.display='block';
+img1.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim2();
+ 
+  }
+ if(num==3){s3++;
+img3.style.display='block';
+img2.style.display='none';
+img1.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim3();
+ 
+  } 
+ if(num==4){s4++;
+img4.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img1.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim4();
+ 
+  } 
+ if(num==5){s5++;
+img5.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img1.style.display='none';
+img6.style.display='none';
+
+tim5();
+ 
+  } 
+ if(num==6){s6++;
+img6.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img1.style.display='none';
+
+tim6();
+ 
+  } 
+  
+  
+  }
+
+
+
+
+
+
+
+var nn=0;
+function prob1(me){
+nn++;
+if(nn==1){
+daduwa();
+ 
+me.innerHTML="නියැදි අවකාශය";
+box1.innerHTML="1 - 6 අංක ඇති  නො නැඹුරු දාදු කැටයක් උඩ දැමීම.";
+dadu.style.display='block';
+box2.innerHTML="<span style='color:blue'>දාදු කැටය සාධාරණ වස්තුවක් බැවින්  සෑම ප්‍රතිඵලයක් ම ලැබීමේ හැකියාව සමානය. එබැවින් මෙය <u>සමසේ භව්‍ය ප්‍රතිඵල </u>සහිත පරීක්ෂණයක් යැයි කියනු ලැබේ. </span>";
+}
+if(nn==2){
+clearTimeout(tm);
+dadu.style.display='none';
+
+me.innerHTML="සරල සිද්ධි ";
+box1.style.display='none';
+box2.innerHTML="<span style='color:blue'>නියැදි අවකාශය </span><br><i>S</i> = {1, 2, 3, 4, 5, 6} &nbsp; &nbsp; &nbsp; <i>n</i>(<i>S</i>) = 6 "; 
+
+}
+
+
+
+
+if(nn==3){
+me.innerHTML="සම්භාවිතාව";
+box3.innerHTML="<span style='color:blue'>සරල සිද්ධි</span> (එක් ප්‍රතිඵලයක් ඇති)<br>{1}, {2},{3},{4},{5},{6} <br><span style='color:blue'>3 සංඛ්‍යාවක් ලැබීම </span><br><i>A</i> = {3} &nbsp; &nbsp; <i>n</i>(<i>A</i>) = 1";
+}
+if(nn==4){
+me.innerHTML="සංයුක්ත සිද්ධි";
+box5.innerHTML="<span style='color:blue'> <i>A</i>හි සම්භාවිතාව </span><br><i>p</i>(<i>A</i>)  <span id='t1'></span>"; 
+katex.render(algebra.toTex('= \\frac {n(A)}{n(S)} = \\frac 1 6'),t1);
+
+}
+
+if(nn==5){
+me.innerHTML="සම්භාවිතාව";
+box3.innerHTML="<span style='color:blue'> සංයුක්ත සිද්ධි </span>(ප්‍රතිඵල කීපයක් ඇති) <br>{1,3,5}, {2,4,6},{3,6},{1,2,3,4}, {5, 6} .... ‌බොහෝ ය.      <br><span style='color:blue'>ඉරට්ටේ සංඛ්‍යාවක් ලැබීම </span><br><i>B</i> = {2, 4, 6} &nbsp; &nbsp; <i>n</i>(<i>B</i>) = 3";
+box5.innerHTML="";
+}
+
+if(nn==6){
+me.innerHTML="අර්ථ දැක්වීම";
+box5.innerHTML="<span style='color:blue'> <i>B</i>හි සම්භාවිතාව </span><br><i>p</i>(<i>B</i>)  <span id='t2'></span>"; 
+
+katex.render(algebra.toTex('= \\frac {n(B)}{n(S)} = \\frac 3 6 =\\frac 1 2'),t2);
+
+}
+
+if(nn==7){
+me.innerHTML="නැවතත්";
+br1.innerHTML="<br><i>S</i> නියැදි අවකාශයේ අවයව ගණන <i>n</i>(<i>S</i>) ද <br> <i>A</i> සිද්ධියක අවයව ගණන <i>n</i>(<i>A</i>)ද  නම් <br><i>A</i>හි සම්භාවිතාව<br><br>";
+br2.innerHTML="<br></br>";
+box1.innerHTML="";box2.innerHTML="";
+box3.innerHTML="";box4.innerHTML="";box5.innerHTML="";
+tab.style.display='block';
+box6.style.display='block';
+
+}
+if(nn==8){window.location.reload();}
+
+}
+
+
+katex.render(algebra.toTex('p(A) = \\frac {n(A)} {n(S)} \\newline'),box6);
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

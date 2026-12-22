@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >උප කුලක. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  එක් කුලකයක අවයව සියල්ල  තවත් කුලකයක ඇත්නම් පළමු කුලකය දෙවැන්නේ   <b>උප කුලකයක්</b> ලෙස හැඳින් වේ. <br>
+<i>A</i> = {1,2,3,4,5 } &nbsp;&nbsp; <i>B</i> = {2,4} &nbsp;&nbsp;  <i>C</i> = {5,6}</p>
+<p> මෙහි  <i>B</i>  කුලකය  <i>A</i> කුලකයේ උපකුලකයකි. </p>
+
+
+<table border=0 style='font-size:20px' cellpadding=2>
+<tr><td bgcolor='#ddf' width='160px'> <i>B</i> &sub; <i>A</i> හෝ  <i>A</i> &sup; <i>B</i></td><td>&nbsp;&nbsp;</td><td style=''>ලෙස අංකනය වේ.</td></tr>
+</table>
+<p> මෙහි <i>C</i>  කුලකය  <i>A</i> කුලකයේ උපකුලකයක් නොවේ. </p>
+<table border=0 style='font-size:20px' cellpadding=2>
+<tr><td bgcolor='#ddf' width='160px'> <i>C</i> &nsub; <i>A</i> හෝ  <i>A</i> &nsup; <i>C</i></td><td>&nbsp;&nbsp;</td><td style=''>ලෙස අංකනය වේ.</td></tr>
+</table>
+<p style='color:blue'>අභිශූන්‍ය කුලකයත්, එම කුලකයත් ඕනෑම   කුලකයක  උප කුලක වේ.</p>
+
+
+<table style='font-size:18px' cellpadding=2>
+<tr><td><button onclick='set1()'>  කුලකය</button></td><td id='t1'></td></tr>
+<tr><td><button onclick='set2()' id='btn' disabled> එහි උප කුලක</button></td><td  id='t2'></td></tr>
+</table>
+
+<script>
+var m=0;
+var ar1=['{2,4}','{1,3,5}','{7655 හි ඉලක්කම්}','{NO හි අකුරු}','{0ත් 3ත් අතර ප්‍රථමක සංඛ්‍යා}' ];
+var ar2=['{} {2,4} {2} {4}','{}{1,3,5}{1,3}{1,5}{3,5}{1}{3}{5}','{}{7,6,5}{7,6}{7,5}{6,5}{7}{6}{5}','{}{N,O}{N}{O}',' {} {2}' ];
+
+function set1(){
+m++;if(m>5){m=1;}
+btn.disabled=false;
+t1.innerHTML=ar1[m-1];t2.innerHTML='';
+}
+function set2(){
+
+t2.innerHTML=ar2[m-1];
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

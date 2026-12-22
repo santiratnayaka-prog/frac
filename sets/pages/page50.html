@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සිදුවීමක විය හැකියාව.  </h2>
+
+<p >&nbsp; &nbsp; &nbsp;අප අවට සිදුවන සිදුවීම් කොටස් 3කට වෙන් කර ගනිමු.</p>
+ 
+<button onclick='prob1()' >ස්ථිරවම සිදුවන</button>
+<div id='box1'></div>
+<button onclick='prob2()' >ස්ථිරවම සිදුනොවන</button>
+<div id='box2'></div>
+<button onclick='prob3()' >අහඹු සිදුවීම්</button>
+<div id='box3'></div>
+<div id='box4' style='display:none'>
+කාසියක් උඩ දැමීමේදී  ප්‍රතිඵල දෙකකි. එනම් සිරස  පැත්ත  හෝ අගය  පැත්ත වැටීමය.
+මෙහි <br>සිරස වැටීම් විය හැකියාව  : <span id='t1'></span><br>
+අගය වැටීම් විය හැකියාව : <span id='t2'></span>
+</div>
+<script>
+
+function prob1(){
+box1.innerHTML="<ul><li>උදේ ට ඉර පෑයීම.</li><li>උඩ දැමූ ගලක් බිම වැටීම.</li><li>සතෙක් මිය යාම.</li></ul><span style='color:blue'>නියතවම සිදුවීමේ විය හැකියාව 1 වේ.</span>";
+box2.innerHTML="";box3.innerHTML="";
+}
+function prob2(){
+box2.innerHTML="<ul><li>බස්නාහිරින් ඉර පෑයීම.</li><li>කළු ගලක් ජලයේ පාවීම.</li><li>ඉබ්බෙක් පියෑඹීම.</li></ul><span style='color:blue'>නියතවම සිදුනොවීමේ විය හැකියාව 0 වේ.</span>";
+box1.innerHTML="";box3.innerHTML="";
+}
+function prob3(){
+box3.innerHTML="<ul><li>අද හවස  වැස්සක් ඇතිවීම.</li><li>ගමනකදී අතරමඟ මිතුරෙකු හමුවීම.</li><li>පය හැප්පීම.</li></ul><span style='color:blue'>සිදුවීම හෝ නොවීම  විය හැකියාව 1  හා  0  අතර වේ. </span>";
+box1.innerHTML="";box2.innerHTML="";
+box4.style.display='block';
+}
+katex.render(algebra.toTex('\\frac 1 2 '),t1);
+katex.render(algebra.toTex('\\frac 1 2 '),t2);
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

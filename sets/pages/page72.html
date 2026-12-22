@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  <script>
+ 
+
+   
+    
+   
+  
+ 
+  </script>
+<h2>ස්වායත්ත සිද්ධි. </h2>
+<p style='font-size:18px'>
+&nbsp; &nbsp; මල්ලක රතු බෝල 3ක්ද, නිල් බෝල 2ක්ද ඇත. අහඹු ලෙස බෝලයක් ගෙන පාට බලා නැවත මල්ලට දමා දෙවන වර බෝලයක් ගනී.
+</p>
+
+<svg width='350px' height='50px'>
+<g id='b1' >
+<circle cx=50 cy=20 r=10 fill='red' stroke='#c44' />
+<text x=45 y=25 style='font-family:arial'>1</text>
+</g>
+
+<g id='b2'>
+<circle cx=70 cy=20 r=10 fill='red' stroke='#c44' />
+<text x=65 y=25 style='font-family:arial'>2</text>
+</g>
+<g id='b3'>
+<circle cx=90 cy=20 r=10 fill='red' stroke='#c44' />
+<text x=85 y=25 style='font-family:arial'>3</text>
+</g>
+<g id='b4'>
+<circle cx=110 cy=20 r=10 fill='#0ff' stroke='#4cc' />
+<text x=105 y=25 style='font-family:arial'>1</text>
+</g>
+<g id='b5'>
+<circle cx=130 cy=20 r=10 fill='#0ff' stroke='#4cc' />
+<text x=125 y=25 style='font-family:arial'>2</text>
+</g>
+<line x1=180  y1=40 x2=220 y2= 40  stroke='black' />
+<line x1=270  y1=40 x2=310 y2= 40  stroke='black' />
+
+</svg>
+<table>
+<tr><td width='150px'><button onclick='test()' id='btn'>පළමු ගැනීම</button></td> <th id='t1' width='90px'></th><th id='t2'></th></tr>
+ <tr><td></td><th>පළමු ගැනීම</th><th>දෙවන ගැනීම</th></tr>
+</table>
+
+<script>
+var n=0;
+function test(){
+n++;
+if(n==1){
+b1.setAttribute('transform','translate(150,0)');
+t1.innerHTML="R<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==2){
+b1.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==3){
+b1.setAttribute('transform','translate(240,0)');
+t2.innerHTML="R<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 1";
+} 
+
+if(n==4){
+b1.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML="<i>S</i> = {(R<sub>1</sub>,R<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx1.style.display='block';
+} 
+
+//---------------
+if(n==5){
+b1.setAttribute('transform','translate(150,0)');
+t1.innerHTML="R<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==6){
+b1.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==7){
+b2.setAttribute('transform','translate(220,0)');
+t2.innerHTML="R<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 2";
+} 
+
+if(n==8){
+b2.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>1</sub>,R<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx2.style.display='block';
+} 
+//---------------
+if(n==9){
+b1.setAttribute('transform','translate(150,0)');
+t1.innerHTML="R<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==10){
+b1.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==11){
+b3.setAttribute('transform','translate(200,0)');
+t2.innerHTML="R<sub>3</sub>";
+
+btn.innerHTML="සිද්ධි 3";
+} 
+
+if(n==12){
+b3.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>1</sub>,R<sub>3</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx3.style.display='block';
+} 
+//---------------
+if(n==13){
+b1.setAttribute('transform','translate(150,0)');
+t1.innerHTML="R<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==14){
+b1.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==15){
+b4.setAttribute('transform','translate(180,0)');
+t2.innerHTML="B<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 4";
+
+} 
+
+if(n==16){
+b4.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>1</sub>,B<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx4.style.display='block';
+} 
+//---------------
+if(n==17){
+b1.setAttribute('transform','translate(150,0)');
+t1.innerHTML="R<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==18){
+b1.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==19){
+b5.setAttribute('transform','translate(160,0)');
+t2.innerHTML="B<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 5";
+} 
+
+if(n==20){
+b5.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>1</sub>,B<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx5.style.display='block';
+} 
+//----2---------
+if(n==21){
+b2.setAttribute('transform','translate(130,0)');
+t1.innerHTML="R<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==22){
+b2.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==23){
+b1.setAttribute('transform','translate(240,0)');
+t2.innerHTML="R<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 6";
+} 
+
+if(n==24){
+b1.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>2</sub>,R<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx6.style.display='block';
+} 
+
+//---------------
+if(n==25){
+b2.setAttribute('transform','translate(130,0)');
+t1.innerHTML="R<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==26){
+b2.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==27){
+b2.setAttribute('transform','translate(220,0)');
+t2.innerHTML="R<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 7";
+} 
+
+if(n==28){
+b2.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>2</sub>,R<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx7.style.display='block';
+} 
+//---------------
+if(n==29){
+b2.setAttribute('transform','translate(130,0)');
+t1.innerHTML="R<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==30){
+b2.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==31){
+b3.setAttribute('transform','translate(200,0)');
+t2.innerHTML="R<sub>3</sub>";
+
+btn.innerHTML="සිද්ධි 8";
+} 
+
+if(n==32){
+b3.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>2</sub>,R<sub>3</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx8.style.display='block';
+} 
+//---------------
+if(n==33){
+b2.setAttribute('transform','translate(130,0)');
+t1.innerHTML="R<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==34){
+b2.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==35){
+b4.setAttribute('transform','translate(180,0)');
+t2.innerHTML="B<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 9";
+
+} 
+
+if(n==36){
+b4.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>2</sub>,B<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx9.style.display='block';
+} 
+//---------------
+if(n==37){
+b2.setAttribute('transform','translate(130,0)');
+t1.innerHTML="R<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==38){
+b2.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==39){
+b5.setAttribute('transform','translate(160,0)');
+t2.innerHTML="B<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 10";
+} 
+
+if(n==40){
+b5.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>2</sub>,B<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx10.style.display='block';
+} 
+//----3---------
+if(n==41){
+b3.setAttribute('transform','translate(110,0)');
+t1.innerHTML="R<sub>3</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==42){
+b3.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==43){
+b1.setAttribute('transform','translate(240,0)');
+t2.innerHTML="R<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 11";
+} 
+
+if(n==44){
+b1.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>3</sub>,R<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx11.style.display='block';
+} 
+
+//---------------
+if(n==45){
+b3.setAttribute('transform','translate(110,0)');
+t1.innerHTML="R<sub>3</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==46){
+b3.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==47){
+b2.setAttribute('transform','translate(220,0)');
+t2.innerHTML="R<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 12";
+} 
+
+if(n==48){
+b2.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>3</sub>,R<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx12.style.display='block';
+} 
+//---------------
+if(n==49){
+b3.setAttribute('transform','translate(110,0)');
+t1.innerHTML="R<sub>3</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==50){
+b3.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==51){
+b3.setAttribute('transform','translate(200,0)');
+t2.innerHTML="R<sub>3</sub>";
+
+btn.innerHTML="සිද්ධි 13";
+} 
+
+if(n==52){
+b3.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>3</sub>,R<sub>3</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx13.style.display='block';
+} 
+//---------------
+if(n==53){
+b3.setAttribute('transform','translate(110,0)');
+t1.innerHTML="R<sub>3</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==54){
+b3.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==55){
+b4.setAttribute('transform','translate(180,0)');
+t2.innerHTML="B<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 14";
+
+} 
+
+if(n==56){
+b4.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>3</sub>,B<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx14.style.display='block';
+} 
+//---------------
+if(n==57){
+b3.setAttribute('transform','translate(110,0)');
+t1.innerHTML="R<sub>3</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==58){
+b3.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==59){
+b5.setAttribute('transform','translate(160,0)');
+t2.innerHTML="B<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 15";
+} 
+
+if(n==60){
+b5.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(R<sub>3</sub>,B<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx15.style.display='block';
+} 
+//----4---------
+if(n==61){
+b4.setAttribute('transform','translate(90,0)');
+t1.innerHTML="B<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==62){
+b4.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==63){
+b1.setAttribute('transform','translate(240,0)');
+t2.innerHTML="R<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 16";
+} 
+
+if(n==64){
+b1.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>1</sub>,R<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx16.style.display='block';
+} 
+
+//---------------
+if(n==65){
+b4.setAttribute('transform','translate(90,0)');
+t1.innerHTML="B<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==66){
+b4.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==67){
+b2.setAttribute('transform','translate(220,0)');
+t2.innerHTML="R<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 17";
+} 
+
+if(n==68){
+b2.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>1</sub>,R<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx17.style.display='block';
+} 
+//---------------
+if(n==69){
+b4.setAttribute('transform','translate(90,0)');
+t1.innerHTML="B<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==70){
+b4.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==71){
+b3.setAttribute('transform','translate(200,0)');
+t2.innerHTML="R<sub>3</sub>";
+
+btn.innerHTML="සිද්ධි 18";
+} 
+
+if(n==72){
+b3.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>1</sub>,R<sub>3</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx18.style.display='block';
+} 
+//---------------
+if(n==73){
+b4.setAttribute('transform','translate(90,0)');
+t1.innerHTML="B<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==74){
+b4.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==75){
+b4.setAttribute('transform','translate(180,0)');
+t2.innerHTML="B<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 19";
+
+} 
+
+if(n==76){
+b4.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>1</sub>,B<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx19.style.display='block';
+} 
+//---------------
+if(n==77){
+b4.setAttribute('transform','translate(90,0)');
+t1.innerHTML="B<sub>1</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==78){
+b4.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==79){
+b5.setAttribute('transform','translate(160,0)');
+t2.innerHTML="B<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 20";
+} 
+
+if(n==80){
+b5.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>1</sub>,B<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx20.style.display='block';
+} 
+//----5---------
+if(n==81){
+b5.setAttribute('transform','translate(70,0)');
+t1.innerHTML="B<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==82){
+b5.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==83){
+b1.setAttribute('transform','translate(240,0)');
+t2.innerHTML="R<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 21";
+} 
+
+if(n==84){
+b1.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>2</sub>,R<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx21.style.display='block';
+} 
+
+//---------------
+if(n==85){
+b5.setAttribute('transform','translate(70,0)');
+t1.innerHTML="B<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==86){
+b5.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==87){
+b2.setAttribute('transform','translate(220,0)');
+t2.innerHTML="R<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 22";
+} 
+
+if(n==88){
+b2.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>2</sub>,R<sub>2</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx22.style.display='block';
+} 
+//---------------
+if(n==89){
+b5.setAttribute('transform','translate(70,0)');
+t1.innerHTML="B<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==90){
+b5.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==91){
+b3.setAttribute('transform','translate(200,0)');
+t2.innerHTML="R<sub>3</sub>";
+
+btn.innerHTML="සිද්ධි 23";
+} 
+
+if(n==92){
+b3.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>2</sub>,R<sub>3</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx23.style.display='block';
+} 
+//---------------
+if(n==93){
+b5.setAttribute('transform','translate(70,0)');
+t1.innerHTML="B<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==94){
+b5.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==95){
+b4.setAttribute('transform','translate(180,0)');
+t2.innerHTML="B<sub>1</sub>";
+
+btn.innerHTML="සිද්ධි 24";
+
+} 
+
+if(n==96){
+b4.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>2</sub>,B<sub>1</sub>)";
+btn.innerHTML="පළමු ගැනීම";
+tx24.style.display='block';
+} 
+//---------------
+if(n==97){
+b5.setAttribute('transform','translate(70,0)');
+t1.innerHTML="B<sub>2</sub>";
+btn.innerHTML="නැවත දැමීම";
+} 
+if(n==98){
+b5.setAttribute('transform','translate(0,0)');
+btn.innerHTML="දෙවන ගැනීම";
+} 
+if(n==99){
+b5.setAttribute('transform','translate(160,0)');
+t2.innerHTML="B<sub>2</sub>";
+
+btn.innerHTML="සිද්ධි 25";
+} 
+
+if(n==100){
+b5.setAttribute('transform','translate(0,0)');
+t1.innerHTML="";
+t2.innerHTML="";
+tt1.innerHTML+=",(B<sub>2</sub>,B<sub>2</sub>)} &nbsp; &nbsp; <i>n</i>(<i>S</i>) = 25";
+btn.innerHTML="නැවතත්";
+tx25.style.display='block';
+} 
+if(n==101){ window.location.reload(); }
+}
+</script>
+
+<span id='tt1' style='font-size:14px' >&nbsp;</span>
+<br>
+<svg width='350px' height='200px'>
+<text x=0 y=12> දෙවන ගැනීම</text>
+<line x1=20 y1=20 x2=20 y2=180 stroke='black' />
+<line x1=20 y1=180 x2=200 y2=180 stroke='black' />
+<text x=210 y=190>පළමු ගැනීම</text>
+
+<line x1=50 y1=20 x2=50 y2=180 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=180 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=180 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=180 stroke='#bbb' />
+<line x1=170 y1=20 x2=170 y2=180 stroke='#bbb' />
+
+<line x1=20 y1=150 x2=200 y2=150 stroke='#bbb' />
+<line x1=20 y1=120 x2=200 y2=120 stroke='#bbb' />
+<line x1=20 y1=90 x2=200 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=200 y2=60 stroke='#bbb' />
+<line x1=20 y1=30 x2=200 y2=30 stroke='#bbb' />
+<text x=45 y=200>R&#8321;</text>
+<text x=75 y=200>R&#8322;</text>
+<text x=105 y=200>R&#8323;</text>
+<text x=135 y=200>B&#8321;</text>
+<text x=165 y=200>B&#8322;</text>
+
+
+<text x=0 y=150>R&#8321;</text>
+<text x=0 y=120>R&#8322;</text>
+<text x=0 y=90>R&#8323;</text>
+<text x=0 y=60>B&#8321;</text>
+<text x=0 y=30>B&#8322;</text>
+
+
+<text x=43 y=157 style='font-size:24px;display:none' id='tx1'>&times;</text>
+<text x=43 y=127 style='font-size:24px;display:none' id='tx2'>&times;</text>
+<text x=43 y=97 style='font-size:24px;display:none' id='tx3'>&times;</text>
+<text x=43 y=67 style='font-size:24px;display:none' id='tx4'>
+&times;</text>
+<text x=43 y=37 style='font-size:24px;display:none' id='tx5'>
+&times;</text>
+
+<text x=73 y=157 style='font-size:24px;display:none' id='tx6'>&times;</text>
+<text x=73 y=127 style='font-size:24px;display:none' id='tx7'>&times;</text>
+<text x=73 y=97 style='font-size:24px;display:none' id='tx8'>&times;</text>
+<text x=73 y=67 style='font-size:24px;display:none' id='tx9'>
+&times;</text>
+<text x=73 y=37 style='font-size:24px;display:none' id='tx10'>
+&times;</text>
+
+
+<text x=103 y=157 style='font-size:24px;display:none' id='tx11'>&times;</text>
+<text x=103 y=127 style='font-size:24px;display:none' id='tx12'>&times;</text>
+<text x=103 y=97 style='font-size:24px;display:none' id='tx13'>&times;</text>
+<text x=103 y=67 style='font-size:24px;display:none' id='tx14'>
+&times;</text>
+<text x=103 y=37 style='font-size:24px;display:none' id='tx15'>
+&times;</text>
+
+<text x=133 y=157 style='font-size:24px;display:none' id='tx16'>&times;</text>
+<text x=133 y=127 style='font-size:24px;display:none' id='tx17'>&times;</text>
+<text x=133 y=97 style='font-size:24px;display:none' id='tx18'>&times;</text>
+<text x=133 y=67 style='font-size:24px;display:none' id='tx19'>
+&times;</text>
+<text x=133 y=37 style='font-size:24px;display:none' id='tx20'>
+&times;</text>
+
+<text x=163 y=157 style='font-size:24px;display:none' id='tx21'>&times;</text>
+<text x=163 y=127 style='font-size:24px;display:none' id='tx22'>&times;</text>
+<text x=163 y=97 style='font-size:24px;display:none' id='tx23'>&times;</text>
+<text x=163 y=67 style='font-size:24px;display:none' id='tx24'>
+&times;</text>
+<text x=163 y=37 style='font-size:24px;display:none' id='tx25'>
+&times;</text>
+<script>
+
+</script>
+</svg>
+
+
+
+  
+<script src="../js/kid.js"></script>
+</body></html>

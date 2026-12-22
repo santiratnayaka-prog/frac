@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:180px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >කුලක අවයව. </h2>
+<p>&nbsp; &nbsp; &nbsp;  කුලකයක අඩංගු දේ  එම කුලකයේ අවයව ලෙස හඳුන්වයි. ඒ සඳහා සංකේත භාවිත කරන ආකාරය බලන්න.</p>
+<p id='txt'><i>A</i> = {4, 10, 6, 8, 1}</p>
+<ul style='line-height: 3;' >
+<li><button onclick='s1()' id='btn1' > අවයවයක් වනබව </button>&nbsp; &nbsp;<span id='box1' style='font-size:16px' ></span></li>
+<li><button onclick='s2()' id='btn2' >අවයවයක්  නොවන බව </button>&nbsp; &nbsp;<span id='box2' style='font-size:16px'></span></li>
+<li><button onclick='s3()' id='btn3' >අවයවය සංඛ්‍යාව </button>&nbsp; &nbsp;<span id='box3' style='font-size:16px'></span></li>
+<li><button onclick='s4()' id='btn4' >වෙනත් කුලකයක් </button>&nbsp; &nbsp;<span id='box4' style='font-size:16px'></span></li>
+</ul>
+<script>
+var n=0; var m=0;var p=0;
+var ar=[4, 10, 6, 8, 1];
+var ar1=[6, 1, 8, 10, 4];
+var ar2=[2, 7, 5, 9, 3];
+var a =new Array([1, 3, 5, 7],['Nimal','Kamal','Sunil'],[2, 4, 6, 8, 10, 12],[10,20,30],[4, 10, 6, 8, 1]);
+var a1 =new Array([3, 1, 7, 5],['Kamal','Sunil','Nimal'],[12,8,10,2,6,4],[30,10,20],[6,1,8,10,4]);
+var a2 =new Array([2,6,4,8],['Latha','Leela','Kamala'],[1,3,5,7,9,11],[3,1,2],[2,7,5,9,3]);
+function s1(){
+n++;if(n>ar1.length)n=1;
+katex.render(algebra.toTex( ar1[n-1]+'\\in A'),box1);
+btn1.title= ar1[n-1]+"  අවයවයකි A කුලකයෙහි.";
+}
+function s2(){
+m++;if(m>ar2.length)m=1;
+katex.render(algebra.toTex(ar2[m-1]+'\\notin A'),box2);
+btn2.title= ar2[m-1]+"  අවයවයක් නොවේ A කුලකයෙහි.";
+}
+function s3(){
+var ex=ar.length;
+katex.render(algebra.toTex('n(A)= '+ex),box3);
+btn3.title= "A කුලකයේ  අවයවය ගණන "+ex+"කි .";
+}
+function s4(){
+p++;if(p>5)p=1;
+ar=a[p-1];
+txt.innerHTML="A = {"+ar+"}";
+ar1=a1[p-1];
+ar2=a2[p-1];
+btn4.title= "වෙනත් කුලකයක් ලබා ගන්න. ";
+box1.innerHTML="";box2.innerHTML="";box3.innerHTML="";
+btn1.title="";btn2.title="";btn3.title="";n=0;m=0;
+}
+</script>
+
+<p style='color:blue'>කුලකයක අවයව තැන් මාරු කළාට කමක් නැත. එකම අවයවය නැවතත් යොදන්නේ නැත.</p>
+
+
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

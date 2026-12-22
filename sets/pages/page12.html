@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >තුල්‍ය  කුලක. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  අවයව  ගණන සමානව ඇති කුලක <b>තුල්‍ය කුලක</b> ලෙස හැඳින් වේ. <br>
+<i>C</i>= {1ත් 10ත් අතර ඇති ඉරට්ටේ සංඛ්‍යා  }<br><i>C</i>= {2,4,6,8} </p>
+<p><i>D</i>= {"KAMALA" වචනයේ අකුරු}<br><i>D</i> = {K,A,M,L}</p>
+<p><i>n</i>(<i>C</i>) = 4 &nbsp;&nbsp; <i>n</i>(<i>D</i>) = 4 &nbsp;&nbsp; &there4; <i>n</i>(<i>C</i>) = <i>n</i>(<i>D</i>)&nbsp;&nbsp; </p>
+
+<table border=0 style='font-size:18px'>
+<tr><td bgcolor='#ddf' width='60px'>&there4; <i>C</i>&sim;<i>D</i></td><td>&nbsp;&nbsp;</td><td style='border:solid thin;color:blue'>සම කුලක හැම විටම තුල්‍ය කුලක ද වේ.</td></tr>
+</table>
+<br>
+
+
+<button onclick='set2()'> තුල්‍ය කුලක</button><br><ul id='t2' ></ul>
+<script>
+var m=0;
+var ar1=['{2,4,6}','{1,3,5}','{765 හි ඉලක්කම්}','{SON හි අකුරු}','{0ත් 10ත් අතර ප්‍රථමක සංඛ්‍යා}' ];
+var ar2=['{22,24,26}','{2,4,6}','{2238 හි ඉලක්කම්}','{SUN හි අකුරු}','{0ත් 10ත් අතර ඉරට්ට සංඛ්‍යා}' ];
+
+function set2(){
+m++;
+t2.innerHTML+="<li>"+ar1[m-1]+ "  &sim; " + ar2[m-1]+"</li>";
+with(t2.style){
+	padding='5px';
+	background='#ddf';
+	
+}
+if(m>5){m=0;t2.innerHTML=""}
+}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

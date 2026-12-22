@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:10px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<style>
+
+
+
+  </style>
+  
+ 
+  </script>
+<h2>සම්භාවිතාව සොයමු.</h2>
+<p>
+දාදු කැටයක් හා කාසියක් එකවර උඩ දැමීම.
+</p>
+
+
+<p  style='font-size:16px' ><i>S</i> = {(1,T),(1,H),(2,T),(2,H),(3,T),(3,H),(4,T),(4,H),(5,T),(5,H),(6,T),(6,H)}  &nbsp; &nbsp;  <i>n</i>(<i>S</i>) = 12</p>
+
+
+<svg width='350px' height='140px'>
+<text x=8 y=12> කාසිය</text>
+<line x1=20 y1=20 x2=20 y2=120 stroke='black' />
+<line x1=20 y1=120 x2=230 y2=120 stroke='black' />
+<text x=250 y=120>දාදුව</text>
+
+<line x1=50 y1=20 x2=50 y2=120 stroke='#bbb' />
+<line x1=80 y1=20 x2=80 y2=120 stroke='#bbb' />
+<line x1=110 y1=20 x2=110 y2=120 stroke='#bbb' />
+<line x1=140 y1=20 x2=140 y2=120 stroke='#bbb' />
+<line x1=170 y1=20 x2=170 y2=120 stroke='#bbb' />
+<line x1=200 y1=20 x2=200 y2=120 stroke='#bbb' />
+
+<line x1=20 y1=90 x2=230 y2=90 stroke='#bbb' />
+<line x1=20 y1=60 x2=230 y2=60 stroke='#bbb' />
+
+<text x=45 y=140>1</text>
+<text x=75 y=140>2</text>
+<text x=105 y=140>3</text>
+<text x=135 y=140>4</text>
+<text x=165 y=140>5</text>
+<text x=195 y=140>6</text>
+
+
+
+<text x=0 y=95>T</text>
+<text x=0 y=60>H</text>
+<text x=43 y=97 style='font-size:24px;' id='tx1'>&times;</text>
+<text x=43 y=67 style='font-size:24px;' id='tx2'>&times;</text>
+<text x=73 y=97 style='font-size:24px;' id='tx3'>&times;</text>
+<text x=73 y=67 style='font-size:24px;' id='tx4'>&times;</text>
+
+<text x=103 y=97 style='font-size:24px;' id='tx5'>&times;</text>
+<text x=103 y=67 style='font-size:24px;' id='tx6'>&times;</text>
+<text x=133 y=97 style='font-size:24px;' id='tx7'>&times;</text>
+<text x=133 y=67 style='font-size:24px;' id='tx8'>&times;
+</text>
+
+<text x=163 y=97 style='font-size:24px;' id='tx9'>&times;</text>
+<text x=163 y=67 style='font-size:24px;' id='tx10'>&times;
+</text>
+
+<text x=193 y=97 style='font-size:24px;' id='tx11'>&times;</text>
+<text x=193 y=67 style='font-size:24px;' id='tx12'>&times;
+</text>
+
+ <path d='M40,80 60,80 60,100  40,100 40,80' fill='none' stroke='red'  style='display:none' id='p1' />
+  
+ <image x="30" y="35"  xlink:href="../images/pb1.png"  style='display:none' id='p2' />
+ 
+ <path d='M160,50 210,50 210,100  160,100 160,50' fill='none' stroke='red'  style='display:none' id='p3' />
+ <path d='M40,80 210,80 210,100  40,100 40,80' fill='none' stroke='red'  style='display:none' id='p4' />
+ 
+ <image x="60" y="35"  xlink:href="../images/pb2.png"  style='display:none' id='p5' />
+ 
+ 
+<script>
+
+</script>
+</svg>
+
+<br>
+
+<table id='tab1' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>1).</td><td colspan=3>1 සහ  අගය වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>A</i></td><td> = </td><td>{(1,T)}</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>A</i>)</td><td> = </td><td>1</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>A</i>)</td><td> = </td><td id='t1'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t2'></td>
+</tr>
+
+</table>
+<table id='tab2' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>2).</td><td colspan=3>ඔත්තේ සංඛ්‍යාවක් හා සිරස වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>B</i></td><td> = </td><td>{(1,H),(3,H),(5,H)}</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>B</i>)</td><td> = </td><td>3</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>B</i>)</td><td> = </td><td id='t3'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t4'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t5'></td>
+</tr>
+</table>
+
+<table id='tab3' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>3).</td><td colspan=3>4ට වැඩි සංඛ්‍යාවක් සමග සිරස හෝ අගය  වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>C</i></td><td> = </td><td>{(5,T),(5,H),(6,T),(6,H)}</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>C</i>)</td><td> = </td><td>4</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>C</i>)</td><td> = </td><td id='t6'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t7'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t8'></td>
+</tr>
+
+</table>
+<table id='tab4' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>4).</td><td colspan=3>කුමන හෝ සංඛ්‍යාවක් සමග  අගය වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>D</i></td><td> = </td><td>{(1,T),(2,T),(3,T),(4,T),(5,T),(6,T)}</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>D</i>)</td><td> = </td><td>6</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>D</i>)</td><td> = </td><td id='t9'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t10'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t11'></td>
+</tr>
+</table>
+
+<table id='tab5' style='font-size:18px;display:none' border=0 >
+<tr><td style='vertical-align:top'>5).</td><td colspan=3>ඉරට්ට සංඛයාවක් සමග අගය හෝ සිරස වැටීමේ සම්භාවිතාව සොයන්න.   </td></tr>
+<tr>
+<td></td>
+<td><i>E</i></td><td> = </td><td>{(2,T),(2,H),(4,T),(4,H),(6,T),(6,H)}</td>
+</tr>
+<tr>
+<td></td>
+<td><i>n</i>(<i>E</i>)</td><td> = </td><td>3</td>
+</tr>
+<tr>
+<td></td>
+<td><i>p</i>(<i>E</i>)</td><td> = </td><td id='t12'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t13'></td>
+</tr>
+<tr>
+<td></td>
+<td></td><td> = </td><td id='t14'></td>
+</tr>
+</table>
+
+
+
+<button onclick='sam()' id='btn'>ගැටළු අංක 1</button>
+<script>
+katex.render(algebra.toTex('  \\frac {n(A)}{n(S)} '),t1);
+katex.render(algebra.toTex('\\underline  \\frac {1}{12} '),t2);
+
+
+
+
+katex.render(algebra.toTex('  \\frac {n(B)}{n(S)} '),t3);
+katex.render(algebra.toTex('  \\frac {3}{12} '),t4);
+katex.render(algebra.toTex('  \\underline\\frac {1}{4} '),t5);
+
+
+
+katex.render(algebra.toTex('  \\frac {n(C)}{n(S)} '),t6);
+katex.render(algebra.toTex('  \\frac {4}{12} '),t7);
+katex.render(algebra.toTex(' \\underline \\frac {1}{3} '),t8);
+
+katex.render(algebra.toTex('  \\frac {n(D)}{n(S)} '),t9);
+katex.render(algebra.toTex('  \\frac {6}{12} '),t10);
+katex.render(algebra.toTex(' \\underline \\frac {1}{2} '),t11);
+
+katex.render(algebra.toTex('  \\frac {n(E)}{n(S)} '),t12);
+katex.render(algebra.toTex('  \\frac {6}{12} '),t13);
+
+katex.render(algebra.toTex(' \\underline \\frac {1}{2} '),t14);
+
+</script>
+
+
+<script>
+ var n=0;
+ function sam(){
+ n++;
+ if(n==1){
+ tab1.style.display='block';
+  p1.style.display='block';
+  btn.innerHTML="ගැටළු අංක 2";
+ }
+ if(n==2){
+ tab1.style.display='none';
+  p1.style.display='none';
+ tab2.style.display='block';
+  p2.style.display='block';
+  btn.innerHTML="ගැටළු අංක 3";
+  }
+ if(n==3){
+ tab2.style.display='none';
+  p2.style.display='none';
+ tab3.style.display='block';
+  p3.style.display='block';
+  btn.innerHTML="ගැටළු අංක 4";
+  }
+  if(n==4){
+ tab3.style.display='none';
+  p3.style.display='none';
+ tab4.style.display='block';
+  p4.style.display='block';
+  btn.innerHTML="ගැටළු අංක 5";
+  }
+  if(n==5){
+ tab4.style.display='none';
+  p4.style.display='none';
+ tab5.style.display='block';
+  p5.style.display='block';
+  btn.innerHTML="නැවතත්";
+  }
+  if(n==6){window.location.reload(); }
+ }
+
+</script>
+
+  
+<script src="../js/kid.js"></script>
+</body></html>
