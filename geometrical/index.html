@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ජ්‍යාමිතික නිර්මාණ</title>
+<meta name="theme-color" content="#dde3e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/geocon-192.png" type="image/png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --font-display: "Noto Serif Sinhala", "Iskoola Pota", Georgia, serif;
+  --font-body: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", system-ui, sans-serif;
+  --bg: #dde3e0;
+  --bg-2: #dde3e0;
+  --fg: #1d2b28;
+  --muted: #566762;
+  --gold: #ffd84d;
+  --gold-deep: #d9a516;
+  --orange: #ff9a4d;
+  --btn: #22524f;
+  --btn-hi: #2e6e68;
+  --btn-edge: #3f8a82;
+  --shadow: rgba(0, 0, 0, 0.25);
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: 0;
+  padding-bottom: 6px;
+  padding-left: max(6px, env(safe-area-inset-left, 0px));
+  padding-right: max(6px, env(safe-area-inset-right, 0px));
+  gap: 5px;
+  overflow: hidden;
+}
+
+#bar { display: none; }
+
+#stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0;
+}
+#holder {
+  position: relative;
+  flex: none;
+  top: 0;
+  background: var(--bg);
+  overflow: visible;
+}
+#frm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1000px;
+  height: 700px;
+  border: 0;
+  transform-origin: top left;
+  background: var(--bg);
+  transition: opacity .18s ease;
+}
+#frm.fade { opacity: 0; }
+
+/* ---- control bar */
+#nav { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+#install-help { min-height: 0; margin: -2px 0 0; color: #445b56; font-size: 11px; line-height: 1.25; text-align: center; }
+#dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid var(--btn-edge); background: transparent; cursor: pointer; }
+.dot.on { background: var(--gold); border-color: var(--gold); transform: scale(1.2); }
+.dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.nb {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--btn-edge); border-radius: 10px;
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn));
+  color: #e6f4f1;
+  font: 600 13.5px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0b1d1e, 0 4px 10px var(--shadow);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+}
+.nb svg { width: 17px; height: 17px; flex: none; }
+.nb:hover:not(:disabled) { filter: brightness(1.12); }
+.nb:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0b1d1e, 0 2px 6px var(--shadow); }
+.nb:disabled { opacity: .4; cursor: default; }
+.nb:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.nb.go {
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  color: #2a2205; border-color: #ffe48a;
+  box-shadow: 0 3px 0 #7a5c08, 0 4px 10px var(--shadow);
+}
+.nb.go:active:not(:disabled) { box-shadow: 0 1px 0 #7a5c08, 0 2px 6px var(--shadow); }
+.nb.snd { padding: 0 10px; }
+.nb.snd .mute { display: none; }
+.nb.snd[aria-pressed="false"] .mute { display: block; }
+.nb.snd[aria-pressed="false"] .wave { display: none; }
+
+@media (max-width: 640px) {
+  .nb { min-height: 32px; padding: 0 9px; font-size: 12.5px; gap: 4px; }
+  .nb .lbl-long { display: none; }
+}
+@media (max-width: 420px) {
+  #installBtn { min-height: 28px; padding: 0 7px; font-size: 11px; }
+  #installBtn span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #frm, .nb { transition: none; }
+}
+</style></head><body>
+
+<header id="bar">
+  <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#ffd84d" stroke-width="2"/><path d="M17 4V17L28 24" fill="none" stroke="#ff9a4d" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="17" r="2.6" fill="#ffd84d"/></svg>
+</header>
+
+<main id="stage">
+  <div id="holder"><iframe id="frm" src="pages/page-1.html" title="පාඩම් පිටුව"></iframe></div>
+</main>
+
+<nav id="nav" aria-label="පිටු මාරු කිරීම">
+  <div id="dots"></div>
+  <div id="btns">
+    <button class="nb" id="firstBtn" type="button" title="මුලට"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg><span>මුලට</span></button>
+    <button class="nb" id="backBtn" type="button" title="ආපසු"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>ආපසු</span></button>
+    <button class="nb" id="tocBtn" type="button" title="පටුන"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span>පටුන</span></button>
+    <button class="nb go" id="nextBtn" type="button" title="ඉදිරියට"><span>ඉදිරියට</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nb snd" id="soundBtn" type="button" aria-pressed="true" aria-label="ශබ්දය" title="ශබ්දය"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M15.7 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="nb" id="installBtn" type="button" title="දුරකථනයට App එක Install කරන්න">📲 <span>Install</span></button>
+  </div>
+  <small id="install-help" role="status" aria-live="polite"></small>
+</nav>
+
+<script>
+(function () {
+  var PAGES = [
+    { file: 'pages/page-1.html', title: 'පිටකවරය' },
+    { file: 'pages/page0.html',  title: 'පටුන' },
+    { file: 'pages/page1.html',  title: 'සරල රේඛාවක් ඇඳීම' },
+    { file: 'pages/page2.html',  title: 'වෘත්තයක් ඇඳීම' },
+    { file: 'pages/page3.html',  title: 'සරල රේඛා හා වෘත්ත ඇඳීම අභ්‍යාස' },
+    { file: 'pages/page4.html',  title: 'ලම්භ සමච්ඡේදකය' },
+    { file: 'pages/page5.html', title: 'බාහිර ලක්ෂ්‍යක සිට ලම්භකයක් ඇඳීම' },
+    { file: 'pages/page6.html', title: 'රේඛාවක් මත ලක්ෂ්‍යක සිට ලම්භකයක් ඇඳීම' },
+    { file: 'pages/page7.html', title: 'ලම්භක අභ්‍යාස' },
+    { file: 'pages/page8.html', title: 'කෝණ සමච්ඡේදකය ඇඳීම' },
+    { file: 'pages/page9.html', title: 'කෝණමානය නොමැතිව කෝණ ඇඳීම' },
+    { file: 'pages/page10.html', title: 'කෝණයක් පිටපත් කිරීම හා සමාන්තර රේඛාවක් ඇඳීම' },
+    { file: 'pages/page11.html', title: 'රේඛාවක් සමාන කොටස්වලට බෙදමු' },
+    { file: 'pages/page12.html', title: 'කෝණ ඇඳීම අභ්‍යාස' },
+    { file: 'pages/page13.html', title: 'ත්‍රිකෝණ අඳිමු' },
+    { file: 'pages/page14.html', title: 'ත්‍රිකෝණයක වෘත්ත' },
+    { file: 'pages/page15.html', title: 'පරිවෘත්තය ඇඳීම අභ්‍යාස' },
+    { file: 'pages/page16.html', title: 'අන්තර් වෘත්තය අභ්‍යාසය' },
+    { file: 'pages/page17.html', title: 'වර්ගඵලයෙන් සමාන ත්‍රිකෝණය' },
+    { file: 'pages/page18.html', title: 'විභාග ප්‍රශ්නපත්‍රවල ගැටලු' },
+    { file: 'pages/page19.html', title: 'කවකටු පෙට්ටිය' },
+    { file: 'pages/page20.html', title: 'දයාබර දරුවනි' }
+  ];
+  var TOC = 1;
+  var PW = 1000, PH = 700;
+
+  var frm = document.getElementById('frm'), holder = document.getElementById('holder'), stage = document.getElementById('stage');
+  var firstBtn = document.getElementById('firstBtn'), backBtn = document.getElementById('backBtn');
+  var tocBtn = document.getElementById('tocBtn'), nextBtn = document.getElementById('nextBtn');
+  var soundBtn = document.getElementById('soundBtn'), dots = document.getElementById('dots');
+  var pgTitle = document.getElementById('pgTitle'), pgNum = document.getElementById('pgNum');
+  var cur = 0;
+
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, master = null, on = true;
+    try { if (localStorage.getItem('kk-sound') === 'off') on = false; } catch (e) {}
+    function get() {
+      if (!on || !AC) return null;
+      if (!ctx) { try { ctx = new AC(); } catch (e) { return null; } master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination); }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function tone(f1, f2, dur, type, vol, delay) {
+      var c = get(); if (!c) return;
+      var t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f1, t);
+      if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
+    }
+    return {
+      next: function () { tone(520, 780, 0.09, 'triangle', 0.13); tone(780, 1170, 0.1, 'triangle', 0.09, 0.07); },
+      back: function () { tone(880, 600, 0.09, 'triangle', 0.12); tone(600, 420, 0.1, 'triangle', 0.08, 0.07); },
+      home: function () { tone(1046, 1046, 0.1, 'triangle', 0.1); tone(784, 784, 0.1, 'triangle', 0.1, 0.09); tone(523, 523, 0.22, 'triangle', 0.1, 0.18); },
+      toc:  function () { tone(660, 660, 0.08, 'sine', 0.12); tone(990, 990, 0.14, 'sine', 0.1, 0.07); },
+      pick: function () { tone(740, 990, 0.08, 'triangle', 0.12); tone(1320, 1320, 0.14, 'triangle', 0.08, 0.07); },
+      edge: function () { tone(200, 150, 0.18, 'sawtooth', 0.05); },
+      isOn: function () { return on; },
+      setOn: function (v) { on = v; try { localStorage.setItem('kk-sound', v ? 'on' : 'off'); } catch (e) {} }
+    };
+  })();
+
+  PAGES.forEach(function (p, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'dot'; d.title = p.title; d.setAttribute('aria-label', p.title);
+    d.addEventListener('click', function () { if (i !== cur) { sfx.pick(); go(i); } });
+    dots.appendChild(d);
+  });
+
+  function show() {
+    if (pgTitle) pgTitle.textContent = PAGES[cur].title;
+    if (pgNum) pgNum.textContent = 'පිටුව ' + (cur + 1) + ' / ' + PAGES.length;
+    firstBtn.disabled = cur === 0;
+    backBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === PAGES.length - 1;
+    tocBtn.disabled = cur === TOC;
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cur); });
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(PAGES.length - 1, i));
+    if (i === cur && frm.getAttribute('src') === PAGES[i].file) return;
+    cur = i;
+    frm.classList.add('fade');
+    setTimeout(function () { frm.src = PAGES[cur].file; }, 140);
+    show();
+  }
+  frm.addEventListener('load', function () { frm.classList.remove('fade'); });
+
+  nextBtn.addEventListener('click', function () { if (cur < PAGES.length - 1) { sfx.next(); go(cur + 1); } else sfx.edge(); });
+  backBtn.addEventListener('click', function () { if (cur > 0) { sfx.back(); go(cur - 1); } else sfx.edge(); });
+  firstBtn.addEventListener('click', function () { sfx.home(); go(0); });
+  tocBtn.addEventListener('click', function () { sfx.toc(); go(TOC); });
+
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || typeof m.go !== 'string') return;
+    for (var i = 0; i < PAGES.length; i++) if (PAGES[i].file === m.go) { sfx.pick(); go(i); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') nextBtn.click();
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') backBtn.click();
+    else if (e.key === 'Home') firstBtn.click();
+  });
+
+  soundBtn.setAttribute('aria-pressed', String(sfx.isOn()));
+  soundBtn.addEventListener('click', function () {
+    var v = !sfx.isOn(); sfx.setOn(v);
+    soundBtn.setAttribute('aria-pressed', String(v));
+    if (v) sfx.toc();
+  });
+
+  var deferredInstallPrompt = null;
+  var installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installBtn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    installBtn.innerHTML = '✅ <span>Install කර ඇත</span>';
+    installBtn.disabled = true;
+    var help = document.getElementById('install-help');
+    if (help) help.textContent = '';
+  });
+  installBtn.addEventListener('click', function () {
+    if (deferredInstallPrompt) {
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      installBtn.disabled = true;
+      Promise.resolve(promptEvent.prompt()).then(function () { return promptEvent.userChoice; }).then(function (choice) {
+        installBtn.disabled = false;
+        if (choice.outcome === 'accepted') {
+          installBtn.innerHTML = '✅ <span>Install කර ඇත</span>';
+          installBtn.disabled = true;
+        } else {
+          showInstallHelp();
+        }
+      }).catch(function (error) {
+        installBtn.disabled = false;
+        console.error('GeoCon install prompt failed.', error);
+        showInstallHelp();
+      });
+      return;
+    }
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      installBtn.innerHTML = '✅ <span>Install කර ඇත</span>';
+      installBtn.disabled = true;
+      return;
+    }
+    showInstallHelp();
+  });
+
+  function showInstallHelp() {
+    var help = document.getElementById('install-help');
+    if (!help) return;
+    var appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    help.textContent = appleMobile
+      ? 'Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.'
+      : 'බ්‍රවුසර මෙනුවෙන් “Install app” හෝ “Add to Home screen” තෝරන්න.';
+  }
+
+  if (!(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone)) {
+    installBtn.hidden = false;
+  } else {
+    installBtn.innerHTML = '✅ <span>Install කර ඇත</span>';
+    installBtn.disabled = true;
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (error) {
+        console.error('GeomatricalCons offline support could not be enabled.', error);
+      });
+    });
+  }
+
+  function fit() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    var s = Math.min(w / PW, h / PH, 3);
+    if (!(s > 0)) s = 1;
+    var scaledW = PW * s;
+    var scaledH = PH * s;
+    holder.style.width = scaledW + 'px';
+    holder.style.height = scaledH + 'px';
+    frm.style.width = PW + 'px';
+    frm.style.height = PH + 'px';
+    frm.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  show();
+})();
+</script>
+</body></html>

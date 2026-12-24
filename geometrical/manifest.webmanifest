@@ -1,0 +1,25 @@
+{
+  "name": "ජ්‍යාමිතික නිර්මාණ",
+  "short_name": "ජ්‍යාමිතික පොත",
+  "description": "6 - 11 ශ්‍රේණි සඳහා ජ්‍යාමිතික නිර්මාණ පිළිබඳ අන්තර්ක්‍රියාකාරී පොත",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dde3e0",
+  "theme_color": "#dde3e0",
+  "icons": [
+    {
+      "src": "./icons/geocon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/geocon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
